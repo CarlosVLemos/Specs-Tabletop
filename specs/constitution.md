@@ -1,11 +1,15 @@
-# Constituição — Tabletop
+# Constituição — Aether
 
 **Versão:** 0.1 — contrato conceitual inicial  
 **Estado:** em discussão; não é uma especificação executável.
 
 ## Visão
 
-Tabletop é uma plataforma de mestragem visual de RPG em tempo real. O mestre importa mapas existentes, configura um tabuleiro, adiciona elementos e organiza mundos; durante a partida, apresenta cenários, improvisa e delega controle aos participantes.
+Aether é uma plataforma de mestragem visual de RPG em tempo real. O mestre importa mapas existentes, configura um tabuleiro, adiciona elementos e organiza mundos; durante a partida, apresenta cenários, improvisa e delega controle aos participantes.
+
+## Identidade do produto
+
+**Nome oficial: Aether.** Decisão registrada em 2026-12-02. O nome anterior, Tabletop, permanece como referência histórica e categoria do produto, não como marca oficial. Identidade visual, logotipo e domínio permanecem em aberto.
 
 ## Acordos de produto
 

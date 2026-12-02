@@ -1,8 +1,10 @@
-# AGENTS.md — Tabletop
+# AGENTS.md — Aether
 
 ## Finalidade
 
-Este repositório contém o contrato conceitual e, futuramente, as especificações do Tabletop. Ele não é um repositório de implementação.
+Este repositório contém o contrato conceitual e, futuramente, as especificações do Aether. Ele não é um repositório de implementação.
+
+O nome oficial do produto é Aether. Referências históricas a Tabletop designam o mesmo projeto; não renomear repositórios ou identificadores técnicos sem autorização.
 
 ## Regras de operação
 

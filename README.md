@@ -1,6 +1,8 @@
-# Specs-Tabletop
+# Aether — Specs-Tabletop
 
-Repositório de documentação e decisões do Tabletop, uma plataforma de mestragem visual de RPG em tempo real, independente de sistemas de regras específicos.
+Repositório de documentação e decisões do Aether, uma plataforma de mestragem visual de RPG em tempo real, independente de sistemas de regras específicos.
+
+**Nome oficial do produto:** Aether (anteriormente referido como Tabletop). O nome do repositório permanece Specs-Tabletop.
 
 **Estado:** contrato conceitual inicial (v0.1) — planejamento aberto, sem autorização de implementação.
 
