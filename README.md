@@ -1,0 +1,31 @@
+# Specs-Tabletop
+
+Repositório de documentação e decisões do Tabletop, uma plataforma de mestragem visual de RPG em tempo real, independente de sistemas de regras específicos.
+
+**Estado:** contrato conceitual inicial (v0.1) — planejamento aberto, sem autorização de implementação.
+
+O objetivo desta base é preservar a visão do produto, os acordos atuais e as hipóteses técnicas para discussão futura. Não representa uma especificação executável, um cronograma ou uma confirmação de que as funcionalidades já existem.
+
+## Organização
+
+- [AGENTS.md](AGENTS.md) — orientações de trabalho para agentes e manutenção documental.
+- [Constituição](specs/constitution.md) — princípios, escopo e limites globais.
+- [Arquitetura](specs/architecture/README.md) — visão do domínio e fronteiras entre módulos.
+- [Infraestrutura](specs/infrastructure/README.md) — direções operacionais e escolhas ainda abertas.
+- [Backend](specs/backend/README.md) — capacidades, dados e sincronização.
+- [Frontend](specs/frontend/README.md) — experiência do mestre e do jogador, editor e renderização.
+
+## Evolução futura
+
+Cada área poderá receber diretórios de funcionalidades, quando o responsável decidir iniciar a especificação formal:
+
+```text
+specs/<area>/<nome-da-feature>/
+├── spec.md
+├── plan.md
+└── tasks/
+```
+
+A estrutura acima é uma convenção futura. Nenhuma feature, plano de execução ou tarefa será criada nesta etapa.
+
+As decisões de produto registradas são o ponto de partida; propostas técnicas são revisáveis e questões pendentes não devem ser tratadas como requisitos aprovados.
