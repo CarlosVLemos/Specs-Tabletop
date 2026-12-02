@@ -1,0 +1,65 @@
+# Armazenamento — decisão inicial e projeções
+
+Data: 2026-12-02. Decisão de infraestrutura para validação interna, não autorização de provisionamento.
+
+## INF-001 — Provedor inicial
+
+Adotar Supabase Storage no plano Free para imagens e assets. Manter PostgreSQL self-hosted na VPS, independente do banco e da autenticação do Supabase. Backend Go permanece responsável pela autorização e regras de negócio. A expansão para plano pago ou migração para armazenamento de objetos em Docker na VPS será decidida conforme consumo real, custo e operação. Não contratar plano pago nesta etapa.
+
+Usar buckets privados e chaves de objetos independentes do fornecedor em asset.assets.storage_key; não persistir URLs assinadas como identificação dos arquivos. Uma abstração de armazenamento no backend deve permitir a troca de provedor sem remodelar entidades. A migração exige copiar e validar os objetos e suas referências, ajustar configuração e preservar autorização. Estratégia de URLs, número de buckets, retenção e quotas internas ainda não fechados.
+
+Referências: [infraestrutura](README.md), [dicionário de dados](../architecture/database/data-dictionary.md), [backend](../backend/README.md), [frontend](../frontend/README.md), [multi-tenancy](../architecture/database/multi-tenancy.md).
+
+## Capacidade comercial consultada
+
+Conforme [preços oficiais](https://supabase.com/pricing), [Storage pricing](https://supabase.com/docs/guides/storage/pricing) e [egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress), consultados em 2026-12-02:
+
+| Plano | Arquivos incluídos | Egress não cacheado/mês | Egress cacheado na CDN/mês |
+|---|---:|---:|---:|
+| Free | 1 GB | 5 GB | 5 GB |
+| Pro | 100 GB | 250 GB | 250 GB |
+
+Pro anunciado a partir de US$ 25/mês; não é contratação nem estimativa de fatura. Franquias de egress independentes e compartilhadas conforme regras da organização; verificar condições e limites novamente antes de ampliar. Projetos Free podem ser pausados após uma semana de inatividade. A capacidade do banco Supabase não é relevante para o banco principal do Tabletop.
+
+## INF-002 — Projeção de assets
+
+Observação informal do responsável: um mapa baixado tinha 129 KB; outros, aproximadamente 256–460 KB. Não é amostra estatística nem medição do sistema. Adotar 300 KB como média de trabalho inicial para mapas desse perfil; mapas maiores continuam possíveis.
+
+Hipóteses ilustrativas para os demais recursos: token 150 KB, objeto 200 KB, ícone 50 KB. Unidades decimais (1 GB = 1000 MB).
+
+| Cenário | Mapas | Tokens | Objetos | Ícones | Total |
+|---|---:|---:|---:|---:|---:|
+| Teste inicial | 50 | 200 | 300 | 100 | 110 MB |
+| Biblioteca ampliada | 100 | 1000 | 1000 | 1000 | 430 MB |
+| Biblioteca grande | 500 | 2000 | 2000 | 2000 | 950 MB |
+
+Totais excluem thumbnails adicionais, retratos separados, versões antigas, máscaras de névoa, backups e outros arquivos. Reservar folga; 950 MB não é meta operacional para o Free. A 300 KB por mapa, 1000 mapas isolados ocupam 300 MB; 3000 ocupam 900 MB. Reutilizar o mesmo asset entre cenas e instâncias não duplica o arquivo físico.
+
+## INF-003 — Projeção do PostgreSQL na VPS
+
+As 33 tabelas candidatas não implicam volume elevado. Dados estruturados e metadados permanecem no PostgreSQL; imagens ficam no bucket.
+
+| Categoria | Registros hipotéticos | Volume estimado |
+|---|---:|---:|
+| Mundos | 100 | 0,5 MB |
+| Cenários | 5000 | 10 MB |
+| Objetos | 100000 | 100 MB |
+| Instâncias de atores | 20000 | 20 MB |
+| Recursos de atores | 100000 | 20 MB |
+| Habilidades | 10000 | 10 MB |
+| Mensagens e rolagens | 500000 | 250 MB |
+| Total parcial | 735100 | 410,5 MB |
+
+Ordem de grandeza discutida: abaixo de 100 MB de dados relacionais em uso inicial leve é plausível, mas não garantido. Para o cenário ampliado acima, estimativa indicativa de 600 MB a 1,2 GB incluindo índices e overhead; excluir WAL, backups, logs externos e espaço de manutenção. Demais tabelas, tamanho dos textos, JSONB, índices, retenção e bloat podem alterar significativamente o resultado. Nenhum benchmark ou medição de banco foi realizado.
+
+## INF-004 — Tráfego e cache
+
+Armazenamento e transferência são métricas diferentes. Seis participantes carregando vinte mapas de 300 KB pela primeira vez representam 36 MB de transferência de mapas por encontro; dez encontros equivalentes, 360 MB sem cache. A 80% de acertos no cache local, 7,2 MB por encontro em média (72 MB em dez); esta taxa é apenas hipótese, não garantida. Assets adicionais e outras requisições aumentam o consumo.
+
+Cache HTTP privado no navegador pode evitar nova transferência quando a resposta ainda é válida. Cache de CDN não equivale ao cache local: entrega pela CDN ainda conta na franquia de egress cacheado. URLs assinadas renovadas podem diminuir os acertos; balancear cache, expiração e revogação. Não pré-carregar conteúdo oculto ou não autorizado.
+
+WebSocket transmite referências, comandos e atualizações de estado, não imagens ou partículas. Persistir posição confirmada, não cada evento de movimento do cursor. Não requer Service Worker, Redis ou broker adicional como condição inicial.
+
+## Acompanhamento
+
+Monitorar bytes armazenados, egress por categoria, volume de assets, crescimento do banco (incluindo índices), WAL, logs, backups e disco livre da VPS. Reavaliar expansão antes de saturar quotas ou disco. Limites de upload, alertas e estratégia de backup são pendências; nenhum limite interno foi aprovado neste documento.

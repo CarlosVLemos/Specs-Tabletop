@@ -51,3 +51,7 @@ Schema definitivo, identidade de instâncias e personagens, persistência entre 
 ## Referência de modelagem de dados
 
 Consultar a [baseline de banco 0.1](../architecture/database/README.md) para as estruturas candidatas, separação de definições e instâncias, valores iniciais/correntes de recursos e consistência de comandos. A modelagem física e a persistência entre sessões continuam abertas.
+
+## Armazenamento de assets
+
+Supabase Storage Free é o provedor inicial de arquivos; o PostgreSQL permanece na VPS. O backend autoriza acesso e mantém uma abstração de armazenamento, sem acoplar o domínio ao fornecedor. Ver [decisão de armazenamento](../infrastructure/storage.md).

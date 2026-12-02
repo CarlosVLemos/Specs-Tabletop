@@ -1,19 +1,19 @@
 # Infraestrutura — visão inicial
 
-**Estado:** hipóteses técnicas em discussão. Nenhum ambiente foi provisionado por este contrato.
+**Estado:** decisão inicial de armazenamento registrada; demais hipóteses técnicas em discussão. Nenhum ambiente foi provisionado por este contrato.
 
 ## Direção proposta
 
 | Componente | Hipótese inicial |
 |---|---|
 | Aplicação | Frontend web e backend Go |
-| Banco | PostgreSQL compartilhado com isolamento lógico por tenant |
+| Banco | PostgreSQL self-hosted na VPS, compartilhado com isolamento lógico por tenant |
 | Comunicação | HTTPS para API e WebSocket seguro para tempo real |
-| Recursos | Armazenamento de imagens/arquivos, possivelmente S3 compatível |
+| Recursos | Supabase Storage Free inicialmente, buckets privados e possibilidade de migração |
 | Desenvolvimento | Docker Compose como opção de ambiente reproduzível |
 | Processamento | Um backend modular inicialmente, sem broker obrigatório |
 
-Começar simples. Não assumir necessidade de Redis, Kafka, RabbitMQ, Kubernetes ou microsserviços antes de evidência de escala ou disponibilidade. Fornecedor, regiões, domínio, capacidade e serviços específicos não estão definidos.
+Começar simples. Não assumir necessidade de Redis, Kafka, RabbitMQ, Kubernetes ou microsserviços antes de evidência de escala ou disponibilidade. O provedor inicial de arquivos está definido; regiões, domínio, capacidade operacional e demais serviços específicos não estão definidos.
 
 ## Preocupações operacionais
 
@@ -27,8 +27,12 @@ Começar simples. Não assumir necessidade de Redis, Kafka, RabbitMQ, Kubernetes
 
 ## Pendências
 
-Modelo de implantação, CI/CD, ambientes, gestão de segredos, armazenamento definitivo, retenção, backups, métricas, capacidade por sessão, latência aceitável e escalabilidade horizontal. Não há manifests, pipelines, provisionamento ou plano operacional nesta etapa.
+Modelo de implantação, CI/CD, ambientes, gestão de segredos, evolução do armazenamento, retenção, backups, métricas, capacidade por sessão, latência aceitável e escalabilidade horizontal. Não há manifests, pipelines, provisionamento ou plano operacional nesta etapa.
 
 ## Referência de arquitetura de dados
 
 Consultar a [baseline de banco 0.1](../architecture/database/README.md) para isolamento lógico, armazenamento de assets e consistência; nenhuma topologia, fornecedor ou provisionamento é autorizado por ela.
+
+## Decisão de armazenamento e capacidade
+
+Consultar [storage.md](storage.md) para a decisão Supabase Storage Free, projeções de arquivos, PostgreSQL e egress, cache e alternativas de expansão. Nenhum provisionamento autorizado.

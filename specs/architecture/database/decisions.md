@@ -15,7 +15,7 @@ Data: 2026-12-02. Revisão aprovada pelo responsável como ponto de partida evol
 | DB-009 | Baseline candidata | RLS como defesa adicional, transações e idempotência; outbox e auditoria seletiva a avaliar. |
 | DB-010 | Hipótese aberta | Mundo persistente e uma sessão ativa por mundo; campanhas paralelas e política de retomada ainda não fechadas. |
 | DB-011 | Hipótese aberta | Convites com acesso sem conta, identidade temporária e granularidade das permissões. |
-| DB-012 | Hipótese aberta | Armazenamento de objetos privado; fornecedor, estratégia de URL e ciclo de vida de arquivos a decidir. |
+| DB-012 | Acordo inicial | Supabase Storage Free para objetos privados; PostgreSQL permanece na VPS. Estratégia de URL e ciclo de vida ainda a decidir. Ver [decisão de infraestrutura](../../infrastructure/storage.md). |
 | DB-013 | Hipótese aberta | Habilidades atribuídas a definições, com política de propagação, cópia ou override individual nas instâncias a definir. |
 | DB-014 | Hipótese aberta | Cardinalidade de tokens por instância, representação de névoa, efeitos globais e política de exclusão. |
 

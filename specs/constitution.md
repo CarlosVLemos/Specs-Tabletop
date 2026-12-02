@@ -26,9 +26,9 @@ Movimento limitado por distância é opcional. Habilidades podem automatizar cus
 
 ## Direção técnica em discussão
 
-Go para backend; Vue/TypeScript, Pinia e Vuetify como base existente do frontend; monólito modular, comunicação orientada a eventos, REST e WebSocket; PostgreSQL compartilhado com isolamento lógico; armazenamento de imagens separado como hipótese. Docker Compose é uma proposta inicial, não uma obrigação de implantação.
+Go para backend; Vue/TypeScript, Pinia e Vuetify como base existente do frontend; monólito modular, comunicação orientada a eventos, REST e WebSocket; PostgreSQL compartilhado com isolamento lógico, self-hosted na VPS; Supabase Storage Free como provedor inicial exclusivo de arquivos, conforme [decisão de armazenamento](infrastructure/storage.md). Docker Compose é uma proposta inicial, não uma obrigação de implantação.
 
-Nenhuma versão, biblioteca nova, protocolo de mensagens detalhado, fornecedor ou topologia é aprovada por este documento.
+A escolha inicial de armazenamento não aprova outras versões, bibliotecas, protocolos detalhados, fornecedores ou topologias.
 
 ## Segurança e qualidade
 
