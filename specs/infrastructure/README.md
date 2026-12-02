@@ -28,3 +28,7 @@ Começar simples. Não assumir necessidade de Redis, Kafka, RabbitMQ, Kubernetes
 ## Pendências
 
 Modelo de implantação, CI/CD, ambientes, gestão de segredos, armazenamento definitivo, retenção, backups, métricas, capacidade por sessão, latência aceitável e escalabilidade horizontal. Não há manifests, pipelines, provisionamento ou plano operacional nesta etapa.
+
+## Referência de arquitetura de dados
+
+Consultar a [baseline de banco 0.1](../architecture/database/README.md) para isolamento lógico, armazenamento de assets e consistência; nenhuma topologia, fornecedor ou provisionamento é autorizado por ela.

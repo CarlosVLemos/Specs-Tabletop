@@ -49,3 +49,7 @@ O levantamento anterior encontrou erros de tipagem, inconsistências de zoom/arr
 ## Pendências
 
 Motor gráfico final, design tokens, organização exata de painéis, resolução mínima, acessibilidade, componentes e stores definitivos, estratégia de testes, persistência local e comportamento de reconexão. Nenhuma implementação foi autorizada.
+
+## Referência de dados e integração
+
+A [baseline de banco 0.1](../architecture/database/README.md) separa assets, objetos espaciais, definições reutilizáveis e instâncias de atores. O token é uma representação visual de uma instância; o mestre pode escolher a quantidade a inserir a partir de um modelo. A cor opcional dos recursos serve apenas à apresentação. A estrutura do banco não define diretamente os contratos de API.

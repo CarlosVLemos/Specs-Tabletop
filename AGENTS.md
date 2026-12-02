@@ -20,3 +20,7 @@ Este repositório contém o contrato conceitual e, futuramente, as especificaç�
 ## Convenção futura
 
 Uma feature, quando autorizada, poderá ocupar `specs/<area>/<nome-da-feature>/`, com `spec.md` (comportamento e aceite), `plan.md` (decisões técnicas e impacto) e `tasks/` (execução). Não criar esses artefatos apenas porque a convenção existe.
+
+## Referências entre áreas
+
+Ao discutir alterações que cruzem backend, frontend ou infraestrutura, consultar os respectivos documentos, a constituição e a arquitetura. Para dados, consultar também a [baseline de banco](specs/architecture/database/README.md); ela não autoriza migrations ou implementação.

@@ -47,3 +47,7 @@ Runtime por sessão com goroutines/channels e processamento ordenado é hipótes
 ## Pendências
 
 Schema definitivo, identidade de instâncias e personagens, persistência entre sessões, regras de unidades/distância, contrato de comandos/eventos, autenticação e convite, granularidade de visibilidade, limites de recursos e expressões de dados.
+
+## Referência de modelagem de dados
+
+Consultar a [baseline de banco 0.1](../architecture/database/README.md) para as estruturas candidatas, separação de definições e instâncias, valores iniciais/correntes de recursos e consistência de comandos. A modelagem física e a persistência entre sessões continuam abertas.

@@ -66,3 +66,7 @@ flowchart LR
 ```
 
 O servidor é autoridade sobre o estado compartilhado e permissões; o cliente executa renderização, animações e interações locais. Ações de edição devem poder ser reutilizadas antes e durante a sessão. Comandos expressam intenção; eventos representam alterações confirmadas. Monólito modular orientado a eventos é a direção inicial sugerida, não uma decisão de microserviços ou Event Sourcing.
+
+## Arquitetura de dados
+
+A [baseline de banco 0.1](database/README.md) registra a modelagem revisada: definições e instâncias de atores, objetos com referência opcional à instância (sem tabela dedicada de tokens), recursos genéricos e assets reutilizáveis. Os diagramas acima são conceituais; o dicionário de dados revisado é a referência para nomes de tabelas candidatos.

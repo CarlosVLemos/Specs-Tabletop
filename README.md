@@ -29,3 +29,7 @@ specs/<area>/<nome-da-feature>/
 A estrutura acima é uma convenção futura. Nenhuma feature, plano de execução ou tarefa será criada nesta etapa.
 
 As decisões de produto registradas são o ponto de partida; propostas técnicas são revisáveis e questões pendentes não devem ser tratadas como requisitos aprovados.
+
+## Arquitetura de dados
+
+- [Baseline de banco de dados 0.1](specs/architecture/database/README.md) — modelagem relacional inicial, dicionário, relacionamentos, isolamento e decisões.

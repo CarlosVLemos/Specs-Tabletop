@@ -1,0 +1,48 @@
+# Arquitetura de dados — baseline 0.1
+
+**Estado:** contrato inicial aprovado para evolução documental em 2026-12-02. Não é schema físico homologado, migration ou autorização de implementação.
+
+## Referências
+
+- [Constituição](../../constitution.md)
+- [Arquitetura](../README.md)
+- [Backend](../../backend/README.md)
+- [Frontend](../../frontend/README.md)
+- [Infraestrutura](../../infrastructure/README.md)
+
+## Objetivo
+
+Modelar o Tabletop em um banco relacional compartilhado, com isolamento entre tenants, integridade referencial, suporte a sistemas Homebrew e operações em tempo real. O mestre é a autoridade narrativa; o banco não interpreta regras de combate.
+
+## Organização candidata
+
+PostgreSQL, um banco, schemas por domínio e não por tenant. Os schemas são namespaces, não serviços independentes nem fronteiras de autorização por si mesmos.
+
+| Schema | Responsabilidade | Tabelas candidatas |
+|---|---|---:|
+| identity | Usuários, tenants, vínculos | 3 |
+| world | Mundos e regras | 2 |
+| asset | Arquivos e pastas | 2 |
+| scene | Cenários, objetos, grade, ações, névoa, efeitos | 6 |
+| actor | Definições, instâncias, recursos e marcadores | 6 |
+| combat | Habilidades, atribuições e custos | 3 |
+| session | Sessões, participantes, convites, controle e turnos | 6 |
+| communication | Chat e rolagens | 2 |
+| audit | Auditoria | 1 |
+| integration | Idempotência e outbox | 2 |
+| **Total** | Inventário candidato, não escopo de primeira entrega | **33** |
+
+## Princípio central de reutilização
+
+O mestre cadastra uma vez e reutiliza quantas vezes quiser; cada instância possui estado independente. Arquivos físicos são referenciados por assets. Definições de atores contêm valores iniciais, enquanto instâncias contêm estado corrente. Tokens são objetos de cenário vinculados a instâncias, sem tabela dedicada. Recursos possuem definições genéricas, com cor de apresentação opcional.
+
+## Documentos
+
+- [Conventions](conventions.md): nomenclatura, tipos, ciclo de vida e JSONB.
+- [Data dictionary](data-dictionary.md): inventário de tabelas e colunas candidatas.
+- [Relationships](relationships.md): relações, cardinalidades e invariantes.
+- [Multi-tenancy](multi-tenancy.md): isolamento, autorização e integridade composta.
+- [Consistency](consistency.md): concorrência, transações, índices e tempo real.
+- [Decisions](decisions.md): acordos e pendências.
+
+O modelo deve ser revisado antes de qualquer implementação. Persistência de campanha, tipos finais, constraints, permissões detalhadas, índices e estratégias de recuperação permanecem sujeitos à validação.

@@ -1,0 +1,98 @@
+# Dicionário de dados — proposta lógica 0.1
+
+Referências: [baseline](README.md), [convenções](conventions.md), [relacionamentos](relationships.md), [backend](../../backend/README.md), [frontend](../../frontend/README.md).
+
+Inventário de tabelas e colunas candidatas. PK = chave primária; FK = referência; UQ = unicidade. As listas são indicativas, não DDL. As FKs devem respeitar os escopos compostos descritos em [multi-tenancy](multi-tenancy.md); a nulabilidade, defaults, tipos exatos, ações referenciais, CHECKs e índices definitivos são pendências. Em particular, version é seletivo, não convenção obrigatória. UUID nas chaves é a direção inicial.
+
+## identity
+
+| Tabela | Colunas candidatas e tipos | Finalidade |
+|---|---|---|
+| users | id UUID PK; email TEXT UQ; password_hash TEXT (se autenticação local); display_name VARCHAR(100); status VARCHAR(20); email_verified_at TIMESTAMPTZ opcional; created_at, updated_at TIMESTAMPTZ | Conta global. Não possui is_master; normalização de e-mail e autenticação a decidir. |
+| tenants | id UUID PK; name VARCHAR(150); status VARCHAR(20); created_at, updated_at, archived_at TIMESTAMPTZ (arquivamento opcional) | Espaço administrativo. |
+| tenant_memberships | tenant_id, user_id UUID PK composta/FKs; role VARCHAR(30); created_at TIMESTAMPTZ | Vínculo administrativo; papéis candidatos owner/admin/editor. Jogadores convidados não recebem membership automaticamente. |
+
+## world
+
+| Tabela | Colunas candidatas e tipos | Finalidade |
+|---|---|---|
+| worlds | id UUID PK; tenant_id UUID FK; name VARCHAR(150); description TEXT; cover_asset_id UUID FK opcional; system_name VARCHAR(150) opcional; settings JSONB; created_by UUID FK; created_at, updated_at, archived_at TIMESTAMPTZ (arquivamento opcional) | Mundo pertencente a um tenant. system_name apenas descritivo. |
+| rules | id UUID PK; tenant_id, world_id UUID FKs; title VARCHAR(200); content TEXT; visibility VARCHAR(20); sort_order INTEGER; created_at, updated_at TIMESTAMPTZ | Regras Homebrew textuais; inicialmente gerenciamento privado pelo mestre. |
+
+## asset
+
+| Tabela | Colunas candidatas e tipos | Finalidade |
+|---|---|---|
+| assets | id UUID PK; tenant_id UUID FK; folder_id UUID FK opcional (se pastas adotadas); name VARCHAR(200); original_filename TEXT; storage_key TEXT UQ; media_type VARCHAR(100); size_bytes BIGINT; width, height INTEGER opcionais; checksum TEXT opcional; status VARCHAR(20); metadata JSONB opcional; created_by UUID FK; created_at, archived_at TIMESTAMPTZ (arquivamento opcional) | Metadados e referência a um arquivo físico, sem duplicar imagens por cenário. |
+| folders | id UUID PK; tenant_id UUID FK; parent_id UUID FK opcional; name VARCHAR(150); created_at TIMESTAMPTZ | Organização opcional da biblioteca; impedir ciclos de hierarquia. |
+
+Exemplo: storage_key = tenants/tenant-001/assets/chest-001.png. Cem objetos podem usar o mesmo asset; a posição de cada objeto é independente. Mapas e retratos também referenciam assets. O armazenamento externo é a hipótese inicial; nenhum fornecedor definido.
+
+## scene
+
+| Tabela | Colunas candidatas e tipos | Finalidade |
+|---|---|---|
+| scenes | id UUID PK; tenant_id, world_id UUID FKs; name VARCHAR(150); description TEXT; background_asset_id UUID FK opcional; parent_scene_id UUID FK opcional; width, height INTEGER; version BIGINT se necessário; created_at, updated_at, archived_at TIMESTAMPTZ (arquivamento opcional) | Mapa importado e dimensões lógicas; hierarquia organizacional opcional, sem determinar a navegação. |
+| grid_settings | scene_id UUID PK/FK; tenant_id UUID FK; enabled, snap_enabled BOOLEAN; cell_size, distance_per_cell, line_width, line_opacity, offset_x, offset_y NUMERIC; distance_unit, line_color VARCHAR(20) | Grade, escala, aparência e alinhamento, em relação 1:1. |
+| layers | id UUID PK; tenant_id, scene_id UUID FKs; name VARCHAR(100); layer_type VARCHAR(30); sort_order INTEGER; visible, locked BOOLEAN; opacity NUMERIC | Organização espacial e renderização. Visibilidade visual não substitui autorização. |
+| objects | id UUID PK; tenant_id, world_id, scene_id, layer_id UUID FKs; asset_id UUID FK opcional; actor_instance_id UUID FK opcional; name VARCHAR(150); object_type VARCHAR(30); position_x, position_y, width, height, rotation, opacity NUMERIC; sort_order INTEGER; visibility VARCHAR(20); locked BOOLEAN; properties JSONB; version BIGINT se necessário; created_at, updated_at TIMESTAMPTZ | Objeto genérico: imagem, marcador, zona, token etc. A imagem referenciada e a transformação espacial são independentes. |
+| object_actions | id UUID PK; tenant_id, world_id, object_id UUID FKs; action_type, trigger_type, authorization VARCHAR(30); target_scene_id UUID FK opcional; target_position_x, target_position_y NUMERIC opcionais; enabled BOOLEAN; configuration JSONB | Ações configuráveis, sobretudo navegação. Destino relacional, não escondido no JSONB. |
+| fog_regions | id UUID PK; tenant_id, scene_id UUID FKs; geometry JSONB; operation VARCHAR(20); sort_order INTEGER; created_at TIMESTAMPTZ | Proposta de regiões de ocultação/revelação. Representação vetorial ou raster ainda em avaliação. |
+| effects | id UUID PK; tenant_id, scene_id UUID FKs; object_id UUID FK UQ; effect_type VARCHAR(50); configuration JSONB; enabled BOOLEAN; started_at, expires_at TIMESTAMPTZ opcionais | Fenômeno visual ligado ao objeto espacial, sem processamento de partículas no banco. Efeitos globais e temporários precisam de validação de modelagem. |
+
+Uma porta não precisa de um tipo próprio: pode ser uma imagem com ação navigate_scene. Uma zona pode não possuir asset. actor_instance_id preenchido representa um token de ator; NULL representa objeto comum. Não criar tabela actor.tokens.
+
+## actor
+
+| Tabela | Colunas candidatas e tipos | Finalidade |
+|---|---|---|
+| definitions | id UUID PK; tenant_id, world_id UUID FKs; name VARCHAR(150); actor_type VARCHAR(30); description TEXT; portrait_asset_id UUID FK opcional; movement_limit_enabled BOOLEAN; movement_limit NUMERIC opcional; metadata JSONB; created_at, updated_at, archived_at TIMESTAMPTZ (arquivamento opcional) | Modelo reutilizável de personagem, NPC ou monstro. |
+| instances | id UUID PK; tenant_id, world_id, definition_id UUID FKs; name VARCHAR(150); status VARCHAR(20); metadata JSONB; created_at, updated_at, archived_at TIMESTAMPTZ (arquivamento opcional) | Entidade individual com identidade persistente. Overrides e estados finais ainda a definir. |
+| resource_definitions | id UUID PK; tenant_id, world_id UUID FKs; name VARCHAR(100); description TEXT; color VARCHAR(20) opcional; icon_asset_id UUID FK opcional; allow_negative, allow_overflow BOOLEAN | Recurso genérico do mundo. Cor apenas para apresentação; fallback ao tema. |
+| default_resources | tenant_id, world_id, actor_definition_id, resource_definition_id UUID FKs; PK composta (actor_definition_id, resource_definition_id); initial_value NUMERIC; max_value NUMERIC opcional | Valores iniciais para gerar novas instâncias. |
+| resources | tenant_id, world_id, actor_instance_id, resource_definition_id UUID FKs; PK composta (actor_instance_id, resource_definition_id); current_value NUMERIC; max_value NUMERIC opcional; version BIGINT somente se necessário; updated_at TIMESTAMPTZ | Valores independentes de cada entidade; não EAV irrestrito. |
+| markers | id UUID PK; tenant_id, actor_instance_id UUID FKs; name VARCHAR(100); description TEXT; color VARCHAR(20) opcional; icon_asset_id UUID FK opcional; created_at TIMESTAMPTZ | Condições narrativas manuais, sem automação obrigatória por turno. |
+
+Fluxo: cadastrar Goblin uma vez, escolher quantidade 10, criar dez instâncias e copiar valores iniciais em uma operação consistente; colocar os respectivos objetos no cenário. Cada goblin perde vida independentemente. Se todos forem derrotados, basta inserir outra quantidade a partir da mesma definição. Alterar HP inicial afeta futuras instâncias, não sobrescreve HP atual. Não impor morte automática ao atingir zero. Como atributos da definição são propagados ou congelados nas instâncias, e a cardinalidade de representações espaciais, serão decididos antes do schema físico.
+
+## combat
+
+| Tabela | Colunas candidatas e tipos | Finalidade |
+|---|---|---|
+| abilities | id UUID PK; tenant_id, world_id UUID FKs; name VARCHAR(150); description TEXT; dice_expression VARCHAR(200) opcional; icon_asset_id UUID FK opcional; created_at, updated_at TIMESTAMPTZ | Habilidade reutilizável: descrição, dado e custo opcional. |
+| ability_costs | tenant_id, world_id, ability_id, resource_definition_id UUID FKs; PK composta (ability_id, resource_definition_id); amount NUMERIC | Custo ligado ao recurso correto; suporte estrutural candidato a vários custos. |
+| actor_abilities | tenant_id, world_id, actor_definition_id, ability_id UUID FKs; PK composta (actor_definition_id, ability_id); sort_order INTEGER; assigned_at TIMESTAMPTZ | Atribuição candidata de habilidade a um modelo reutilizável. Política de cópia, atualização e overrides individuais em instâncias permanece aberta. |
+
+O resultado da rolagem não é semanticamente dano/cura; o mestre interpreta. Não criar tabelas de resistências ou fórmulas universais. Validar custo e expressão; a aplicação da habilidade deve ser atômica.
+
+## session
+
+| Tabela | Colunas candidatas e tipos | Finalidade |
+|---|---|---|
+| sessions | id UUID PK; tenant_id, world_id, host_user_id UUID FKs; presented_scene_id UUID FK opcional; name VARCHAR(150); status, participation_mode VARCHAR(20); settings JSONB; version BIGINT se necessário; created_at, started_at, ended_at TIMESTAMPTZ (início/fim opcionais) | Ciclo de vida e foco narrativo, distinto da localização dos atores. |
+| participants | id UUID PK; tenant_id, session_id UUID FKs; user_id UUID FK opcional se convidados sem conta forem adotados; display_name VARCHAR(100); role, status VARCHAR(20); permissions JSONB; joined_at, removed_at TIMESTAMPTZ (remoção opcional) | Participação temporária; identidade autenticada, não apenas nome. |
+| invites | id UUID PK; tenant_id, session_id UUID FKs; token_hash TEXT UQ; expires_at TIMESTAMPTZ; max_uses INTEGER opcional; use_count INTEGER; revoked_at TIMESTAMPTZ opcional; created_by UUID FK; created_at TIMESTAMPTZ | Convite candidato, token original não armazenado. Consumo atômico. |
+| actor_controls | id UUID PK; tenant_id, world_id, session_id, participant_id, actor_instance_id UUID FKs; permissions JSONB; granted_at, revoked_at TIMESTAMPTZ (revogação opcional) | Concessão/revogação de controle; autoridade do mestre independente. |
+| turn_trackers | id UUID PK; tenant_id, session_id, scene_id UUID FKs; current_entry_id UUID FK opcional; round_number INTEGER; enabled BOOLEAN | Organização opcional de turnos por cenário. |
+| turn_entries | id UUID PK; tenant_id, tracker_id, actor_instance_id UUID FKs; sort_order INTEGER; movement_used NUMERIC | Ordem e movimentação consumida, se habilitada. |
+
+A localização é derivada dos objetos de cenário vinculados às instâncias, não de presented_scene_id. A sessão pode apresentar outra cena sem transportar atores. Uma identidade temporária segura precisa ser projetada se acesso sem conta for escolhido. Persistência entre sessões não está fechada.
+
+## communication
+
+| Tabela | Colunas candidatas e tipos | Finalidade |
+|---|---|---|
+| messages | id UUID PK; tenant_id, session_id UUID FKs; participant_id UUID FK opcional para sistema; message_type VARCHAR(20); content TEXT; visibility VARCHAR(20); created_at TIMESTAMPTZ | Chat, mensagens de sistema e eventos apresentados. |
+| dice_rolls | id UUID PK; tenant_id, session_id UUID FKs; message_id UUID FK UQ; actor_instance_id, ability_id UUID FKs opcionais; expression TEXT; results JSONB; total NUMERIC; created_at TIMESTAMPTZ | Registro da expressão executada e resultado oficial. Exemplo 3d20+15: dados 17, 8, 12, total 52. |
+
+Destinatários individuais e rolagens secretas exigirão autorização e modelagem de audiência; visibility não basta para todos os casos.
+
+## audit e integration
+
+| Tabela | Colunas candidatas (a detalhar) | Finalidade |
+|---|---|---|
+| audit.events | id UUID PK; tenant_id UUID FK; world_id/session_id UUID opcionais conforme escopo; event_type TEXT; identificação do autor; payload JSONB; created_at TIMESTAMPTZ | Auditoria de alterações relevantes, sem pressupor Event Sourcing. |
+| integration.processed_commands | tenant_id, session_id UUID FKs; command_id UUID; identidade do emissor; fingerprint e resultado conforme política; processed_at TIMESTAMPTZ; unicidade candidata por sessão/comando | Idempotência de comandos e prevenção de desconto duplicado. |
+| integration.outbox_events | id UUID PK; tenant_id UUID FK; session_id UUID opcional; event_type TEXT; payload JSONB; created_at, published_at TIMESTAMPTZ (publicação opcional) | Publicação confiável após commit, ordenação e retry a definir. |
+
+As três tabelas auxiliares são propostas, não requisitos de primeira entrega. Os campos introduzidos para materializar as relações revisadas são candidatos; nenhuma definição de DDL foi validada.
