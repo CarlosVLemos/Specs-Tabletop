@@ -1,0 +1,30 @@
+# Infraestrutura — visão inicial
+
+**Estado:** hipóteses técnicas em discussão. Nenhum ambiente foi provisionado por este contrato.
+
+## Direção proposta
+
+| Componente | Hipótese inicial |
+|---|---|
+| Aplicação | Frontend web e backend Go |
+| Banco | PostgreSQL compartilhado com isolamento lógico por tenant |
+| Comunicação | HTTPS para API e WebSocket seguro para tempo real |
+| Recursos | Armazenamento de imagens/arquivos, possivelmente S3 compatível |
+| Desenvolvimento | Docker Compose como opção de ambiente reproduzível |
+| Processamento | Um backend modular inicialmente, sem broker obrigatório |
+
+Começar simples. Não assumir necessidade de Redis, Kafka, RabbitMQ, Kubernetes ou microsserviços antes de evidência de escala ou disponibilidade. Fornecedor, regiões, domínio, capacidade e serviços específicos não estão definidos.
+
+## Preocupações operacionais
+
+- Separar dados e acesso entre tenants, inclusive recursos visuais e sessões.
+- Autenticar conexões e controlar acesso temporário; revogação de permissão deve refletir nas conexões ativas.
+- Proteger segredos e arquivos privados; não enviar conteúdo oculto ao jogador.
+- Considerar reconexão, recuperação de estado após falha, ordenação de eventos e prevenção de ações duplicadas.
+- Diferenciar dados duráveis de presença efêmera; política de backup e restauração será definida posteriormente.
+- Evitar transmitir cada frame ou partícula: sincronizar configurações, posições e acontecimentos necessários; renderizar localmente.
+- Avaliar observabilidade, limites de upload, armazenamento, disponibilidade e custo antes de definir ambiente de produção.
+
+## Pendências
+
+Modelo de implantação, CI/CD, ambientes, gestão de segredos, armazenamento definitivo, retenção, backups, métricas, capacidade por sessão, latência aceitável e escalabilidade horizontal. Não há manifests, pipelines, provisionamento ou plano operacional nesta etapa.
