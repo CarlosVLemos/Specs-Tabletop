@@ -7,7 +7,7 @@
 - **World Builder:** mestre organiza mundos, cenários, personagens, biblioteca de recursos, habilidades e regras Homebrew privadas e gerenciáveis pelo mestre.
 - **Scene Builder:** imagem base, dimensões, grade, camadas, objetos, tokens, zonas, névoa, efeitos e conexões com outros cenários. Não desenha mapas do zero.
 - **Combat Engine:** movimentação livre ou limitada, medição, gerenciamento de HP e recursos, marcadores, turnos flexíveis e habilidades simples. Não decide a validade de ataques ou consequências narrativas.
-- **Session Engine:** participantes, permissões, controle de personagens, chat, dados, apresentação e edição sincronizadas durante a partida.
+- **Session Engine:** contexto temporário de compartilhamento de um mundo existente: participantes, permissões, controle de personagens, chat, dados e apresentação sincronizada; não exige início formal de partida para utilizar o mundo.
 - **Scene Effects:** clima, iluminação, fogo, gelo, vento, tornados e outros efeitos visuais associados a um cenário, sem física ou dano obrigatório.
 
 ## Organização conceitual
@@ -32,9 +32,9 @@ flowchart TD
   Participant -->|controle delegado| Character
 ```
 
-O diagrama representa relações conceituais, não tabelas ou cardinalidades definitivas. A conta de usuário, o tenant e o vínculo administrativo são conceitos distintos como proposta de evolução. A biblioteca reutilizável pode reunir recursos do mestre para diferentes cenários; o escopo exato de compartilhamento entre mundos ainda está aberto.
+O diagrama representa relações conceituais, não tabelas ou cardinalidades definitivas. Mundo contém cenários; campanhas, cidades e regiões são organizadas por cenários, sem entidades próprias. O mestre pode utilizar o mundo sozinho, compartilhar sua tela externamente ou conceder acesso por link. Não se cria cópia do mundo ou dos cenários para uma sessão. A conta de usuário, o tenant e o vínculo administrativo são conceitos distintos como proposta de evolução. A biblioteca reutilizável pode reunir recursos do mestre para diferentes cenários; o escopo exato de compartilhamento entre mundos ainda está aberto.
 
-Separar asset (arquivo visual), definição reutilizável (objeto/personagem/habilidade) e instância posicionada no cenário é uma proposta útil. Personagem possui identidade e recursos independentes do token que o representa.
+Separar asset (arquivo visual), definição reutilizável (objeto/personagem/habilidade) e instância posicionada no cenário é uma proposta útil. Personagem possui identidade e recursos independentes do token que o representa. Uma instância pode ter múltiplas representações visuais; sua edição individual é permitida. A semântica de localização/movimento dessas representações e a propagação de alterações do modelo continuam abertas.
 
 ## Navegação e direção de sessão
 
@@ -46,12 +46,12 @@ Distinguir localização do personagem, cenário em edição e cenário apresent
 
 | Estado | Conteúdo |
 |---|---|
-| Mundo/documento | Cenários, recursos, regras, definições e configurações |
-| Sessão compartilhada | Participantes, controle, apresentação, posições, recursos correntes, marcadores e alterações ao vivo |
+| Mundo/documento | Cenários, regras, definições, configurações, instâncias, posições e recursos correntes persistentes; histórico de comunicação |
+| Sessão compartilhada | Participantes temporários, controle delegado, apresentação e coordenação de alterações ao vivo sobre o próprio mundo |
 | Presença | Conexões e informações transitórias |
 | Local | Zoom, câmera, seleção e organização dos painéis |
 
-A duração da conexão não deve, por si só, definir a duração dos dados. A política de salvar, restaurar, descartar ou incorporar alterações ao mundo e o modelo de campanhas permanecem abertos.
+A duração da conexão não define a duração dos dados. O fim do acesso não reinicializa o mundo. Posições e recursos correntes persistem entre partidas; não há separação entre cenário original e cenário em partida. A edição do cenário exige salvamento pelo mestre e aviso de alterações não salvas. Operações aplicáveis do mestre são registradas para desfazer/refazer (Ctrl+Z/Ctrl+Y). O momento de persistência das ações ao vivo, a abrangência e duração do histórico e o tratamento de alterações concorrentes permanecem abertos. O histórico do chat é persistente, com acesso híbrido: mestre acessa histórico autorizado do mundo; convidados acessam o contexto atual. Rolagens secretas do mestre não são entregues aos jogadores; mensagens privadas entre jogadores ficam fora do escopo.
 
 ## Integração proposta
 

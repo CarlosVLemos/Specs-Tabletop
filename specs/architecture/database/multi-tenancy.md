@@ -6,7 +6,7 @@ Referências: [constituição](../../constitution.md), [infraestrutura](../../in
 
 Um PostgreSQL compartilhado, tabelas compartilhadas com tenant_id. Schemas agrupam domínios; não criar schema por mestre. Usuário global separado de tenant e membership. Não existe is_master global. Uma conta pode administrar seu tenant e participar de outra sessão com autoridade limitada.
 
-Participantes convidados não ganham acesso ao tenant. O mestre delega e revoga controle por ator e sessão. A decisão de suportar pessoas sem conta permanece aberta; caso adotada, deve existir identidade temporária autenticada e revogável.
+Participantes convidados não ganham acesso ao tenant. O mestre delega e revoga controle por ator e sessão. Convidados sem conta entram por link informando apenas nome; não são reconhecidos automaticamente em partidas futuras. Acesso temporário com duração padrão de uma hora, prorrogável pelo mestre, e dez convidados por padrão. Deve existir identidade temporária autenticada e revogável. Limite absoluto, semântica de validade do link e reconexão ainda estão abertos.
 
 ## Integridade referencial
 
@@ -20,8 +20,10 @@ RLS é proposta de defesa adicional, não substituto da autorização no backend
 
 Validar a autoridade da sessão em cada comando, e filtrar respostas, snapshots, eventos WebSocket, chat e acesso aos arquivos. O jogador não deve receber objetos secretos, regras privadas ou dados ocultos apenas porque o frontend consegue escondê-los.
 
+Névoa coletiva não elimina a necessidade de filtrar dados ocultos. Histórico de chat e rolagens é persistente com acesso híbrido; convidados só acessam o contexto atual autorizado, e rolagens secretas do mestre não podem ser entregues aos jogadores. Não há mensagens privadas entre jogadores.
+
 Assets privados: armazenar chaves de objetos; entregar acesso somente mediante autorização (URLs temporárias ou mecanismo equivalente). Avaliar expiração, cache e revogação. Hash de tokens de convite, limitação de uso e expiração são propostas. Nunca registrar credenciais ou tokens em logs/auditoria.
 
 ## Pendências
 
-Matriz de autorização, identidade temporária, política de RLS, gerenciamento de contexto do pool, visibilidade por participante, retenção e testes de isolamento.
+Matriz de autorização, mecanismo de identidade temporária, política de RLS, gerenciamento de contexto do pool, visibilidade por participante, retenção e testes de isolamento.

@@ -18,10 +18,10 @@ Começar simples. Não assumir necessidade de Redis, Kafka, RabbitMQ, Kubernetes
 ## Preocupações operacionais
 
 - Separar dados e acesso entre tenants, inclusive recursos visuais e sessões.
-- Autenticar conexões e controlar acesso temporário; revogação de permissão deve refletir nas conexões ativas.
+- Autenticar conexões e controlar acesso temporário de convidados sem conta (uma hora por padrão, prorrogável pelo mestre; dez convidados por padrão); revogação de permissão deve refletir nas conexões ativas.
 - Proteger segredos e arquivos privados; não enviar conteúdo oculto ao jogador.
 - Considerar reconexão, recuperação de estado após falha, ordenação de eventos e prevenção de ações duplicadas.
-- Diferenciar dados duráveis de presença efêmera; política de backup e restauração será definida posteriormente.
+- Diferenciar dados duráveis de presença efêmera; detalhamento de backup e restauração foi adiado; não há estratégia aprovada.
 - Evitar transmitir cada frame ou partícula: sincronizar configurações, posições e acontecimentos necessários; renderizar localmente.
 - Avaliar observabilidade, limites de upload, armazenamento, disponibilidade e custo antes de definir ambiente de produção.
 

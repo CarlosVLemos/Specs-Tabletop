@@ -26,16 +26,19 @@ Referência escolhida: conceito 8 — Estúdio Dockável, inspirado em editores 
 └───────────────────────────────────────────────────────────┘
 ```
 
-Explorador, ferramentas, camadas, inspetor, status e abas constituem a organização de referência. Chat, iniciativa, dados e participantes podem ocupar painéis conforme o contexto. Painéis recolhíveis/redimensionáveis e preferências são propostas naturais; docking livre e registro dinâmico não estão aprovados para a primeira entrega.
+Explorador, ferramentas, camadas, inspetor, status e abas constituem a organização de referência. Chat, turnos, dados e participantes podem ocupar painéis conforme o contexto. Painéis recolhíveis/redimensionáveis e preferências são propostas naturais; docking livre e registro dinâmico não estão aprovados para a primeira entrega.
 
 ## Capacidades da interface
 
 - Configurar mapa, grade, dimensões, escala, cor, espessura e opacidade.
 - Inserir e mover tokens, objetos, marcadores e zonas; vincular objetos a outros cenários.
 - Gerenciar recursos/HP, descrição de habilidades, custos, rolagens e condições simples.
-- Aplicar névoa, revelação e efeitos visuais de cenário (chuva, fogo, gelo, vento etc.).
+- Aplicar névoa coletiva, compartilhada por todos os jogadores, revelação e efeitos visuais de cenário (chuva, fogo, gelo, vento etc.); detalhamento de efeitos durante o desenvolvimento.
 - Alternar entre cenários abertos, sem confundir edição local, apresentação pública e localização dos personagens.
-- Mostrar chat, dados, participantes e autoridade delegada em sessão.
+- Mostrar chat público, dados, participantes e autoridade delegada; histórico híbrido persistente, sem mensagens privadas entre jogadores. Rolagens secretas do mestre não aparecem na interface dos jogadores.
+- Organizador opcional de turnos: barra lateral compacta com retratos dos atores, inspirada visualmente na barra de mobilidade de Black Clover Mobile, sem importar a mecânica de mobilidade. Mostrar ator atual e próximos; mestre organiza/avança a ordem, jogador pode encerrar o próprio turno. Arraste e animações são propostas, não requisitos aprovados.
+- Salvar manualmente alterações de edição do cenário e alertar ao tentar sair com alterações não salvas. Ctrl+Z/Ctrl+Y para operações aplicáveis do mestre; alcance e duração do histórico ainda abertos.
+- Permitir ao mestre utilizar o mundo sozinho ou disponibilizar link temporário; ingresso de convidados apenas com nome.
 - Permitir que o mestre prepare conteúdo sem revelar informações privadas. A interface não substitui autorização do backend.
 
 ## Base existente e direção técnica

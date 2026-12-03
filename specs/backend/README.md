@@ -14,9 +14,9 @@ Um objeto pode possuir uma ação configurável de navegação para outro cenár
 
 ### Personagens e combate
 
-Personagens, NPCs e monstros podem ser representados por tokens derivados de imagens. Vida e demais recursos são gerenciados manualmente pelo mestre, com valores ajustáveis. Utilizar conceitos genéricos para recursos (nome, valor atual e, quando aplicável, máximo), evitando colunas específicas para cada sistema Homebrew. A modelagem relacional ou JSONB ainda será discutida.
+Personagens, NPCs e monstros podem ser representados por tokens derivados de imagens. Vida e demais recursos são gerenciados manualmente pelo mestre, com valores ajustáveis. Utilizar conceitos genéricos para recursos (nome, valor atual e, quando aplicável, máximo), evitando colunas específicas para cada sistema Homebrew. A baseline relacional separa definições, instâncias e recursos correntes; os detalhes físicos ainda serão discutidos.
 
-Movimento por distância pode ser habilitado ou desabilitado; o mestre decide a regra de deslocamento e suas exceções. Medição, marcadores e ordem de turnos ajudam a narrar, sem regras rígidas de iniciativa, dano, cura, duração ou colisão.
+Movimento por distância pode ser habilitado ou desabilitado; o mestre decide a regra de deslocamento e suas exceções. O organizador de turnos é opcional, predominantemente visual, com atores e ordem definidos pelo mestre. O jogador movimenta seu ator delegado no próprio turno, respeitando o limite de distância quando habilitado, e pode encerrá-lo; o mestre controla inimigos e pode encerrar/avançar turnos a qualquer momento. Sem iniciativa automática obrigatória, simulação de combate ou regras rígidas de dano, cura, duração ou colisão. Atores admitem edição individual e múltiplas representações da mesma instância.
 
 ### Habilidades e dados
 
@@ -24,9 +24,11 @@ Cadastro simples: nome, descrição, expressão de dados e custo vinculado a um 
 
 Reutilização de habilidades por diferentes personagens, ajustes individuais, custos múltiplos e exceções manuais são extensões a discutir. A habilidade não deve exigir uma ficha ou motor de regras completo.
 
-Chat deve aceitar expressões como `1d20`, `1d100` e, como evolução natural, bônus como `2d6+3`. Rolagens oficiais são geradas pelo backend e apresentadas aos participantes autorizados.
+Chat deve aceitar expressões como `1d20`, `1d100` e, como evolução natural, bônus como `2d6+3`. Rolagens oficiais são geradas pelo backend; o mestre pode realizar rolagens secretas, não entregues aos jogadores. Chat público conforme permissões, sem mensagens privadas entre jogadores. Histórico de mensagens e rolagens persiste entre partidas, com acesso híbrido: mestre acessa histórico autorizado do mundo e convidados, apenas contexto atual autorizado. Limites e gramática das expressões serão definidos durante a implementação. Comunicação privada mestre-jogador ainda não decidida.
 
 ### Sessão
+
+O mestre usa o mundo sem início formal de sessão, compartilha a tela externamente ou disponibiliza link de acesso. Sessão é o contexto temporário de participação e interação no mundo existente, sem cópia de cenário. Cadastro de conta com nome de usuário, e-mail e senha; convidado sem conta informa somente nome, sem reconhecimento persistente em partidas futuras. Acesso de uma hora por padrão, prorrogável pelo mestre; dez convidados por padrão. O limite máximo absoluto e a relação entre validade do link e acesso individual ainda estão abertos.
 
 Sessões temporárias controladas pelo mestre:
 - Apresentação passiva, participação ativa ou combinação das duas.
@@ -35,6 +37,9 @@ Sessões temporárias controladas pelo mestre:
 - Personagens podem permanecer em ambientes distintos; o mestre alterna a narrativa.
 - Construção e alterações do cenário em tempo real, com publicação/visibilidade controlada pelo mestre.
 - O mestre escolhe o cenário de início, inclusive o anterior, sem progressão obrigatória.
+- Posições e recursos correntes dos atores persistem entre partidas; encerrar o acesso não reinicia o mundo. O cenário é único, editável antes e durante a partida.
+- Edição do cenário com salvamento manual e aviso de alterações não salvas; registrar operações aplicáveis do mestre para Ctrl+Z/Ctrl+Y. Momento de persistência das ações ao vivo e abrangência do histórico ainda abertos.
+- Névoa compartilhada por todos os jogadores; detalhes de efeitos visuais serão definidos durante o desenvolvimento.
 
 ## Sincronização e consistência — proposta
 
@@ -42,15 +47,15 @@ REST para operações convencionais e WebSocket para comandos e atualizações c
 
 Uma ativação com custo e rolagem deve ser consistente; reenvios não devem descontar duas vezes. O backend valida tenant, sessão, autoridade e restrições operacionais antes de publicar o resultado aos destinatários autorizados. Não interpreta a narrativa.
 
-Runtime por sessão com goroutines/channels e processamento ordenado é hipótese a avaliar. Persistência, atomicidade, idempotência, recuperação e reconexão precisam ser definidas antes da implementação; não se assume Event Sourcing.
+Runtime por sessão com goroutines/channels e processamento ordenado é hipótese a avaliar. Momento de persistência, atomicidade, idempotência, recuperação e reconexão precisam ser detalhados antes da implementação; não se assume Event Sourcing.
 
 ## Pendências
 
-Schema definitivo, identidade de instâncias e personagens, persistência entre sessões, regras de unidades/distância, contrato de comandos/eventos, autenticação e convite, granularidade de visibilidade, limites de recursos e expressões de dados.
+Schema definitivo, semântica operacional de múltiplas representações, propagação de modelos, momento de persistência, regras de unidades/distância, contrato de comandos/eventos, mecanismo técnico de autenticação e convite, permissões detalhadas, limites de recursos e expressões de dados, simultaneidade e reconexão.
 
 ## Referência de modelagem de dados
 
-Consultar a [baseline de banco 0.1](../architecture/database/README.md) para as estruturas candidatas, separação de definições e instâncias, valores iniciais/correntes de recursos e consistência de comandos. A modelagem física e a persistência entre sessões continuam abertas.
+Consultar a [baseline de banco 0.1](../architecture/database/README.md) para as estruturas candidatas, separação de definições e instâncias, valores iniciais/correntes de recursos e consistência de comandos. A modelagem física e a política de gravação das ações ao vivo continuam abertas; a continuidade de posições e recursos está acordada.
 
 ## Armazenamento de assets
 

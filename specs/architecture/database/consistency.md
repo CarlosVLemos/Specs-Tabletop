@@ -6,7 +6,7 @@ Referências: [backend](../../backend/README.md), [infraestrutura](../../infrast
 
 O banco guarda os dados duráveis; o runtime da sessão pode coordenar alterações em memória, mas não é garantia única de integridade. Presença, cursor e zoom local não exigem persistência por evento. Sincronizar estado lógico, não frames, partículas ou cada pixel do arraste.
 
-A política candidata mais simples é mundo persistente com sessão temporária, possivelmente uma sessão ativa por mundo para evitar conflitos. Não foi fechada como regra definitiva; campanhas paralelas, retomada de progresso e separação do estado base/estado em partida precisam de decisão.
+Mundo persistente e sessão temporária de compartilhamento são acordos: o cenário é único, não há cópia por partida; posições e recursos correntes dos atores permanecem. O mestre pode utilizar o mundo sem iniciar formalmente uma sessão. Uma sessão ativa por mundo continua apenas hipótese; simultaneidade, reconexão e momento de gravação das ações ao vivo ainda precisam de decisão. Edição de cenário exige salvamento manual e aviso de alterações não salvas.
 
 ## Operações concorrentes
 
@@ -16,6 +16,10 @@ A política candidata mais simples é mundo persistente com sessão temporária,
 - Transferências e revogações de controle precisam de consistência com a sessão e a autorização vigente.
 - version BIGINT somente onde necessário para detectar conflitos de edição. Não confundir com histórico ou tornar obrigatório.
 - Regras de allow_negative/allow_overflow devem ser verificadas com coerência transacional. CHECKs locais não consultam arbitrariamente outras tabelas; mecanismos adicionais serão decididos.
+
+## Histórico de operações
+
+Registrar operações aplicáveis do mestre para desfazer/refazer (Ctrl+Z/Ctrl+Y), inclusive remoção/reintrodução de elementos inseridos temporariamente quando aplicável. A abrangência, duração, granularidade, impacto de operações de outros participantes e persistência do histórico ainda serão definidos. Não equiparar version, auditoria, outbox e histórico de Undo/Redo nem pressupor Event Sourcing.
 
 ## Eventos e recuperação
 

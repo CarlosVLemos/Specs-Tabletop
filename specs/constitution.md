@@ -1,6 +1,6 @@
 # Constituição — Aether
 
-**Versão:** 0.1 — contrato conceitual inicial  
+**Versão:** 0.2 — contrato conceitual revisado  
 **Estado:** em discussão; não é uma especificação executável.
 
 ## Visão
@@ -17,14 +17,16 @@ Aether é uma plataforma de mestragem visual de RPG em tempo real. O mestre impo
 2. **Homebrew first:** nenhuma dependência obrigatória de D&D ou de um sistema específico. Recursos, marcadores, regras textuais e habilidades são flexíveis.
 3. **Image-first:** importar imagem, definir dimensões, grade e escala e usar o tabuleiro imediatamente. Não construir editor de mapas do zero.
 4. **Construção ao vivo:** criar e modificar cenários, objetos, personagens, efeitos e conexões enquanto a sessão acontece, sem sair da partida.
-5. **Sessões temporárias:** o mestre controla a apresentação, ingresso, retirada, atribuição e revogação de controle. Participação pode variar de espectador a jogador ativo.
+5. **Sessões temporárias:** o mundo é independente da sessão. O mestre pode utilizá-lo sozinho, compartilhar a tela externamente ou disponibilizar link de acesso temporário. Convidados entram apenas com nome, sem identidade persistente entre partidas; duração padrão de uma hora, prorrogável pelo mestre, e limite padrão de dez convidados. O mestre controla apresentação, ingresso, retirada e delegação de controle.
 6. **Navegação não linear:** componentes do cenário podem acionar transições, como hiperlinks/botões de ação do PowerPoint. O mestre conduz a troca de cenário.
 7. **Isolamento multi-tenant:** mestres compartilham infraestrutura de dados, mas não os dados privados uns dos outros. Acesso temporário não confere acesso administrativo ao mundo.
 8. **Simplicidade:** adicionar capacidades somente quando elas melhorarem a experiência; não exigir cadastro completo de regras para iniciar uma sessão.
+9. **Continuidade do mundo:** mundos contêm cenários; campanhas, cidades e regiões podem ser representadas por um ou mais cenários, sem entidades específicas. Sessões usam o mesmo estado do mundo, sem cópia de cenário. Posições e recursos correntes dos atores persistem entre partidas. O mestre salva a edição do cenário, recebe aviso de alterações não salvas e pode desfazer/refazer operações aplicáveis (Ctrl+Z/Ctrl+Y).
+10. **Comunicação e visibilidade:** névoa coletiva; chat público conforme autorização, sem mensagens privadas entre jogadores, com rolagens secretas do mestre e histórico persistente de acesso híbrido.
 
 ## Limites iniciais
 
-Não são objetivos atuais: desenho de mapas do zero, tile editor completo, física, colisão obrigatória, pathfinding, simulação de combate, automação de efeitos narrativos, linguagem de scripts arbitrários, multiplayer massivo ou marketplace.
+Não são objetivos atuais: desenho de mapas do zero, tile editor completo, física, colisão obrigatória, pathfinding, simulação de combate, automação de efeitos narrativos, linguagem de scripts arbitrários, multiplayer massivo ou marketplace. Clonagem, duplicação e importação/exportação de mundos completos ficam para evolução futura; a importação de imagens e assets permanece no escopo. O detalhamento de backup e restauração também é posterior.
 
 Movimento limitado por distância é opcional. Habilidades podem automatizar custo e rolagem, mas não interpretar resultados automaticamente. Marcadores representam condições sem exigir duração por turno ou regras complexas. Fenômenos ambientais pertencem ao cenário.
 
@@ -40,4 +42,4 @@ O servidor deve verificar tenant, sessão, permissões e autoridade sobre entida
 
 ## Questões abertas
 
-Persistência de consequências entre partidas, relação mundo/campanha, política de retomada de recursos e posições, limites de escala, identidade visual final, motor de renderização, modelagem definitiva de dados e infraestrutura de produção.
+Momento de persistência das ações ao vivo em relação ao salvamento manual, alcance e duração do histórico de operações, simultaneidade de contextos de compartilhamento, permissões detalhadas, limites de escala e de expressões de dados, identidade visual final, motor de renderização, modelagem definitiva de dados e infraestrutura de produção. Ver [registro de decisões](architecture/database/decisions.md).

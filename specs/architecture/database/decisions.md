@@ -13,11 +13,11 @@ Data: 2026-12-02. Revisão aprovada pelo responsável como ponto de partida evol
 | DB-007 | Acordo | version seletivo, não obrigatório; archived_at é data de arquivamento, não caminho. |
 | DB-008 | Baseline candidata | PostgreSQL relacional, schemas por domínio, UUID, JSONB seletivo, integridade por FKs compostas. |
 | DB-009 | Baseline candidata | RLS como defesa adicional, transações e idempotência; outbox e auditoria seletiva a avaliar. |
-| DB-010 | Hipótese aberta | Mundo persistente e uma sessão ativa por mundo; campanhas paralelas e política de retomada ainda não fechadas. |
-| DB-011 | Hipótese aberta | Convites com acesso sem conta, identidade temporária e granularidade das permissões. |
+| DB-010 | Acordo revisado em 2026-12-03 | Mundo persistente, cenários únicos e sessões temporárias de compartilhamento; posições e recursos continuam entre partidas. Uma sessão ativa por mundo continua hipótese. |
+| DB-011 | Acordo revisado em 2026-12-03 | Convidados sem conta, nome, link, uma hora por padrão prorrogável pelo mestre, dez convidados por padrão, sem reconhecimento entre partidas. Mecanismo e permissões detalhadas abertos. |
 | DB-012 | Acordo inicial | Supabase Storage Free para objetos privados; PostgreSQL permanece na VPS. Estratégia de URL e ciclo de vida ainda a decidir. Ver [decisão de infraestrutura](../../infrastructure/storage.md). |
-| DB-013 | Hipótese aberta | Habilidades atribuídas a definições, com política de propagação, cópia ou override individual nas instâncias a definir. |
-| DB-014 | Hipótese aberta | Cardinalidade de tokens por instância, representação de névoa, efeitos globais e política de exclusão. |
+| DB-013 | Acordo parcial em 2026-12-03 | Edição individual de atores permitida; atribuição de habilidades a definições e política de propagação, cópia ou override físico ainda em discussão. |
+| DB-014 | Acordo parcial em 2026-12-03 | Múltiplas representações por instância permitidas e névoa coletiva. Movimento/localização, geometria de névoa, efeitos globais e exclusão ainda abertos. |
 
 ## Revisão da proposta anterior
 
@@ -25,6 +25,62 @@ actor.actors foi substituída conceitualmente por actor.definitions e actor.inst
 
 ## Pendências transversais
 
-Precisão numérica, tipos, nulabilidade, constraints compostas, integridade de subtipos, políticas de visibilidade, índices definitivos, exclusão/arquivamento, autenticação, capacidade e latência, contratos de eventos, persistência/retomada, estratégia de migration, testes, backup e recuperação.
+Precisão numérica, tipos, nulabilidade, constraints compostas, integridade de subtipos, políticas de visibilidade, índices definitivos, exclusão/arquivamento, mecanismo de autenticação, capacidade e latência, contratos de eventos, momento de persistência e recuperação, estratégia de migration, testes, backup e recuperação (detalhamento adiado).
 
 O princípio de simplicidade permanece: a autoridade narrativa do mestre não deve ser substituída por simulação obrigatória. Ver [constituição](../../constitution.md).
+
+## Revisão conceitual 0.2 — 2026-12-03
+
+Acordos de produto consolidados após discussão e autorização de registro. Complementam a baseline 0.1, sem homologar schema físico ou autorizar implementação. Os IDs abaixo identificam decisões de produto nesta revisão.
+
+| ID | Decisão |
+|---|---|
+| ID-001 | Cadastro de conta: nome de usuário, e-mail e senha. |
+| ID-002 | Convidado sem conta informa apenas nome. |
+| ID-003 | Acesso temporário de uma hora por padrão, prorrogável pelo mestre. |
+| ID-004 | Ingresso por link de compartilhamento. |
+| ID-005 | Limite padrão de dez convidados. |
+| ID-006 | Não reconhecer automaticamente convidados em partidas futuras. |
+| WRL-001 | Mundo contém cenários; campanhas, cidades, regiões e ambientes podem ser compostos por cenários, sem entidades específicas. |
+| WRL-002 | Mestre usa o mundo sem convidados ou início formal de sessão. |
+| WRL-003 | Mestre pode compartilhar a tela externamente ou disponibilizar link de acesso ao mundo. |
+| WRL-004 | Sessão é contexto temporário de participação/interação dentro do mundo, não campanha independente. |
+| WRL-005 | Sessões compartilham cenários e atores do próprio mundo, sem cópias isoladas. |
+| WRL-006 | Encerramento do acesso não reinicializa mundo ou personagens. |
+| PER-001 | Posições e localização de atores persistem entre partidas. |
+| PER-002 | HP, energia e demais recursos correntes persistem entre partidas. |
+| PER-003 | Salvamento manual das alterações de edição do cenário. |
+| PER-004 | Aviso ao tentar sair com alterações não salvas. |
+| PER-005 | Cenário único, diretamente editável antes e durante a partida; sem separação original/partida. |
+| PER-006 | Registrar operações aplicáveis do mestre. |
+| PER-007 | Desfazer/refazer operações aplicáveis do mestre via Ctrl+Z/Ctrl+Y. |
+| ACT-001 | Uma instância de ator pode ter múltiplas representações visuais. |
+| ACT-002 | Mestre pode editar características de cada ator individualmente. |
+| ACT-003 | Estado dos personagens pertence ao mundo, independente da identidade temporária de quem controla. |
+| CMB-001 | Organizador de turnos ativável/desativável pelo mestre. |
+| CMB-002 | Mestre escolhe participantes e ordena turnos, sem iniciativa automática obrigatória. |
+| CMB-003 | Mestre controla turnos e ações dos inimigos. |
+| CMB-004 | Jogador movimenta ator delegado no próprio turno, respeitando limite de distância quando habilitado. |
+| CMB-005 | Jogador pode encerrar o próprio turno e avançar ao próximo. |
+| CMB-006 | Mestre pode encerrar/avançar turnos a qualquer momento. |
+| CMB-007 | Organizador predominantemente visual, sem simular sistema de combate específico. |
+| CMB-008 | Barra lateral compacta de retratos, inspirada visualmente na barra de mobilidade de Black Clover Mobile. |
+| CMB-009 | Mostrar ator atual e próximos, sem importar mecânica de mobilidade do jogo. |
+| VIS-001 | Névoa compartilhada entre todos os jogadores. |
+| VIS-002 | Névoa individual fora do escopo atual. |
+| VIS-003 | Detalhes de aplicação/comportamento de efeitos visuais decididos durante desenvolvimento. |
+| CHT-001 | Chat público conforme permissões. |
+| CHT-002 | Sem chat privado ou mensagens privadas entre jogadores. |
+| CHT-003 | Rolagens secretas do mestre, não entregues aos jogadores. |
+| CHT-004 | Histórico de mensagens e rolagens persiste entre partidas. |
+| CHT-005 | Acesso híbrido: mestre consulta histórico autorizado do mundo; convidados acessam contexto atual autorizado. |
+| CHT-006 | Limites operacionais das expressões matemáticas detalhados durante implementação. |
+| SCP-001 | Clonagem/duplicação de mundos e cenários adiada. |
+| SCP-002 | Importação/exportação de mundos completos adiada; importação de imagens e assets permanece. |
+| SCP-003 | Detalhamento de backup e restauração adiado. |
+
+### Histórico e pontos não aprovados nesta revisão
+
+DB-010 e DB-011 eram hipóteses abertas; DB-013 e DB-014 também eram hipóteses, agora parcialmente resolvidas. A mudança decorre da preferência por mundo único persistente, liberdade do mestre e redução de complexidade. O limite de dez é o padrão; a menção anterior a 19 não fixa um máximo absoluto.
+
+Permanecem abertos: limite absoluto e validade/uso do link versus acesso individual; momento de gravação de ações ao vivo em relação ao salvamento manual; duração, abrangência e limites de Undo/Redo; movimento/localização de múltiplas representações; propagação de alterações de modelos; permissões sobre recursos e habilidades; comunicação privada mestre-jogador (distinta de mensagens entre jogadores); arraste e animações da barra; simultaneidade de contextos de compartilhamento; política de exclusão/arquivamento, reconexão e detalhamento físico. Não inferir aprovação de novas tabelas, código, migrations ou infraestrutura.

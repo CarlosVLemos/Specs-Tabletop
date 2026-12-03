@@ -4,7 +4,7 @@ Repositório de documentação e decisões do Aether, uma plataforma de mestrage
 
 **Nome oficial do produto:** Aether (anteriormente referido como Tabletop). O nome do repositório permanece Specs-Tabletop.
 
-**Estado:** contrato conceitual inicial (v0.1) — planejamento aberto, sem autorização de implementação.
+**Estado:** contrato conceitual revisado (v0.2) — planejamento aberto, sem autorização de implementação.
 
 O objetivo desta base é preservar a visão do produto, os acordos atuais e as hipóteses técnicas para discussão futura. Não representa uma especificação executável, um cronograma ou uma confirmação de que as funcionalidades já existem.
 
@@ -35,6 +35,10 @@ As decisões de produto registradas são o ponto de partida; propostas técnicas
 ## Arquitetura de dados
 
 - [Baseline de banco de dados 0.1](specs/architecture/database/README.md) — modelagem relacional inicial, dicionário, relacionamentos, isolamento e decisões.
+
+## Revisão conceitual de 2026-12-03
+
+As decisões de identidade, compartilhamento temporário, continuidade do mundo, edição, turnos, visibilidade e chat estão consolidadas no [registro de decisões](specs/architecture/database/decisions.md#revisão-conceitual-02--2026-12-03). A baseline relacional 0.1 continua sendo candidata e foi alinhada conceitualmente, sem homologação de schema físico.
 
 ## Armazenamento
 

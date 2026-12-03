@@ -50,7 +50,7 @@ erDiagram
     MESSAGES ||--o| DICE_ROLLS : records
 ```
 
-Cardinalidades são candidatas. Em especial, múltiplas representações do mesmo ator podem ser úteis, mas uma localização operacional inequívoca precisa ser definida para transferência de personagem. Não duplicar estado corrente entre tokens.
+Cardinalidades físicas são candidatas. Múltiplas representações visuais de uma mesma instância de ator são permitidas; a localização operacional e a semântica de movimento/transferência ainda precisam ser definidas. Não duplicar recursos correntes entre tokens.
 
 ## Invariantes
 
@@ -62,4 +62,4 @@ Cardinalidades são candidatas. Em especial, múltiplas representações do mesm
 - Cenário apresentado pertence ao mundo da sessão; transferir ator entre cenários não equivale a apresentar outro cenário.
 - Participante, concessão de controle, mensagem, rolagem e tracker devem referenciar a mesma sessão quando associados. current_entry_id pertence ao próprio tracker; evitar inconsistência ao remover uma entrada.
 - Hierarquias opcionais de pastas/cenários não devem formar ciclos.
-- A política de exclusão, unicidade de controle ativo, quantidade de tokens por instância e propagação das definições ainda exige decisão.
+- A política de exclusão, unicidade de controle ativo, comportamento operacional das múltiplas representações e propagação das definições ainda exigem decisão. Sessões usam o estado do mundo sem duplicação; posições e recursos persistem entre partidas. O histórico de comunicação durável e sua relação com sessões temporárias ainda exigem validação física.

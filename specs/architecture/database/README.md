@@ -1,6 +1,6 @@
 # Arquitetura de dados — baseline 0.1
 
-**Estado:** contrato inicial aprovado para evolução documental em 2026-12-02. Não é schema físico homologado, migration ou autorização de implementação.
+**Estado:** contrato inicial aprovado para evolução documental em 2026-12-02, alinhado ao contrato conceitual 0.2 em 2026-12-03. Não é schema físico homologado, migration ou autorização de implementação.
 
 ## Referências
 
@@ -45,4 +45,4 @@ O mestre cadastra uma vez e reutiliza quantas vezes quiser; cada instância poss
 - [Consistency](consistency.md): concorrência, transações, índices e tempo real.
 - [Decisions](decisions.md): acordos e pendências.
 
-O modelo deve ser revisado antes de qualquer implementação. Persistência de campanha, tipos finais, constraints, permissões detalhadas, índices e estratégias de recuperação permanecem sujeitos à validação.
+O modelo deve ser revisado antes de qualquer implementação. Mundo e cenários possuem estado persistente único; posições e recursos dos atores continuam entre partidas, sem entidades próprias de campanha. O momento de gravação das ações ao vivo, tipos finais, constraints, permissões detalhadas, índices e estratégias de recuperação permanecem sujeitos à validação. As decisões novas não homologam colunas ou tabelas físicas nem exigem novas tabelas neste momento.
