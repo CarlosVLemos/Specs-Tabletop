@@ -32,6 +32,10 @@ A estrutura acima é uma convenção futura. Nenhuma feature, plano de execuçã
 
 As decisões de produto registradas são o ponto de partida; propostas técnicas são revisáveis e questões pendentes não devem ser tratadas como requisitos aprovados.
 
+## Ideias para evolução
+
+- [Registro de ideias](specs/ideas.md) — possibilidades de produto ainda não aprovadas como requisitos, incluindo área de personagens e entrada imersiva no mundo.
+
 ## Arquitetura de dados
 
 - [Baseline de banco de dados 0.1](specs/architecture/database/README.md) — modelagem relacional inicial, dicionário, relacionamentos, isolamento e decisões.
