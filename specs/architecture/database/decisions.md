@@ -98,4 +98,21 @@ Permanecem abertos: limite absoluto e validade/uso do link versus acesso individ
 | VIS-004 | Jogadores podem visualizar HP e energia dos personagens do grupo. HUD coletivo inspirado visualmente em Left 4 Dead, com retrato e duas barras por personagem: vida e energia. |
 | VIS-005 | HP e energia dos inimigos ocultos por padrão para jogadores; filtrar informações não autorizadas no servidor. |
 
-Estas decisões complementam ACT-001 a ACT-003, CMB-004 e os acordos de autoridade e visibilidade anteriores. Não definem permissões de edição integral de fichas, outros recursos genéricos, mecanismo de composição do grupo, associação de recursos às barras, forma de revelação de inimigos, duração da autorização de movimento ou implementação física da exclusividade em contextos simultâneos. Não importar mecânicas de Left 4 Dead; a referência é visual. Não se aprova tabela, migration ou implementação nesta revisão.
+Estas decisões complementam ACT-001 a ACT-003, CMB-004 e os acordos de autoridade e visibilidade anteriores. Não definem permissões de edição integral de fichas, outros recursos genéricos, associação de recursos às barras, forma de revelação de inimigos, duração da autorização de movimento ou implementação física da exclusividade em contextos simultâneos. Não importar mecânicas de Left 4 Dead; a referência é visual. Não se aprova tabela, migration ou implementação nesta revisão.
+
+## Complemento de decisões — HUD, navegação e marcações (2026-12-03)
+
+| ID | Decisão |
+|---|---|
+| VIS-006 | HUD coletivo composto automaticamente pelos personagens atribuídos aos jogadores, acompanhando mudanças de atribuição. |
+| VIS-007 | Ao atingir 0 de HP, retrato do personagem no HUD em escala de cinza com X vermelho sobreposto. Sem bloqueio automático de movimento ou habilidades por HP zero; consequências a critério do mestre. |
+| VIS-008 | Mestre pode escolher as cores das barras de vida e energia. |
+| VIS-009 | Ao clicar no retrato, jogador pode consultar atributos dos personagens do grupo, mas não as habilidades dos outros jogadores. Mestre pode consultar todas. |
+| VIS-010 | Jogador pode consultar e ativar habilidades do ator delegado diretamente pelo HUD, sem abrir a ficha completa. |
+| VIS-011 | Mestre pode ocultar e reexibir o HUD coletivo dos jogadores. |
+| VIS-012 | Elementos da interface com posições fixas inicialmente; personalização e movimentação dos painéis ficam em aberto. |
+| VIS-013 | Visualização do tabuleiro em perspectiva superior, com zoom e deslocamento horizontal e vertical, sem rotação livre em 360 graus. Cada jogador controla a própria visualização, respeitando visibilidade e névoa. |
+| VIS-014 | Não implementar centralização forçada da visualização dos jogadores pelo mestre. |
+| VIS-015 | Disponibilizar marcações compartilhadas no tabuleiro, mantidas até remoção manual, sem expiração automática. |
+
+VIS-006 resolve a composição do HUD anteriormente aberta. Atributos disponíveis e sua modelagem, identificação de recursos para as barras, escopo de configuração das cores e visibilidade do HUD, detalhes visuais e permissões de criação/remoção de marcações, sua retenção entre sessões e modelagem física continuam abertos. Marcações espaciais não são necessariamente os marcadores de condição dos atores. Nenhuma tabela, migration, engine gráfica ou implementação é aprovada neste complemento.

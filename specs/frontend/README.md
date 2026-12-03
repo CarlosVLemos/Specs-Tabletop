@@ -26,14 +26,16 @@ Referência escolhida: conceito 8 — Estúdio Dockável, inspirado em editores 
 └───────────────────────────────────────────────────────────┘
 ```
 
-Explorador, ferramentas, camadas, inspetor, status e abas constituem a organização de referência. Chat, turnos, dados e participantes podem ocupar painéis conforme o contexto. Painéis recolhíveis/redimensionáveis e preferências são propostas naturais; docking livre e registro dinâmico não estão aprovados para a primeira entrega.
+Explorador, ferramentas, camadas, inspetor, status e abas constituem a organização de referência. Chat, turnos, dados e participantes podem ocupar painéis conforme o contexto. Posições dos elementos da interface inicialmente fixas; movimentação, reorganização e demais preferências de layout permanecem possibilidades futuras, não requisitos aprovados. A referência visual Estúdio Dockável não implica docking implementado.
 
 ## Capacidades da interface
 
 - Configurar mapa, grade, dimensões, escala, cor, espessura e opacidade.
+- Tabuleiro em perspectiva superior, com zoom e deslocamento horizontal/vertical, sem rotação livre em 360 graus. Cada jogador controla sua própria visualização, respeitando a névoa e informações ocultas; não implementar centralização forçada pelo mestre.
+- Marcações compartilhadas no tabuleiro (ping), mantidas até remoção manual, sem expiração automática. Permissões de criação/remoção, aparência e persistência entre sessões ainda abertas.
 - Inserir e mover tokens, objetos, marcadores e zonas; vincular objetos a outros cenários.
 - Gerenciar recursos/HP, descrição de habilidades, custos, rolagens e condições simples. Mestre e jogador podem ajustar HP e energia do ator delegado; jogador pode ativar suas habilidades a qualquer momento, com custos e rolagens configurados executados automaticamente pelo backend, sem bloqueio automático por turno.
-- HUD coletivo inspirado visualmente em Left 4 Dead: retrato de cada personagem do grupo, com uma barra de vida e outra de energia. Jogadores podem consultar esses recursos do grupo; recursos dos inimigos ocultos por padrão. Preservar o modelo genérico de recursos Homebrew; vinculação das barras e composição do grupo a detalhar.
+- HUD coletivo inspirado visualmente em Left 4 Dead: retrato de cada personagem do grupo, com uma barra de vida e outra de energia. Jogadores podem consultar esses recursos do grupo; recursos dos inimigos ocultos por padrão. O HUD é composto automaticamente pelos personagens atribuídos aos jogadores e atualizado conforme as atribuições mudam. O mestre escolhe as cores das barras e pode ocultar/reexibir o HUD coletivo. Ao atingir 0 de HP, o retrato fica em escala de cinza com um X vermelho sobreposto; não bloquear movimento ou habilidades por essa condição. Ao clicar no retrato, jogadores podem consultar atributos dos personagens do grupo, mas só acessar as habilidades do próprio ator delegado, inclusive ativando-as diretamente pelo HUD. O mestre pode consultar todas. Preservar o modelo genérico de recursos Homebrew; vinculação das barras a detalhar.
 - Controle exclusivo de um ator por jogador e um jogador por ator, por atribuição do mestre. Habilitar movimentação pelo mouse ou toque somente quando autorizada pelo mestre, respeitando as restrições operacionais de movimento e turnos quando ativas.
 - Aplicar névoa coletiva, compartilhada por todos os jogadores, revelação e efeitos visuais de cenário (chuva, fogo, gelo, vento etc.); detalhamento de efeitos durante o desenvolvimento.
 - Alternar entre cenários abertos, sem confundir edição local, apresentação pública e localização dos personagens.
@@ -91,7 +93,7 @@ O responsável aceita a perda de reaproveitamento direto de componentes Vue, a r
 
 ## Pendências
 
-Motor gráfico final, design tokens, organização exata de painéis, resolução mínima, acessibilidade, componentes e stores definitivos, estratégia de testes, persistência local e comportamento de reconexão. Nenhuma implementação foi autorizada.
+Motor gráfico final, design tokens, organização exata dos painéis de posição inicialmente fixa, permissões e ciclo de vida das marcações, resolução mínima, acessibilidade, componentes e stores definitivos, estratégia de testes, persistência local e comportamento de reconexão. Nenhuma implementação foi autorizada.
 
 ## Referência de dados e integração
 

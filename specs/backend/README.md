@@ -33,7 +33,9 @@ O mestre usa o mundo sem início formal de sessão, compartilha a tela extername
 Sessões temporárias controladas pelo mestre:
 - Apresentação passiva, participação ativa ou combinação das duas.
 - Entrada, expulsão, desabilitação, atribuição de personagem e retirada/retomada do controle. Controle exclusivo: cada jogador controla no máximo um ator por vez, e cada ator é delegado a no máximo um jogador por vez. O mestre pode substituir ou revogar a atribuição, sem perder sua própria autoridade. Movimentação exige autorização do mestre.
-- Os jogadores podem visualizar HP e energia dos personagens do grupo; recursos dos inimigos ficam ocultos por padrão, com filtragem pelo servidor.
+- O grupo exibido no HUD é derivado automaticamente das atribuições de personagens aos jogadores. Jogadores podem consultar HP, energia e atributos dos personagens do grupo, mas somente as habilidades do próprio ator delegado; o mestre consulta todas. Recursos dos inimigos ficam ocultos por padrão. Aplicar filtragem no servidor, inclusive em respostas e eventos.
+- Mestre pode ocultar/reexibir o HUD coletivo e configurar cores das barras de HP/energia. HP igual a zero não implica bloqueio automático de movimentação ou habilidades; consequências a critério do mestre.
+- Marcações compartilhadas no tabuleiro permanecem até remoção manual, sem expiração automática. Autorização de criação/remoção e persistência entre sessões ainda abertas.
 - Alternância de cenário apresentado sem alterar automaticamente a localização dos personagens.
 - Personagens podem permanecer em ambientes distintos; o mestre alterna a narrativa.
 - Construção e alterações do cenário em tempo real, com publicação/visibilidade controlada pelo mestre.
