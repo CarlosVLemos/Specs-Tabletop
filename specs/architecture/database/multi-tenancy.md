@@ -6,7 +6,7 @@ Referências: [constituição](../../constitution.md), [infraestrutura](../../in
 
 Um PostgreSQL compartilhado, tabelas compartilhadas com tenant_id. Schemas agrupam domínios; não criar schema por mestre. Usuário global separado de tenant e membership. Não existe is_master global. Uma conta pode administrar seu tenant e participar de outra sessão com autoridade limitada.
 
-Participantes convidados não ganham acesso ao tenant. O mestre delega e revoga controle por ator e sessão. Convidados sem conta entram por link informando apenas nome; não são reconhecidos automaticamente em partidas futuras. Acesso temporário com duração padrão de uma hora, prorrogável pelo mestre, e dez convidados por padrão. Deve existir identidade temporária autenticada e revogável. Limite absoluto, semântica de validade do link e reconexão ainda estão abertos.
+Participantes convidados não ganham acesso ao tenant. O mestre delega, substitui e revoga controle por ator e sessão. Controle exclusivo entre jogadores (no máximo um ator por jogador e um jogador por ator), sem limitar a autoridade do mestre. Movimentação por mouse/toque exige autorização do mestre; jogador delegado pode ajustar HP/energia e ativar habilidades do ator, sem bloqueio automático de habilidade por turno. Convidados sem conta entram por link informando apenas nome; não são reconhecidos automaticamente em partidas futuras. Acesso temporário com duração padrão de uma hora, prorrogável pelo mestre, e dez convidados por padrão. Deve existir identidade temporária autenticada e revogável. Limite absoluto, semântica de validade do link e reconexão ainda estão abertos.
 
 ## Integridade referencial
 
@@ -20,7 +20,7 @@ RLS é proposta de defesa adicional, não substituto da autorização no backend
 
 Validar a autoridade da sessão em cada comando, e filtrar respostas, snapshots, eventos WebSocket, chat e acesso aos arquivos. O jogador não deve receber objetos secretos, regras privadas ou dados ocultos apenas porque o frontend consegue escondê-los.
 
-Névoa coletiva não elimina a necessidade de filtrar dados ocultos. Histórico de chat e rolagens é persistente com acesso híbrido; convidados só acessam o contexto atual autorizado, e rolagens secretas do mestre não podem ser entregues aos jogadores. Não há mensagens privadas entre jogadores.
+Névoa coletiva não elimina a necessidade de filtrar dados ocultos. HP e energia dos personagens do grupo são visíveis aos jogadores; recursos dos inimigos ficam ocultos por padrão, inclusive em snapshots, respostas e eventos. Composição do grupo, identificação dos recursos das barras e política de revelação são pendências de detalhamento. Histórico de chat e rolagens é persistente com acesso híbrido; convidados só acessam o contexto atual autorizado, e rolagens secretas do mestre não podem ser entregues aos jogadores. Não há mensagens privadas entre jogadores.
 
 Assets privados: armazenar chaves de objetos; entregar acesso somente mediante autorização (URLs temporárias ou mecanismo equivalente). Avaliar expiração, cache e revogação. Hash de tokens de convite, limitação de uso e expiração são propostas. Nunca registrar credenciais ou tokens em logs/auditoria.
 

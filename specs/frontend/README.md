@@ -32,7 +32,9 @@ Explorador, ferramentas, camadas, inspetor, status e abas constituem a organiza�
 
 - Configurar mapa, grade, dimensões, escala, cor, espessura e opacidade.
 - Inserir e mover tokens, objetos, marcadores e zonas; vincular objetos a outros cenários.
-- Gerenciar recursos/HP, descrição de habilidades, custos, rolagens e condições simples.
+- Gerenciar recursos/HP, descrição de habilidades, custos, rolagens e condições simples. Mestre e jogador podem ajustar HP e energia do ator delegado; jogador pode ativar suas habilidades a qualquer momento, com custos e rolagens configurados executados automaticamente pelo backend, sem bloqueio automático por turno.
+- HUD coletivo inspirado visualmente em Left 4 Dead: retrato de cada personagem do grupo, com uma barra de vida e outra de energia. Jogadores podem consultar esses recursos do grupo; recursos dos inimigos ocultos por padrão. Preservar o modelo genérico de recursos Homebrew; vinculação das barras e composição do grupo a detalhar.
+- Controle exclusivo de um ator por jogador e um jogador por ator, por atribuição do mestre. Habilitar movimentação pelo mouse ou toque somente quando autorizada pelo mestre, respeitando as restrições operacionais de movimento e turnos quando ativas.
 - Aplicar névoa coletiva, compartilhada por todos os jogadores, revelação e efeitos visuais de cenário (chuva, fogo, gelo, vento etc.); detalhamento de efeitos durante o desenvolvimento.
 - Alternar entre cenários abertos, sem confundir edição local, apresentação pública e localização dos personagens.
 - Mostrar chat público, dados, participantes e autoridade delegada; histórico híbrido persistente, sem mensagens privadas entre jogadores. Rolagens secretas do mestre não aparecem na interface dos jogadores.

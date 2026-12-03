@@ -14,15 +14,15 @@ Um objeto pode possuir uma ação configurável de navegação para outro cenár
 
 ### Personagens e combate
 
-Personagens, NPCs e monstros podem ser representados por tokens derivados de imagens. Vida e demais recursos são gerenciados manualmente pelo mestre, com valores ajustáveis. Utilizar conceitos genéricos para recursos (nome, valor atual e, quando aplicável, máximo), evitando colunas específicas para cada sistema Homebrew. A baseline relacional separa definições, instâncias e recursos correntes; os detalhes físicos ainda serão discutidos.
+Personagens, NPCs e monstros podem ser representados por tokens derivados de imagens. Vida e energia são ajustáveis tanto pelo mestre quanto pelo jogador que controla o ator. Outros recursos permanecem genéricos, com permissões específicas a detalhar. Utilizar conceitos genéricos para recursos (nome, valor atual e, quando aplicável, máximo), evitando colunas específicas para cada sistema Homebrew. A baseline relacional separa definições, instâncias e recursos correntes; os detalhes físicos ainda serão discutidos.
 
-Movimento por distância pode ser habilitado ou desabilitado; o mestre decide a regra de deslocamento e suas exceções. O organizador de turnos é opcional, predominantemente visual, com atores e ordem definidos pelo mestre. O jogador movimenta seu ator delegado no próprio turno, respeitando o limite de distância quando habilitado, e pode encerrá-lo; o mestre controla inimigos e pode encerrar/avançar turnos a qualquer momento. Sem iniciativa automática obrigatória, simulação de combate ou regras rígidas de dano, cura, duração ou colisão. Atores admitem edição individual e múltiplas representações da mesma instância.
+Movimento por distância pode ser habilitado ou desabilitado; o mestre decide a regra de deslocamento e suas exceções. O organizador de turnos é opcional, predominantemente visual, com atores e ordem definidos pelo mestre. O jogador movimenta seu ator delegado mediante autorização de movimentação concedida pelo mestre (mouse ou toque), livremente quando turnos estão desativados e no próprio turno quando ativos, respeitando o limite de distância quando habilitado; pode encerrar seu turno; o mestre controla inimigos e pode encerrar/avançar turnos a qualquer momento. Sem iniciativa automática obrigatória, simulação de combate ou regras rígidas de dano, cura, duração ou colisão. Atores admitem edição individual e múltiplas representações da mesma instância.
 
 ### Habilidades e dados
 
 Cadastro simples: nome, descrição, expressão de dados e custo vinculado a um recurso. Dados e custo podem ser opcionais. Exemplo: uma habilidade com `3d20+15` e custo de 120 de energia desconta o recurso correspondente e gera um resultado; o mestre lê a descrição e interpreta o efeito. Não é necessário classificar a rolagem como ataque, dano ou cura.
 
-Reutilização de habilidades por diferentes personagens, ajustes individuais, custos múltiplos e exceções manuais são extensões a discutir. A habilidade não deve exigir uma ficha ou motor de regras completo.
+O jogador pode ativar diretamente as habilidades cadastradas do ator sob seu controle, com desconto automático dos custos configurados e execução da rolagem quando prevista. Não bloquear automaticamente a ativação por estar fora do turno; o mestre interpreta a validade narrativa. Reutilização de habilidades por diferentes personagens, ajustes individuais, custos múltiplos e exceções manuais são extensões a discutir. A habilidade não deve exigir uma ficha ou motor de regras completo.
 
 Chat deve aceitar expressões como `1d20`, `1d100` e, como evolução natural, bônus como `2d6+3`. Rolagens oficiais são geradas pelo backend; o mestre pode realizar rolagens secretas, não entregues aos jogadores. Chat público conforme permissões, sem mensagens privadas entre jogadores. Histórico de mensagens e rolagens persiste entre partidas, com acesso híbrido: mestre acessa histórico autorizado do mundo e convidados, apenas contexto atual autorizado. Limites e gramática das expressões serão definidos durante a implementação. Comunicação privada mestre-jogador ainda não decidida.
 
@@ -32,7 +32,8 @@ O mestre usa o mundo sem início formal de sessão, compartilha a tela extername
 
 Sessões temporárias controladas pelo mestre:
 - Apresentação passiva, participação ativa ou combinação das duas.
-- Entrada, expulsão, desabilitação, atribuição de personagem e retirada/retomada do controle.
+- Entrada, expulsão, desabilitação, atribuição de personagem e retirada/retomada do controle. Controle exclusivo: cada jogador controla no máximo um ator por vez, e cada ator é delegado a no máximo um jogador por vez. O mestre pode substituir ou revogar a atribuição, sem perder sua própria autoridade. Movimentação exige autorização do mestre.
+- Os jogadores podem visualizar HP e energia dos personagens do grupo; recursos dos inimigos ficam ocultos por padrão, com filtragem pelo servidor.
 - Alternância de cenário apresentado sem alterar automaticamente a localização dos personagens.
 - Personagens podem permanecer em ambientes distintos; o mestre alterna a narrativa.
 - Construção e alterações do cenário em tempo real, com publicação/visibilidade controlada pelo mestre.

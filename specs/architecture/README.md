@@ -29,12 +29,12 @@ flowchart TD
   World --> Session
   Session --> Participant
   Session --> PresentedScene
-  Participant -->|controle delegado| Character
+  Participant -->|controle delegado exclusivo| Character
 ```
 
 O diagrama representa relações conceituais, não tabelas ou cardinalidades definitivas. Mundo contém cenários; campanhas, cidades e regiões são organizadas por cenários, sem entidades próprias. O mestre pode utilizar o mundo sozinho, compartilhar sua tela externamente ou conceder acesso por link. Não se cria cópia do mundo ou dos cenários para uma sessão. A conta de usuário, o tenant e o vínculo administrativo são conceitos distintos como proposta de evolução. A biblioteca reutilizável pode reunir recursos do mestre para diferentes cenários; o escopo exato de compartilhamento entre mundos ainda está aberto.
 
-Separar asset (arquivo visual), definição reutilizável (objeto/personagem/habilidade) e instância posicionada no cenário é uma proposta útil. Personagem possui identidade e recursos independentes do token que o representa. Uma instância pode ter múltiplas representações visuais; sua edição individual é permitida. A semântica de localização/movimento dessas representações e a propagação de alterações do modelo continuam abertas.
+Separar asset (arquivo visual), definição reutilizável (objeto/personagem/habilidade) e instância posicionada no cenário é uma proposta útil. Personagem possui identidade e recursos independentes do token que o representa. Uma instância pode ter múltiplas representações visuais; sua edição individual é permitida. A semântica de localização/movimento dessas representações e a propagação de alterações do modelo continuam abertas. Cada jogador controla no máximo um ator por vez, e cada ator admite no máximo um jogador com controle ativo; a autoridade do mestre é independente. O mestre concede autorização de movimento. Mestre e jogador delegado podem ajustar HP/energia; o jogador ativa habilidades com custos e rolagens automáticos, sem bloqueio por turno. O grupo tem HP e energia visíveis aos jogadores; recursos de inimigos são ocultos por padrão.
 
 ## Navegação e direção de sessão
 

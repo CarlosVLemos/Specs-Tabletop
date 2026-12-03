@@ -83,4 +83,19 @@ Acordos de produto consolidados após discussão e autorização de registro. Co
 
 DB-010 e DB-011 eram hipóteses abertas; DB-013 e DB-014 também eram hipóteses, agora parcialmente resolvidas. A mudança decorre da preferência por mundo único persistente, liberdade do mestre e redução de complexidade. O limite de dez é o padrão; a menção anterior a 19 não fixa um máximo absoluto.
 
-Permanecem abertos: limite absoluto e validade/uso do link versus acesso individual; momento de gravação de ações ao vivo em relação ao salvamento manual; duração, abrangência e limites de Undo/Redo; movimento/localização de múltiplas representações; propagação de alterações de modelos; permissões sobre recursos e habilidades; comunicação privada mestre-jogador (distinta de mensagens entre jogadores); arraste e animações da barra; simultaneidade de contextos de compartilhamento; política de exclusão/arquivamento, reconexão e detalhamento físico. Não inferir aprovação de novas tabelas, código, migrations ou infraestrutura.
+Permanecem abertos: limite absoluto e validade/uso do link versus acesso individual; momento de gravação de ações ao vivo em relação ao salvamento manual; duração, abrangência e limites de Undo/Redo; movimento/localização de múltiplas representações; propagação de alterações de modelos; permissões adicionais sobre recursos além de HP/energia e detalhes de habilidades; comunicação privada mestre-jogador (distinta de mensagens entre jogadores); arraste e animações da barra; simultaneidade de contextos de compartilhamento; política de exclusão/arquivamento, reconexão e detalhamento físico. Não inferir aprovação de novas tabelas, código, migrations ou infraestrutura.
+
+## Complemento de decisões — controle de atores e HUD (2026-12-03)
+
+| ID | Decisão |
+|---|---|
+| ACT-004 | Cada jogador controla no máximo um ator por vez, atribuído pelo mestre, que pode substituir ou revogar o controle. |
+| ACT-005 | Controle exclusivo: cada ator pode ser delegado a no máximo um jogador por vez. A autoridade do mestre permanece independente. |
+| ACT-006 | Mestre e jogador delegado podem alterar HP e energia do ator controlado. |
+| CMB-010 | Movimentação por mouse ou toque exige autorização concedida pelo mestre. Com turnos desativados, jogador autorizado pode mover livremente, respeitando eventual limite de distância habilitado. Com turnos ativos, aplicar CMB-004. |
+| CMB-011 | Jogador pode ativar diretamente as habilidades cadastradas do ator sob seu controle, com desconto automático de custos e rolagem quando configurados. |
+| CMB-012 | Habilidades podem ser utilizadas independentemente do turno; não criar bloqueio automático por turno. Validade narrativa permanece a critério do mestre. |
+| VIS-004 | Jogadores podem visualizar HP e energia dos personagens do grupo. HUD coletivo inspirado visualmente em Left 4 Dead, com retrato e duas barras por personagem: vida e energia. |
+| VIS-005 | HP e energia dos inimigos ocultos por padrão para jogadores; filtrar informações não autorizadas no servidor. |
+
+Estas decisões complementam ACT-001 a ACT-003, CMB-004 e os acordos de autoridade e visibilidade anteriores. Não definem permissões de edição integral de fichas, outros recursos genéricos, mecanismo de composição do grupo, associação de recursos às barras, forma de revelação de inimigos, duração da autorização de movimento ou implementação física da exclusividade em contextos simultâneos. Não importar mecânicas de Left 4 Dead; a referência é visual. Não se aprova tabela, migration ou implementação nesta revisão.

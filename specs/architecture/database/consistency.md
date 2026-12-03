@@ -13,7 +13,7 @@ Mundo persistente e sessão temporária de compartilhamento são acordos: o cen�
 - Transações e atualizações incrementais/condicionais para recursos; locks de linha quando necessários. Um recurso com 200 de mana e duas ativações simultâneas de custo 120 não pode aceitar ambas se saldo negativo for proibido.
 - Ativação de habilidade: validar autoridade, atribuição e custos; executar rolagem oficial, registrar resultado e descontar recursos atomicamente; publicar alterações confirmadas após commit.
 - Inserção em lote de atores: criar instâncias, inicializar seus recursos e representações conforme operação consistente, sem alterar definição original.
-- Transferências e revogações de controle precisam de consistência com a sessão e a autorização vigente.
+- Transferências e revogações de controle precisam de consistência com a sessão e a autorização vigente, garantindo exclusividade bidirecional entre jogadores e atores. Validar autorização de movimentação concedida pelo mestre no servidor. Ajustes de HP/energia pelo mestre e jogador delegado devem evitar sobrescritas concorrentes.
 - version BIGINT somente onde necessário para detectar conflitos de edição. Não confundir com histórico ou tornar obrigatório.
 - Regras de allow_negative/allow_overflow devem ser verificadas com coerência transacional. CHECKs locais não consultam arbitrariamente outras tabelas; mecanismos adicionais serão decididos.
 
@@ -43,4 +43,4 @@ Não pressupor Event Sourcing nem broker obrigatório. Runtime por sessão com g
 | communication.messages | (session_id, created_at, id) |
 | integration.outbox_events | Índice parcial para publicação pendente, se adotado |
 
-Avaliar índices das FKs compostas e evitar duplicar índices gerados por PK/UQ. Índices únicos parciais podem implementar controle exclusivo ativo ou sessão ativa única se essas políticas forem aprovadas. Não adotar particionamento, sharding ou PostGIS sem necessidade demonstrada. Nenhum benchmark foi executado.
+Avaliar índices das FKs compostas e evitar duplicar índices gerados por PK/UQ. Índices únicos parciais são candidatos para implementar o controle ativo exclusivo já acordado, nos dois sentidos; escopo físico e mecanismo definitivo permanecem abertos. Sessão ativa única por mundo continua hipótese. Não adotar particionamento, sharding ou PostGIS sem necessidade demonstrada. Nenhum benchmark foi executado.
