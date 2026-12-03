@@ -1,0 +1,124 @@
+# Backend — registro de discussão arquitetural
+
+**Data:** 2026-12-03  
+**Estado:** em estudo; não é ADR aprovado, desenho definitivo, especificação executável ou autorização de implementação.
+
+## 1. Contexto e objetivo
+
+O responsável pelo Aether deseja compreender as alternativas e defender autonomamente as decisões arquiteturais, em vez de aceitar uma composição sugerida pelo assistente. A arquitetura deve atender ao domínio de mestragem visual Homebrew, à sincronização em tempo real, ao isolamento entre tenants e à colaboração entre humanos e agentes de programação. A simplicidade e a capacidade de compreender mudanças localmente importam tanto quanto a reutilização.
+
+Separar quatro dimensões de decisão: estrutura/deploy, organização interna e dependências, comunicação, modelagem de domínio e estado. São dimensões complementares, não uma taxonomia universal nem uma obrigação de utilizar vários padrões.
+
+## 2. Estado das escolhas
+
+| Tema | Estado | Registro |
+|---|---|---|
+| Go (Golang) | Escolha expressa do responsável | Linguagem do backend. Go e Golang são o mesmo nome de linguagem; não há framework chamado Golang. |
+| Go nativo / Standard Library First | Proposta em estudo | Priorizar biblioteca padrão, sem framework web abrangente nem ORM inicialmente; bibliotecas especializadas são admissíveis. |
+| Monólito modular | Direção conceitual anterior, em avaliação | Preservar fronteiras sem assumir serviços distribuídos. |
+| Registro central de interfaces externas | Preferência expressa | Um ponto de referência análogo ao api.php do Laravel, com áreas distintas por interface; centralizar a exposição e composição, não a implementação das funcionalidades. |
+| REST e GraphQL | Preferência organizacional, adoção a avaliar | GraphQL como alternativa complementar, não substituição de REST. Separar as áreas, caso ambas sejam utilizadas; definir quando cada uma traz vantagem. |
+| Repositories | Preferência expressa | Organizar o acesso a dados com repositories. Escopo, contratos, localização e granularidade ainda não definidos. |
+| Organização por funcionalidades | Preferência em elaboração | Responsabilidades e regras específicas próximas do código consumidor; inspiração em Vertical Slice, sem adoção formal. |
+| Componentes reutilizáveis de backend | Preferência em elaboração | Composição de comportamentos parametrizados, inspirada em componentes Vue; mecanismos reutilizáveis recebem regras, funções e parâmetros do consumidor. |
+| Tipos e métodos bem nomeados | Preferência expressa | Favorecer unidades de comportamento identificáveis, inspiradas na organização por classes do Python; em Go, structs com métodos quando apropriado. Não é uma proibição formal de funções independentes. |
+| Compreensão local e eficiência para IA | Objetivo em elaboração | Tornar mudanças rastreáveis com contexto mínimo relevante, sem aumentar indireção ou complexidade desnecessariamente. |
+
+## 3. Alternativas arquiteturais estudadas
+
+| Dimensão | Alternativas discutidas | Questão a resolver |
+|---|---|---|
+| Estrutura | Monólito tradicional, monólito modular, microserviços | Fronteiras, unidade de deploy, transações e custo operacional. |
+| Organização interna | Layered, Clean, Hexagonal (Ports and Adapters), Onion, Vertical Slice | Dependências, coesão, localização de regras, testabilidade e liberdade interna dos módulos. |
+| Comunicação interna | Chamadas diretas síncronas, Event-Driven, publish/subscribe, event bus, mensageria, Actor Model | Quando exigir resposta/consistência imediata, quando distribuir fatos confirmados e como ordenar ações concorrentes. |
+| Domínio e estado | DDD, CQRS seletivo, Event Sourcing, máquinas de estado, modelos ricos ou anêmicos, consistência forte/eventual | Como preservar invariantes, representar estado, consultar, recuperar e desfazer alterações. |
+
+Uma composição sugerida pelo assistente foi monólito modular + princípios hexagonais + casos de uso verticais + comunicação orientada a eventos + DDD seletivo + CQRS seletivo. Runtime inspirado no Actor Model para mundos/sessões ativos é hipótese. Event Sourcing global e microserviços iniciais não foram recomendados, mas não há rejeição arquitetural definitiva. Não confundir eventos de domínio com Event Sourcing, nem goroutines/channels com uma implementação completa do Actor Model.
+
+A biblioteca padrão de Go (net/http, ServeMux, context, encoding/json, sync, log/slog, testing, httptest) é candidata para infraestrutura básica. pgx, sqlc, coder/websocket, goose, bibliotecas de validação/criptografia, OpenTelemetry e Testcontainers foram exemplos de dependências a avaliar, não seleção de stack.
+
+## 4. Exposição e distribuição de comunicação
+
+O responsável deseja conseguir localizar as capacidades expostas ao frontend sem pesquisar cada módulo. Um registro central ou índice por interface pode cumprir papel equivalente ao api.php, delegando a implementação aos casos de uso. Separar REST, GraphQL e, quando aplicável, comunicação WebSocket. Se o registro crescer, pode agregar registros menores, mantendo descoberta previsível.
+
+- REST: contratos orientados a recursos; consultas e operações convencionais de formato previsível.
+- GraphQL: consultas de campos e relacionamentos disponibilizados e autorizados pelo backend, com queries, mutations e subscriptions. Não é uma tecnologia de banco de dados. Pode complementar REST quando diferentes telas precisarem de projeções distintas; custo de resolução, autorização, limites de consulta e cache precisam ser avaliados.
+- RPC: chamadas de operações remotas, por exemplo JSON-RPC, gRPC ou Connect RPC. Estudar contratos tipados, clientes Go/TypeScript e restrições de navegador; não é requisito aprovado.
+- WebSocket: canal bidirecional para ações e atualizações de estado; direção conceitual já existente. SSE com comandos HTTP, polling/long polling e WebTransport também foram discutidos como alternativas, sem adoção.
+- Adaptadores distintos podem reutilizar os mesmos casos de uso, sem duplicar regras, permissões ou efeitos.
+
+Exemplo didático: HUD, ficha e galeria podem solicitar projeções diferentes via GraphQL; REST com endpoints especializados também pode ser igualmente adequado. Nenhum endpoint, schema GraphQL, protocolo de mensagens ou divisão de operações por transporte está aprovado nesta revisão. O servidor sempre filtra dados e eventos por tenant, sessão, autoridade e visibilidade.
+
+## 5. Composição de componentes — ideia do responsável
+
+A referência é um formulário Vue reutilizável, que fornece estrutura e funcionamento, recebe campos, regras, validação, estilo e opções do consumidor. A analogia é comportamental: no backend, um mecanismo deve ser reutilizável e parametrizável sem incorporar conhecimento específico de cada funcionalidade.
+
+Exemplo: mover ator, usar habilidade e alterar HP podem consumir o mesmo adaptador de execução de requisições, fornecendo suas entradas, funções e regras próprias. Cada funcionalidade mantém sua responsabilidade. Reutilização não significa um handler universal que escolhe operações por switch, nem concentrar regras de todos os módulos em um arquivo. O responsável explicitamente rejeitou essa interpretação.
+
+Exemplo ilustrativo de composição (pseudocódigo, não API implementada):
+
+```go
+moveHandler := Handler(DecodeMove, movement.Execute)
+abilityHandler := Handler(DecodeAbility, ability.Execute)
+hpHandler := Handler(DecodeHP, health.Execute)
+```
+
+O mecanismo Handler poderia tratar decodificação, chamada e resposta; os contratos e regras específicas permanecem no consumidor. A mesma ideia pode se aplicar a componentes menores de validação de formato, transação, paginação, serialização, auditoria, telemetria e distribuição de eventos, desde que exista necessidade real e responsabilidades separadas. Não há obrigação de implementar todos esses componentes.
+
+Conceitos relacionados: composição, inversão de controle, parametrização comportamental, funções de ordem superior, generics, Strategy, Template Method por composição, Functional Options, middleware, decorators e pipelines. Não se reivindica um paradigma novo; a combinação e suas convenções específicas ainda estão sendo formuladas.
+
+## 6. Diretrizes candidatas para compreensão local
+
+**Centralizar mecanismos, descentralizar comportamentos e manter a composição explícita.**
+
+- Manter as regras específicas de uma operação no módulo/funcionalidade ou em contratos de domínio apropriados; compartilhar invariantes reais do mesmo domínio para evitar inconsistência.
+- O componente compartilhado não precisa conhecer seus consumidores. Explicitar entradas, saídas e etapas através de tipos, nomes e parâmetros previsíveis.
+- Preferir leitura local do fluxo e dependências rastreáveis. Evitar reflexão, registros dinâmicos opacos, cadeias de factories/resolvers e configurações universais que ocultam o comportamento.
+- Não confundir redução de arquivos/linhas com redução de complexidade. Extrair abstrações por necessidade comprovada, não por antecipação de reutilização.
+- Identificação, isolamento de tenant, autorização e invariantes obrigatórias não podem depender de opções que um consumidor possa esquecer. Distinguir mecanismos técnicos de políticas específicas de domínio.
+- Transações, auditoria e publicação de eventos exigem definição de fronteiras e falhas. Eventos confirmados não devem ser anunciados antes da confirmação do estado; eventual Outbox transacional é alternativa a estudar.
+
+A organização sugerida abaixo é ilustrativa, não convenção obrigatória:
+
+```text
+cmd/server/
+internal/
+  transport/
+    rest/
+    graphql/          # caso adotado
+    websocket/
+  modules/
+    actor/
+      repository/
+      move/
+      adjusthp/
+    combat/
+      useability/
+  components/          # mecanismos pequenos, quando justificados
+  platform/            # infraestrutura
+```
+
+Não há exigência de um pacote por operação, nem de todos os módulos seguirem a mesma estrutura. Em Go, nomes de tipos e métodos, funções simples, interfaces pequenas e generics podem coexistir; a escolha deve favorecer clareza.
+
+## 7. Colaboração com agentes de IA
+
+Hipótese: organização por funcionalidade, tipagem estática, registro de interfaces descobrível e componentes com contratos explícitos podem reduzir leituras de arquivos, contexto e regressões. Abstrações excessivas, dependências implícitas, documentação redundante e fluxos assíncronos opacos podem produzir o efeito contrário.
+
+O objetivo não é necessariamente menos código ou menos tokens em qualquer situação, mas compreender menos código irrelevante para executar uma alteração correta. Agentes devem conseguir localizar as regras, identificar dependências e validar o escopo sem reconstruir todo o sistema. Documentação curta no nível geral e referências locais quando úteis; não criar hierarquias documentais desnecessárias.
+
+Experimento proposto, ainda não autorizado para execução: prototipar funcionalidades equivalentes em duas organizações, com tarefas, modelos, ferramentas e condições comparáveis; medir tokens de entrada/saída/raciocínio quando disponíveis, chamadas a ferramentas, tempo, arquivos lidos e alterados, taxa de sucesso, regressões e violações de escopo. Priorizar correção e segurança ao comparar custo. Nenhum ganho percentual ou benchmark do Aether foi verificado.
+
+## 8. Questões abertas e próximos estudos
+
+1. Qual estrutura/deploy e quais fronteiras de domínio e módulos efetivamente adotar?
+2. Qual equilíbrio entre Vertical Slice, camadas, ports/adapters e liberdade interna dos módulos?
+3. Quais mecanismos podem ser compartilhados sem ocultar regras? Onde ficam os componentes e repositories e como impor dependências?
+4. Go nativo sem framework/ORM será a escolha? Quais bibliotecas especializadas são justificadas?
+5. REST, GraphQL, RPC e WebSocket: quais casos merecem cada interface, e como preservar contratos e autorização comuns?
+6. Onde usar chamadas diretas ou eventos? Como garantir concorrência, ordenação, idempotência, reconexão, transações e recuperação?
+7. Como tratar estado persistente, estado de sessão, Undo/Redo e possíveis runtimes concorrentes? CQRS ou Event Sourcing seriam úteis em pontos específicos?
+8. Como avaliar compreensão local e custo de agentes sem sacrificar segurança, desempenho ou manutenção?
+
+Estudar cada alternativa por problema motivador, mecanismo, princípios, trade-offs, situações inadequadas, implementação em Go e aplicação ao Aether. A decisão final deve ser formulada e defendida pelo responsável; o assistente pode contestar e ajudar a testar. Registrar ADRs aprovados separadamente quando houver decisão explícita.
+
+Este registro não altera acordos de produto, baseline relacional, infraestrutura aprovada ou autorização de implementação. Exemplos, nomes de diretórios e avaliações qualitativas são propostas.

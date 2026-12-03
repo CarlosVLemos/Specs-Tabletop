@@ -13,6 +13,7 @@ O objetivo desta base é preservar a visão do produto, os acordos atuais e as h
 - [AGENTS.md](AGENTS.md) — orientações de trabalho para agentes e manutenção documental.
 - [Constituição](specs/constitution.md) — princípios, escopo e limites globais.
 - [Arquitetura](specs/architecture/README.md) — visão do domínio e fronteiras entre módulos.
+  - [Discussão arquitetural do backend](specs/architecture/backend-design-discussion.md) — preferências de organização, composição e alternativas ainda em estudo.
 - [Infraestrutura](specs/infrastructure/README.md) — direções operacionais e escolhas ainda abertas.
 - [Backend](specs/backend/README.md) — capacidades, dados e sincronização.
 - [Frontend](specs/frontend/README.md) — experiência do mestre e do jogador, editor, renderização e [decisão de migração para React](specs/frontend/README.md#fe-001--migração-para-react).

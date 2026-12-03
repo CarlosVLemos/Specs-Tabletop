@@ -69,6 +69,10 @@ O servidor é autoridade sobre o estado compartilhado e permissões; o cliente e
 
 A escolha de React substitui a direção anterior de Vue para evolução do frontend (ver [FE-001](../frontend/README.md#fe-001--migração-para-react)). Como diretriz arquitetural proposta, manter geometria, transformações espaciais, comandos, histórico e contratos de domínio independentes do framework de interface quando viável. O backend permanece autoridade sobre o estado compartilhado.
 
+## Discussão arquitetural do backend
+
+Go é a linguagem escolhida pelo responsável. A composição arquitetural permanece em estudo; a direção de monólito modular e eventos não equivale a um desenho aprovado. Ver [registro da discussão](backend-design-discussion.md) para organização vertical, componentes reutilizáveis, interfaces centralizadas e critérios de compreensão local e colaboração com agentes.
+
 ## Arquitetura de dados
 
 A [baseline de banco 0.1](database/README.md) registra a modelagem revisada: definições e instâncias de atores, objetos com referência opcional à instância (sem tabela dedicada de tokens), recursos genéricos e assets reutilizáveis. Os diagramas acima são conceituais; o dicionário de dados revisado é a referência para nomes de tabelas candidatos.

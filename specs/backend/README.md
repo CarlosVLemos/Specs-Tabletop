@@ -4,7 +4,7 @@
 
 ## Responsabilidades
 
-A direção em discussão é Go com um monólito modular. Identidade/tenancy, mundos, cenários, assets, personagens, habilidades, combate, sessões, chat/dados e distribuição em tempo real são fronteiras conceituais, não serviços independentes.
+Go é a linguagem escolhida pelo responsável; monólito modular permanece uma direção em discussão. A organização interna, composição de componentes, repositories e interfaces externas ainda estão em estudo (ver [registro da discussão arquitetural](../architecture/backend-design-discussion.md)). Identidade/tenancy, mundos, cenários, assets, personagens, habilidades, combate, sessões, chat/dados e distribuição em tempo real são fronteiras conceituais, não serviços independentes.
 
 ### Mundos e cenários
 
