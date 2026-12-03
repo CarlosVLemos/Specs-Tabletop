@@ -32,7 +32,7 @@ Movimento limitado por distância é opcional. Habilidades podem automatizar cus
 
 ## Direção técnica em discussão
 
-Go para backend; Vue/TypeScript, Pinia e Vuetify como base existente do frontend; monólito modular, comunicação orientada a eventos, REST e WebSocket; PostgreSQL compartilhado com isolamento lógico, self-hosted na VPS; Supabase Storage Free como provedor inicial exclusivo de arquivos, conforme [decisão de armazenamento](infrastructure/storage.md). Docker Compose é uma proposta inicial, não uma obrigação de implantação.
+Go para backend; React como framework escolhido para a evolução do frontend, substituindo Vue, e retirada do Vuetify da nova stack (decisão FE-001, 2026-12-03); TypeScript e Vite como direção de continuidade; bibliotecas complementares ainda em avaliação, conforme [frontend](frontend/README.md#fe-001--migração-para-react); monólito modular, comunicação orientada a eventos, REST e WebSocket; PostgreSQL compartilhado com isolamento lógico, self-hosted na VPS; Supabase Storage Free como provedor inicial exclusivo de arquivos, conforme [decisão de armazenamento](infrastructure/storage.md). Docker Compose é uma proposta inicial, não uma obrigação de implantação.
 
 A escolha inicial de armazenamento não aprova outras versões, bibliotecas, protocolos detalhados, fornecedores ou topologias.
 

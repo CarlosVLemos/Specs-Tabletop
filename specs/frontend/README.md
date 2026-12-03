@@ -1,6 +1,6 @@
 # Frontend — visão inicial
 
-**Estado:** direção visual e funcional acordada em alto nível; sem especificações de componentes ou plano de refatoração.
+**Estado:** direção visual e funcional acordada em alto nível; migração para React aprovada conceitualmente em 2026-12-03; sem especificações de componentes ou plano de refatoração.
 
 ## Experiência central
 
@@ -45,9 +45,47 @@ Explorador, ferramentas, camadas, inspetor, status e abas constituem a organiza�
 
 O levantamento anterior do frontend (DISCOVERY-001) registrou Vue 3, TypeScript, Pinia, Vuetify, Vite e renderização híbrida DOM/CSS/SVG/Canvas 2D. O tabuleiro atual é image-first com grade configurável. O levantamento foi estático; não comprova todos os comportamentos em navegador.
 
-Manter a stack atual como direção inicial. Separar documento, interação, viewport e workspace; unificar coordenadas e comandos. O layout deve poder mudar sem alterar posições lógicas nem perder o estado do mapa. A renderização de partículas, animações e câmera deve ser local, sincronizando somente os dados necessários.
+A direção anterior de manter Vue, Pinia e Vuetify foi revista pela decisão FE-001 abaixo. O protótipo existente permanece referência funcional, não a stack definitiva. Separar documento, interação, viewport e workspace; unificar coordenadas e comandos. O layout deve poder mudar sem alterar posições lógicas nem perder o estado do mapa. A renderização de partículas, animações e câmera deve ser local, sincronizando somente os dados necessários.
 
 O levantamento anterior encontrou erros de tipagem, inconsistências de zoom/arraste/medição, camadas incompletas, exportação parcial e ausência de testes identificados. Esses pontos são contexto para futura validação, não uma ordem de execução nem garantia de que permanecem inalterados.
+
+## FE-001 — Migração para React
+
+**Data:** 2026-12-03  
+**Estado:** decisão aprovada pelo responsável para evolução do frontend; implementação ainda não autorizada.
+
+### Decisão e motivação
+
+Substituir Vue 3 por React como framework principal do novo frontend e retirar Vuetify da stack de destino. Preservar a identidade visual Estúdio Dockável, a experiência image-first e os acordos de produto existentes. TypeScript e Vite permanecem como direção de continuidade.
+
+A decisão não decorre de incapacidade técnica do Vue. Os motivos são a valorização profissional e empregabilidade pretendidas pelo responsável, o ecossistema de computação gráfica associado ao React/Three.js e a necessidade de reconstruir partes relevantes do protótipo para atender à arquitetura e às funcionalidades do Aether. Não há benchmark que comprove superioridade de desempenho de um framework sobre o outro neste projeto.
+
+### Base existente e transição
+
+O repositório [Tabletop-Frontend](https://github.com/CarlosVLemos/Tabletop-Frontend), analisado estaticamente no commit [86361ab](https://github.com/CarlosVLemos/Tabletop-Frontend/commit/86361ab2f6e3fa54124f0e71941d5f9265f1fd8c), continua sendo referência funcional. O levantamento identificou componentes de tabuleiro, grade, movimentação, régua, camadas, névoa, diálogos, atalhos e histórico inicial. Identificou também acoplamento de estado, hipóteses específicas de D&D e criação de elementos DOM por célula da grade. Não houve execução ou benchmark nesta análise.
+
+Preferir reaproveitamento seletivo de comportamentos, algoritmos e aprendizados, em vez de tradução literal dos componentes Vue. A extensão da reutilização, a organização do repositório e a estratégia efetiva de migração serão decididas posteriormente. Não apagar, renomear ou modificar o protótipo nesta etapa.
+
+### Stack complementar candidata (não aprovada como definitiva)
+
+| Responsabilidade | Direção em avaliação |
+|---|---|
+| Linguagem e build | TypeScript e Vite (continuidade proposta) |
+| Navegação | React Router |
+| Estado local | Zustand, em substituição candidata ao Pinia |
+| Estado remoto | TanStack Query |
+| Componentes e estilo | Radix UI, Tailwind CSS, CSS próprio e design tokens |
+| Renderização 3D | Three.js, React Three Fiber e Drei |
+| Renderização do tabletop | Three.js em projeção ortográfica ou PixiJS; avaliar por protótipos |
+| Testes | Vitest e Playwright como candidatos |
+
+A decisão de trocar o framework e retirar Vuetify não equivale à aprovação dessas bibliotecas, versões ou de uma engine gráfica específica. A [IDEA-001](../ideas.md#idea-001--área-de-personagens-e-entrada-imersiva-no-mundo) permanece uma ideia de produto, não requisito de MVP.
+
+### Diretriz de arquitetura e custos aceitos
+
+React deve atuar como camada de interface, não aprisionar o núcleo do domínio. Como diretriz proposta para detalhamento, preservar em TypeScript independente do framework, quando viável, geometria, transformações espaciais, comandos, histórico reversível e contratos de domínio. Manter atualizações de alta frequência da câmera, partículas e renderização fora do estado reativo global quando possível. O servidor continua autoridade sobre estado compartilhado e permissões.
+
+O responsável aceita a perda de reaproveitamento direto de componentes Vue, a reconstrução de partes do frontend, a curva de aprendizado, a responsabilidade adicional por renderizações/efeitos e a manutenção de componentes visuais próprios. A estratégia de transição, escolha do renderizador, bibliotecas complementares, métricas e testes seguem abertas.
 
 ## Pendências
 

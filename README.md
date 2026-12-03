@@ -15,7 +15,7 @@ O objetivo desta base é preservar a visão do produto, os acordos atuais e as h
 - [Arquitetura](specs/architecture/README.md) — visão do domínio e fronteiras entre módulos.
 - [Infraestrutura](specs/infrastructure/README.md) — direções operacionais e escolhas ainda abertas.
 - [Backend](specs/backend/README.md) — capacidades, dados e sincronização.
-- [Frontend](specs/frontend/README.md) — experiência do mestre e do jogador, editor e renderização.
+- [Frontend](specs/frontend/README.md) — experiência do mestre e do jogador, editor, renderização e [decisão de migração para React](specs/frontend/README.md#fe-001--migração-para-react).
 
 ## Evolução futura
 

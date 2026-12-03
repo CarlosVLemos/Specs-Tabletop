@@ -57,7 +57,7 @@ A duração da conexão não define a duração dos dados. O fim do acesso não 
 
 ```mermaid
 flowchart LR
-  UI[Frontend Vue] <-->|REST / WebSocket| API[Backend Go]
+  UI[Frontend React] <-->|REST / WebSocket| API[Backend Go]
   API --> Domain[Domínios modulares]
   Domain --> DB[(PostgreSQL)]
   Domain --> Assets[Armazenamento de recursos]
@@ -66,6 +66,8 @@ flowchart LR
 ```
 
 O servidor é autoridade sobre o estado compartilhado e permissões; o cliente executa renderização, animações e interações locais. Ações de edição devem poder ser reutilizadas antes e durante a sessão. Comandos expressam intenção; eventos representam alterações confirmadas. Monólito modular orientado a eventos é a direção inicial sugerida, não uma decisão de microserviços ou Event Sourcing.
+
+A escolha de React substitui a direção anterior de Vue para evolução do frontend (ver [FE-001](../frontend/README.md#fe-001--migração-para-react)). Como diretriz arquitetural proposta, manter geometria, transformações espaciais, comandos, histórico e contratos de domínio independentes do framework de interface quando viável. O backend permanece autoridade sobre o estado compartilhado.
 
 ## Arquitetura de dados
 
