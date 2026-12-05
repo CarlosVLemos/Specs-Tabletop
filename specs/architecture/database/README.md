@@ -50,3 +50,5 @@ O modelo deve ser revisado antes de qualquer implementação. Mundo e cenários 
 ## Lembrete para revisão de dados — 2026-12-05
 
 A baseline de 33 tabelas candidatas antecede SEC-001 e SEC-002. A próxima revisão deve reconciliar conta global, vínculos de tenant e mundo, autenticação stateful, identidade temporária, dois propósitos de convite, participação RPG, associação permanente a personagens e delegação ativa. Ver [decisões de segurança](../security-decisions.md#lembrete-obrigatório-para-revisão-da-modelagem-de-dados). O inventário, dicionário e relacionamentos físicos não foram alterados neste registro; não inferir novas tabelas ou migrations.
+
+SEC-003 a SEC-006 aprovam isolamento inicial no Go com contexto limitado e evolução posterior para RLS. A revisão de dados deve avaliar integridade por escopo e preservar condições para a evolução, sem exigir políticas RLS na primeira implementação. Ver [decisões de segurança](../security-decisions.md).

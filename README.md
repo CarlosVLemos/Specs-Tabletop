@@ -23,7 +23,7 @@ O objetivo desta base é preservar a visão do produto, os acordos atuais e as h
 
   - [Componentização e Design System](specs/frontend/README.md#fe-013--componentização-por-domínio-e-componentes-compartilhados) — FE-013 a FE-016 aprovadas em 2026-12-05: componentes por domínio e compartilhados, Tailwind CSS e CSS Variables, Radix Primitives, shadcn/ui seletivo, Lucide e Design System incremental.
 
-- [Segurança e identidade](specs/architecture/security-decisions.md) — SEC-001 e SEC-002 aprovadas em 2026-12-05: conta global, jogadores permanentes, convidados temporários e autenticação stateful; revisão da modelagem de dados pendente.
+- [Segurança e identidade](specs/architecture/security-decisions.md) — SEC-001 a SEC-006 aprovadas em 2026-12-05: identidade global, autenticação stateful, autorização contextual híbrida em Go, isolamento por escopo e evolução posterior para RLS; revisão da modelagem de dados pendente.
 
 ## Evolução futura
 

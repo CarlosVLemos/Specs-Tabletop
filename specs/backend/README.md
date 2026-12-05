@@ -28,7 +28,7 @@ Chat deve aceitar expressões como `1d20`, `1d100` e, como evolução natural, b
 
 ### Identidade e autenticação
 
-Conta global, vínculo permanente de jogador por convite de inscrição e acesso assíncrono autorizado, além de convidados temporários. Autenticação stateful no PostgreSQL, tokens opacos com hash, cookies HttpOnly/Secure e Argon2id para senhas. Não adotar JWT ou Redis inicialmente. Separar autenticação, vínculo administrativo, vínculo de mundo, participação e delegação; ver [SEC-001 e SEC-002](../architecture/security-decisions.md). A revisão de dados deve consolidar esses conceitos sem antecipar schema físico.
+Conta global, vínculo permanente de jogador por convite de inscrição e acesso assíncrono autorizado, além de convidados temporários. Autenticação stateful no PostgreSQL, tokens opacos com hash, cookies HttpOnly/Secure e Argon2id para senhas. Não adotar JWT ou Redis inicialmente. Separar autenticação, vínculo administrativo, vínculo de mundo, participação e delegação; ver [SEC-001 e SEC-002](../architecture/security-decisions.md). A revisão de dados deve consolidar esses conceitos sem antecipar schema físico. SEC-003 a SEC-006 aprovam políticas de autorização híbrida por domínio em Go, aplicáveis a REST, GraphQL e WebSocket, com negação por padrão, validação do recurso e escopo autorizado. O isolamento inicial é responsabilidade do Go; RLS é evolução planejada posterior, mantendo contexto limitado e privilégio mínimo. Ver [decisões de segurança](../architecture/security-decisions.md).
 
 ### Sessão
 

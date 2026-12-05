@@ -31,8 +31,40 @@ Separar autenticação de conta/identidade temporária, vínculo administrativo 
 
 Os prazos de autenticação, recuperação e verificação são parâmetros iniciais aceitos como direção, sujeitos ao detalhamento de expiração absoluta/inatividade, rotação, reautenticação e políticas de abuso. Gerenciamento de dispositivos, login social e MFA são possibilidades futuras, não requisitos iniciais. Fluxos de recuperação e verificação, uso e validade de convites, revogação, autorização contextual e limites permanecem por detalhar.
 
+## SEC-003 — Autorização contextual híbrida
+
+**Estado:** aprovado para a implementação inicial em 2026-12-05.
+
+Combinar RBAC (papéis contextuais), ReBAC (vínculos com tenant, mundo, sessão e ator) e ABAC (atributos e condições de acesso), com predominância relacional. Negar por padrão, aplicar privilégio mínimo e validar o recurso solicitado, a identidade, o escopo e a autoridade vigente. Não utilizar papel global de mestre ou jogador. Vínculo de mundo não implica acesso administrativo ao tenant, associação permanente de personagem não implica delegação ativa e autorização de movimento é distinta das regras operacionais de distância e turno. A matriz detalhada de permissões permanece aberta.
+
+## SEC-004 — Políticas de autorização por domínio em Go
+
+**Estado:** aprovado para a implementação inicial em 2026-12-05.
+
+Implementar políticas explícitas e tipadas em Go, próximas aos casos de uso e domínios, com mecanismos compartilhados apenas onde úteis. Aplicar as mesmas políticas independentemente da entrada REST, GraphQL ou WebSocket; middleware e interface não substituem autorização do caso de uso. Evitar verificações dispersas, um avaliador monolítico de todas as regras e uma engine genérica de políticas. Não exigir Casbin, OpenFGA, OPA ou outro serviço externo inicialmente.
+
+Validar autoridade no momento efetivo da execução, inclusive operações enfileiradas e alterações concorrentes de permissões; coordenar revogação e distribuição de eventos para que acessos antigos não permaneçam válidos. Filtrar respostas, snapshots, eventos e referências de assets antes do envio. Testes negativos de autorização e isolamento são parte da implementação inicial, inclusive recursos de outro tenant, mundos distintos do mesmo tenant, convidados, delegações revogadas e acesso sem mestre online.
+
+## SEC-005 — Isolamento multi-tenant em duas etapas
+
+**Estado:** estratégia evolutiva aprovada em 2026-12-05. RLS explicitamente postergado para evolução posterior.
+
+**Etapa inicial:** aplicar isolamento lógico por escopo e autorização contextual em Go, com políticas limpas, consultas parametrizadas e filtros explícitos em acesso e mutação de dados. Resolver e validar o tenant e o mundo no servidor; não confiar em IDs ou cabeçalhos fornecidos pelo cliente como prova de autorização. Preservar PostgreSQL compartilhado, tabelas compartilhadas e schemas por domínio. A integridade referencial por escopo permanece diretriz de modelagem; chaves e FKs compostas quando necessárias serão avaliadas na revisão de dados, sem homologação física agora.
+
+**Evolução planejada:** acrescentar PostgreSQL Row-Level Security (RLS) como defesa em profundidade, sem substituir as políticas Go. Avaliar políticas por tenant e, nas tabelas pertinentes, por mundo ou outro escopo autorizado. Considerar identidade global, convidados, jogadores permanentes, consultas legitimamente multi-escopo, operações internas e manutenção. Uma política apenas por tenant não distingue mundos com acessos diferentes. RLS não garante proteção contra comprometimento do backend ou SQL arbitrário capaz de alterar o contexto. Não reproduzir integralmente regras de domínio no SQL.
+
+RLS não é requisito da primeira implementação. A evolução exige validação das políticas, roles, pool, operações de leitura/escrita e impacto de desempenho. Não tratar o isolamento inicial como protegido por RLS antes de sua efetiva adoção e testes. O momento da adoção, inclusive eventual requisito antes de exposição pública, permanece aberto.
+
+## SEC-006 — Contexto limitado e privilégio mínimo na persistência
+
+**Estado:** princípio aprovado em 2026-12-05; mecanismos específicos de RLS pertencem à evolução de SEC-005.
+
+Desde a primeira etapa, delimitar escopo de acesso por operação/caso de uso e transação quando aplicável, derivado da autoridade validada no Go, sem contexto global mutável compartilhado entre requisições. Aplicar privilégio mínimo à conexão da aplicação e separar credenciais de runtime das credenciais administrativas e de migrations. A role de runtime não deve ser superusuária, proprietária das tabelas a proteger ou ter BYPASSRLS. Nomes, grants, roles adicionais e mecanismos de manutenção ficam por detalhar.
+
+Na evolução com RLS, estabelecer o contexto autorizado limitado à transação (por exemplo, `set_config(..., true)`), utilizando a mesma transação para todas as consultas dependentes desse contexto. Não manter tenant de uma requisição como configuração persistente da conexão reutilizada pelo pool. Avaliar ausência de contexto com negação por padrão, políticas USING/WITH CHECK, FORCE ROW LEVEL SECURITY quando pertinente e testes de commit, rollback, cancelamento, concorrência e reutilização de conexões. Consultas de identidade global, resolução segura do escopo e operações administrativas requerem caminhos explícitos e limitados, não bypass genérico. Os mecanismos SQL, políticas por tabela, helper transacional específico para RLS e testes de integração de RLS ficam para sua adoção futura; não implementá-los antecipadamente apenas por esta decisão.
+
 ## Lembrete obrigatório para revisão da modelagem de dados
 
 Revisar separadamente os conceitos de conta global, vínculo administrativo de tenant, vínculo permanente de mundo, sessão de autenticação, identidade temporária, convite de inscrição versus convite temporário, participação em sessão RPG, associação persistente de personagem e delegação ativa. Definir cardinalidades, escopos, integridade referencial, unicidade, expiração, revogação, retenção e impactos na baseline 0.1. Não presumir uma tabela por conceito nem alterar agora o inventário candidato, dicionário ou relacionamentos físicos. A etapa de revisão de dados deve reconciliar estes acordos antes da implementação. Ver [baseline](database/README.md) e [decisões de dados](database/decisions.md).
 
-Não houve implementação, instalação de dependências, teste de segurança ou benchmark de Argon2id.
+A revisão de dados deve também preservar escopos coerentes de tenant/mundo e avaliar integridade composta, permitindo evolução posterior para RLS sem impor políticas SQL na primeira entrega. Não houve implementação, instalação de dependências, teste de segurança, medição de RLS ou benchmark de Argon2id.

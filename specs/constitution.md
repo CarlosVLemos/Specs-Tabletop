@@ -39,7 +39,7 @@ A escolha inicial de armazenamento não aprova outras versões, bibliotecas, pro
 
 ## Segurança e qualidade
 
-SEC-001 e SEC-002, aprovadas em 2026-12-05, estabelecem identidade global, vínculos contextuais e autenticação stateful com PostgreSQL, tokens opacos, cookies seguros e Argon2id, sem JWT ou Redis inicialmente. Separar os ciclos de vida de autenticação, vínculo de tenant/mundo, participação e controle. Ver [decisões de segurança](architecture/security-decisions.md); revisão da modelagem ainda pendente.
+SEC-001 e SEC-002, aprovadas em 2026-12-05, estabelecem identidade global, vínculos contextuais e autenticação stateful com PostgreSQL, tokens opacos, cookies seguros e Argon2id, sem JWT ou Redis inicialmente. Separar os ciclos de vida de autenticação, vínculo de tenant/mundo, participação e controle. Ver [decisões de segurança](architecture/security-decisions.md); revisão da modelagem ainda pendente. SEC-003 a SEC-006 estabelecem autorização híbrida RBAC/ReBAC/ABAC com políticas por domínio em Go, isolamento por escopo e contexto limitado, privilégio mínimo no banco e RLS como evolução posterior, não requisito da implementação inicial.
 
 O servidor deve verificar tenant, sessão, permissões e autoridade sobre entidades. Informações ocultas do mestre não devem ser entregues indevidamente aos clientes. Estado oficial não pode depender da confiança no navegador. Endpoints públicos são observáveis; não depender de ocultação para autorização. Expor somente interfaces necessárias pelo reverse proxy, preservar segredos no servidor e restringir acesso direto ao backend e banco por rede privada, conforme FE-007. Preferir evolução incremental, validação de dados, testes de operações críticas, recuperação de sessão e proteção de credenciais.
 

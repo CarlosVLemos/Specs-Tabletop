@@ -21,7 +21,7 @@ Começar simples. Não assumir necessidade de Redis, Kafka, RabbitMQ, Kubernetes
 
 ## Preocupações operacionais
 
-- Separar dados e acesso entre tenants, inclusive recursos visuais e sessões.
+- Separar dados e acesso entre tenants, inclusive recursos visuais e sessões. Conforme SEC-005 e SEC-006, isolamento inicial em Go, contexto limitado por operação/transação e privilégio mínimo na persistência; separar credenciais de runtime e administração/migrations. RLS e mecanismos específicos de contexto transacional do pool para suas políticas são evolução posterior, não requisito inicial. Ver [decisões de segurança](../architecture/security-decisions.md).
 - Autenticar conexões e controlar acesso temporário de convidados sem conta (uma hora por padrão, prorrogável pelo mestre; dez convidados por padrão); revogação de permissão deve refletir nas conexões ativas.
 - Proteger segredos e arquivos privados; não enviar conteúdo oculto ao jogador.
 - Considerar reconexão, recuperação de estado após falha, ordenação de eventos e prevenção de ações duplicadas.

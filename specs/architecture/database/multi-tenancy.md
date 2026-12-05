@@ -16,7 +16,7 @@ Campos de escopo redundantes são intencionais somente quando protegidos por con
 
 ## Defesa em profundidade
 
-RLS é proposta de defesa adicional, não substituto da autorização no backend. Se adotado, a role da aplicação não deve possuir BYPASSRLS nem ser proprietária das tabelas protegidas; avaliar contexto transacional em conexões reutilizadas e políticas explícitas para convidados. Separar roles de aplicação, manutenção e migrations.
+SEC-003 a SEC-006 aprovam autorização contextual híbrida e políticas Go como barreira inicial. RLS é evolução planejada posterior, não requisito da primeira implementação nem substituto da autorização no backend. Delimitar o escopo validado por operação e transação quando aplicável desde o início; preservar privilégio mínimo e separar credenciais de runtime e administração/migrations. A role da aplicação não deve ser superusuária, possuir BYPASSRLS ou ser proprietária das tabelas a proteger. Na evolução RLS, usar contexto limitado à transação, não configuração persistente da conexão reutilizada; avaliar políticas por tenant/mundo, convidados, identidade global e operações administrativas. Ver [decisões de segurança](../security-decisions.md#sec-005--isolamento-multi-tenant-em-duas-etapas).
 
 Validar a autoridade da sessão em cada comando, e filtrar respostas, snapshots, eventos WebSocket, chat e acesso aos arquivos. O jogador não deve receber objetos secretos, regras privadas ou dados ocultos apenas porque o frontend consegue escondê-los.
 
@@ -26,4 +26,4 @@ Assets privados: armazenar chaves de objetos; entregar acesso somente mediante a
 
 ## Pendências
 
-Matriz de autorização, detalhamento de identidade temporária e revogação, revisão dos vínculos de mundo e sessões de autenticação, política de RLS, gerenciamento de contexto do pool, visibilidade por participante, retenção e testes de isolamento.
+Matriz de autorização, detalhamento de identidade temporária e revogação, revisão dos vínculos de mundo e sessões de autenticação, política de RLS e contexto transacional do pool (evolução posterior), visibilidade por participante, retenção e testes de isolamento.
