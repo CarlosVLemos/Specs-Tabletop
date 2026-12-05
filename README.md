@@ -17,7 +17,7 @@ O objetivo desta base é preservar a visão do produto, os acordos atuais e as h
   - [Discussão arquitetural do backend](specs/architecture/backend-design-discussion.md) — preferências de organização, composição e alternativas ainda em estudo.
 - [Infraestrutura](specs/infrastructure/README.md) — direções operacionais e escolhas ainda abertas.
 - [Backend](specs/backend/README.md) — capacidades, dados e sincronização.
-- [Frontend](specs/frontend/README.md) — experiência do mestre e do jogador, editor, renderização e decisões de [migração para React](specs/frontend/README.md#fe-001--migração-para-react) e [React + Vite](specs/frontend/README.md#fe-002--react--vite-como-base-do-frontend).
+- [Frontend](specs/frontend/README.md) — experiência do mestre e do jogador, editor, renderização e decisões de [migração para React](specs/frontend/README.md#fe-001--migração-para-react) e [React + Vite](specs/frontend/README.md#fe-002--react--vite-como-base-do-frontend), [TypeScript, Docker e SPA modular](specs/frontend/README.md#fe-003--typescript-docker-e-spa-modular) e [Domain-Based + Layered](specs/frontend/README.md#fe-004--domain-based--layered).
 
 ## Evolução futura
 

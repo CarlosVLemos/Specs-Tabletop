@@ -1,6 +1,6 @@
 # Frontend — visão inicial
 
-**Estado:** direção visual e funcional acordada em alto nível; migração para React aprovada em 2026-12-03 e React + Vite como base aprovados em 2026-12-05; sem especificações de componentes ou plano de refatoração.
+**Estado:** direção visual e funcional acordada em alto nível; migração para React aprovada em 2026-12-03 e React + Vite como base aprovados em 2026-12-05; TypeScript, Docker, SPA modular e Domain-Based + Layered confirmados em 2026-12-05; sem especificações de componentes ou plano de refatoração.
 
 ## Experiência central
 
@@ -60,7 +60,7 @@ O levantamento anterior encontrou erros de tipagem, inconsistências de zoom/arr
 
 ### Decisão e motivação
 
-Substituir Vue 3 por React como framework principal do novo frontend e retirar Vuetify da stack de destino. Preservar a identidade visual Estúdio Dockável, a experiência image-first e os acordos de produto existentes. TypeScript e Vite foram indicados como direção de continuidade nesta decisão; Vite foi confirmado posteriormente em FE-002.
+Substituir Vue 3 por React como framework principal do novo frontend e retirar Vuetify da stack de destino. Preservar a identidade visual Estúdio Dockável, a experiência image-first e os acordos de produto existentes. TypeScript e Vite foram indicados como direção de continuidade nesta decisão; Vite foi confirmado posteriormente em FE-002 e TypeScript em FE-003.
 
 A decisão não decorre de incapacidade técnica do Vue. Os motivos são a valorização profissional e empregabilidade pretendidas pelo responsável, o ecossistema de computação gráfica associado ao React/Three.js e a necessidade de reconstruir partes relevantes do protótipo para atender à arquitetura e às funcionalidades do Aether. Não há benchmark que comprove superioridade de desempenho de um framework sobre o outro neste projeto.
 
@@ -74,7 +74,7 @@ Preferir reaproveitamento seletivo de comportamentos, algoritmos e aprendizados,
 
 | Responsabilidade | Direção em avaliação |
 |---|---|
-| Linguagem e build | TypeScript (continuidade proposta); Vite aprovado em FE-002 |
+| Linguagem e build | TypeScript aprovado em FE-003; Vite aprovado em FE-002 |
 | Navegação | React Router |
 | Estado local | Zustand, em substituição candidata ao Pinia |
 | Estado remoto | TanStack Query |
@@ -83,11 +83,11 @@ Preferir reaproveitamento seletivo de comportamentos, algoritmos e aprendizados,
 | Renderização do tabletop | Three.js em projeção ortográfica ou PixiJS; avaliar por protótipos |
 | Testes | Vitest e Playwright como candidatos |
 
-As decisões FE-001 e FE-002 não equivalem à aprovação das bibliotecas complementares, versões ou de uma engine gráfica específica. A [IDEA-001](../ideas.md#idea-001--área-de-personagens-e-entrada-imersiva-no-mundo) permanece uma ideia de produto, não requisito de MVP.
+As decisões FE-001 a FE-004 não equivalem à aprovação das bibliotecas complementares, versões ou de uma engine gráfica específica. A [IDEA-001](../ideas.md#idea-001--área-de-personagens-e-entrada-imersiva-no-mundo) permanece uma ideia de produto, não requisito de MVP.
 
 ### Diretriz de arquitetura e custos aceitos
 
-React deve atuar como camada de interface, não aprisionar o núcleo do domínio. Como diretriz proposta para detalhamento, preservar em TypeScript independente do framework, quando viável, geometria, transformações espaciais, comandos, histórico reversível e contratos de domínio. Manter atualizações de alta frequência da câmera, partículas e renderização fora do estado reativo global quando possível. O servidor continua autoridade sobre estado compartilhado e permissões.
+React deve atuar como camada de interface, não aprisionar o núcleo do domínio. Conforme a diretriz aprovada em FE-004, preservar em TypeScript independente do framework, quando viável, geometria, transformações espaciais, comandos, histórico reversível e contratos de domínio. Manter atualizações de alta frequência da câmera, partículas e renderização fora do estado reativo global quando possível. O servidor continua autoridade sobre estado compartilhado e permissões.
 
 O responsável aceita a perda de reaproveitamento direto de componentes Vue, a reconstrução de partes do frontend, a curva de aprendizado, a responsabilidade adicional por renderizações/efeitos e a manutenção de componentes visuais próprios. A estratégia de transição, escolha do renderizador, bibliotecas complementares, métricas e testes seguem abertas.
 
@@ -96,17 +96,64 @@ O responsável aceita a perda de reaproveitamento direto de componentes Vue, a r
 **Data:** 2026-12-05  
 **Estado:** aprovado pelo responsável; implementação ainda não autorizada.
 
-Adotar React + Vite como base do novo frontend do Aether, consolidando FE-001. Manter TypeScript como direção de continuidade. Não adotar Next.js como framework de base nesta etapa.
+Adotar React + Vite como base do novo frontend do Aether, consolidando FE-001. TypeScript foi confirmado em FE-003. Não adotar Next.js como framework de base nesta etapa.
 
 A aplicação é predominantemente interativa no navegador, com backend Go independente responsável por regras oficiais, autorização, persistência e comunicação REST, GraphQL e WebSocket. Não há necessidade identificada de SSR ou de um runtime Node.js permanente para o núcleo do produto. A escolha privilegia simplicidade de build, implantação e manutenção na VPS, sem presumir vantagem de FPS ou desempenho não medida.
 
-A direção de implantação é um frontend SPA compilado em arquivos estáticos e servido em container Docker na VPS. Node.js pode ser usado no build sem permanecer no runtime de produção. Servidor de arquivos (por exemplo, Nginx), fallback de rotas, proxy, imagens base, Dockerfile e orquestração definitiva serão detalhados posteriormente. A decisão não autoriza provisionamento.
+A direção de implantação, confirmada em FE-003, é um frontend SPA compilado em arquivos estáticos e servido em container Docker na VPS. Node.js pode ser usado no build sem permanecer no runtime de produção. Servidor de arquivos (por exemplo, Nginx), fallback de rotas, proxy, imagens base, Dockerfile e orquestração definitiva serão detalhados posteriormente. A decisão não autoriza provisionamento.
 
-Bibliotecas e frameworks complementares podem ser adotados conforme problemas concretos, sem impor um framework full-stack. Roteamento, organização de páginas, gerenciamento de estado, clientes de comunicação, componentes, renderizador e testes continuam em avaliação. A preferência por agrupamento de páginas inspirado nos Route Groups do Next.js não determina uma biblioteca nem uma estrutura física definitiva.
+Bibliotecas e frameworks complementares podem ser adotados conforme problemas concretos, sem impor um framework full-stack. Roteamento, organização física de páginas, gerenciamento de estado, clientes de comunicação, componentes, renderizador e testes continuam em avaliação; a organização por domínio e camadas foi aprovada em FE-004. A preferência por agrupamento de páginas inspirado nos Route Groups do Next.js não determina uma biblioteca nem uma estrutura física definitiva.
 
-A separação entre página/interface, núcleo do tabletop e renderização permanece diretriz de arquitetura: não concentrar algoritmos de movimentação, renderização e combate na página do tabuleiro. O backend mantém a autoridade sobre regras e estado compartilhado. O desenho detalhado dessa separação fica para decisão própria.
+A separação entre página/interface, núcleo do tabletop e renderização permanece diretriz de arquitetura: não concentrar algoritmos de movimentação, renderização e combate na página do tabuleiro. O backend mantém a autoridade sobre regras e estado compartilhado. A separação foi consolidada em FE-004; seu desenho detalhado permanece em aberto.
 
 Next.js não foi descartado por impossibilidade de uso com Docker; seu modo standalone e exportação estática são alternativas existentes. A escolha é contextual, evitando recursos de servidor e complexidade operacional que não se justificam inicialmente no Aether.
+
+## FE-003 — TypeScript, Docker e SPA modular
+
+**Data:** 2026-12-05  
+**Estado:** aprovado pelo responsável; implementação ainda não autorizada.
+
+Confirmar TypeScript como linguagem do frontend e Docker como modelo de implantação na VPS. React + Vite permanece a base aprovada. Adotar uma única SPA modular, com renderização predominantemente no cliente (CSR) e navegação interna.
+
+A alternativa MPA foi considerada e descartada para a aplicação inicial: a troca convencional de documentos pode encerrar o contexto JavaScript, exigindo reconstrução do estado, reconexão e reinicialização do runtime gráfico. Preservar, quando necessário, o contexto do tabletop durante a navegação interna, incluindo edição não salva, histórico aplicável e conexão ativa. A SPA não garante essa preservação automaticamente; o ciclo de vida dos módulos deverá ser definido.
+
+Utilizar carregamento sob demanda e code splitting para evitar carregar todas as funcionalidades no início. Liberar recursos gráficos, assinaturas e conexões quando deixarem de ser necessários. Não presumir que todos os módulos devam permanecer montados ou em memória. O fallback de rotas, a estratégia de carregamento e os detalhes do Docker permanecem abertos; Docker Compose e Nginx não são imposições desta decisão.
+
+## FE-004 — Domain-Based + Layered
+
+**Data:** 2026-12-05  
+**Estado:** aprovado pelo responsável; implementação ainda não autorizada.
+
+Organizar o frontend prioritariamente por domínios, com separação em camadas dentro de cada domínio conforme suas necessidades. Manter próximas as responsabilidades relacionadas, evitando uma divisão exclusivamente horizontal por tipo de arquivo em toda a aplicação. Não impor a mesma quantidade de camadas ou diretórios a todos os módulos. Feature-Based pode ser utilizado seletivamente como subdivisão interna, sem obrigatoriedade de Feature-Sliced Design ou outra metodologia formal.
+
+Separar páginas e composição da interface das funcionalidades e integrações. Preservar a preferência por agrupamentos de páginas inspirados nos Route Groups do Next.js, sem determinar biblioteca de roteamento, nomes físicos ou estrutura definitiva.
+
+O tabletop deve separar explicitamente núcleo, renderização, coordenação de operações e apresentação. O núcleo deve ser independente de React e do renderizador quando viável, preservando geometria, transformações espaciais, movimentação local, comandos e histórico aplicável. O renderizador representa o estado visual; a interface React compõe a experiência e consome funcionalidades. A página do tabuleiro não deve concentrar as engines de renderização, movimentação ou combate, problema relatado pelo responsável no protótipo anterior. O backend Go permanece autoridade sobre regras oficiais, permissões e estado compartilhado.
+
+Exemplo ilustrativo, não estrutura obrigatória:
+
+```text
+src/
+├── app/
+├── pages/
+│   ├── (auth)/
+│   ├── (dashboard)/
+│   └── (tabletop)/
+├── modules/
+│   ├── auth/
+│   ├── worlds/
+│   ├── assets/
+│   └── tabletop/
+│       ├── presentation/
+│       ├── application/
+│       ├── core/
+│       ├── renderer/
+│       └── infrastructure/
+├── shared/
+└── main.tsx
+```
+
+Fronteiras concretas, direção detalhada de dependências, contratos entre camadas, gerenciamento de estado, roteamento, renderizador, componentização e bibliotecas permanecem em estudo. Não há autorização de implementação.
 
 ## Pendências
 

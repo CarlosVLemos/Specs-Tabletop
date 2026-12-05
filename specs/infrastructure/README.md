@@ -1,6 +1,6 @@
 # Infraestrutura — visão inicial
 
-**Estado:** decisão inicial de armazenamento registrada; demais hipóteses técnicas em discussão. Nenhum ambiente foi provisionado por este contrato.
+**Estado:** decisões de armazenamento e implantação Docker do frontend registradas; demais hipóteses técnicas em discussão. Nenhum ambiente foi provisionado por este contrato.
 
 ## Direção proposta
 
@@ -11,9 +11,9 @@
 | Comunicação | HTTPS para API e WebSocket seguro para tempo real |
 | Recursos | Supabase Storage Free inicialmente, buckets privados e possibilidade de migração |
 | Desenvolvimento | Docker Compose como opção de ambiente reproduzível |
-
-A decisão [FE-002](../frontend/README.md#fe-002--react--vite-como-base-do-frontend), aprovada em 2026-12-05, estabelece React + Vite como base e a direção de frontend SPA estático em container Docker na VPS, sem necessidade de runtime Node.js permanente. O servidor de arquivos, proxy, fallback de rotas, configuração de build e orquestração permanecem em aberto. Não há autorização para criar containers ou provisionar infraestrutura.
 | Processamento | Um backend modular inicialmente, sem broker obrigatório |
+
+As decisões [FE-002 e FE-003](../frontend/README.md), aprovadas em 2026-12-05, estabelecem React + Vite, TypeScript, SPA modular estática e implantação do frontend em container Docker na VPS, sem necessidade de runtime Node.js permanente. O servidor de arquivos, proxy, fallback de rotas, configuração de build e orquestração permanecem em aberto. Não há autorização para criar containers ou provisionar infraestrutura.
 
 Começar simples. Não assumir necessidade de Redis, Kafka, RabbitMQ, Kubernetes ou microsserviços antes de evidência de escala ou disponibilidade. O provedor inicial de arquivos está definido; regiões, domínio, capacidade operacional e demais serviços específicos não estão definidos.
 
