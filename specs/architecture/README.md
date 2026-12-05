@@ -65,13 +65,13 @@ flowchart LR
   Events --> API
 ```
 
-O servidor é autoridade sobre o estado compartilhado e permissões; o cliente executa renderização, animações e interações locais. Ações de edição devem poder ser reutilizadas antes e durante a sessão. Comandos expressam intenção; eventos representam alterações confirmadas. Monólito modular orientado a eventos é a direção inicial sugerida, não uma decisão de microserviços ou Event Sourcing.
+O servidor é autoridade sobre o estado compartilhado e permissões; o cliente executa renderização, animações e interações locais. Ações de edição devem poder ser reutilizadas antes e durante a sessão. Comandos expressam intenção; eventos representam alterações confirmadas. Monólito modular é a estrutura aprovada; comunicação orientada a eventos e os transportes do diagrama continuam propostas, não decisões de Event Sourcing ou de protocolos.
 
 A escolha de React substitui a direção anterior de Vue para evolução do frontend (ver [FE-001](../frontend/README.md#fe-001--migração-para-react)). Como diretriz arquitetural proposta, manter geometria, transformações espaciais, comandos, histórico e contratos de domínio independentes do framework de interface quando viável. O backend permanece autoridade sobre o estado compartilhado.
 
 ## Discussão arquitetural do backend
 
-Go é a linguagem escolhida pelo responsável. A composição arquitetural permanece em estudo; a direção de monólito modular e eventos não equivale a um desenho aprovado. Ver [registro da discussão](backend-design-discussion.md) para organização vertical, componentes reutilizáveis, interfaces centralizadas e critérios de compreensão local e colaboração com agentes.
+Go é a linguagem escolhida pelo responsável. Monólito modular e organização Hexagonal + Vertical Slice foram aprovados em 2026-12-04; ver [decisões arquiteturais](backend-decisions.md). Comunicação, concorrência e detalhes de organização permanecem em estudo. Ver [registro da discussão](backend-design-discussion.md) para organização vertical, componentes reutilizáveis, interfaces centralizadas e critérios de compreensão local e colaboração com agentes.
 
 ## Arquitetura de dados
 

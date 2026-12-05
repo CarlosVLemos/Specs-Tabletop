@@ -1,7 +1,7 @@
 # Backend — registro de discussão arquitetural
 
 **Data:** 2026-12-03  
-**Estado:** em estudo; não é ADR aprovado, desenho definitivo, especificação executável ou autorização de implementação.
+**Estado:** registro histórico e discussão em evolução; as decisões aprovadas em 2026-12-04 estão em [decisões arquiteturais](backend-decisions.md). Não é desenho definitivo, especificação executável ou autorização de implementação.
 
 ## 1. Contexto e objetivo
 
@@ -15,11 +15,11 @@ Separar quatro dimensões de decisão: estrutura/deploy, organização interna e
 |---|---|---|
 | Go (Golang) | Escolha expressa do responsável | Linguagem do backend. Go e Golang são o mesmo nome de linguagem; não há framework chamado Golang. |
 | Go nativo / Standard Library First | Proposta em estudo | Priorizar biblioteca padrão, sem framework web abrangente nem ORM inicialmente; bibliotecas especializadas são admissíveis. |
-| Monólito modular | Direção conceitual anterior, em avaliação | Preservar fronteiras sem assumir serviços distribuídos. |
+| Monólito modular | Aprovado em 2026-12-04 | Uma unidade de implantação com fronteiras modulares; ver ADR-001. |
 | Registro central de interfaces externas | Preferência expressa | Um ponto de referência análogo ao api.php do Laravel, com áreas distintas por interface; centralizar a exposição e composição, não a implementação das funcionalidades. |
 | REST e GraphQL | Preferência organizacional, adoção a avaliar | GraphQL como alternativa complementar, não substituição de REST. Separar as áreas, caso ambas sejam utilizadas; definir quando cada uma traz vantagem. |
 | Repositories | Preferência expressa | Organizar o acesso a dados com repositories. Escopo, contratos, localização e granularidade ainda não definidos. |
-| Organização por funcionalidades | Preferência em elaboração | Responsabilidades e regras específicas próximas do código consumidor; inspiração em Vertical Slice, sem adoção formal. |
+| Organização Hexagonal + Vertical Slice | Aprovada em 2026-12-04 | Organizar por funcionalidades e preservar independência das regras em relação à infraestrutura; começar simples, ver ADR-002. |
 | Componentes reutilizáveis de backend | Preferência em elaboração | Composição de comportamentos parametrizados, inspirada em componentes Vue; mecanismos reutilizáveis recebem regras, funções e parâmetros do consumidor. |
 | Tipos e métodos bem nomeados | Preferência expressa | Favorecer unidades de comportamento identificáveis, inspiradas na organização por classes do Python; em Go, structs com métodos quando apropriado. Não é uma proibição formal de funções independentes. |
 | Compreensão local e eficiência para IA | Objetivo em elaboração | Tornar mudanças rastreáveis com contexto mínimo relevante, sem aumentar indireção ou complexidade desnecessariamente. |
@@ -78,7 +78,7 @@ Conceitos relacionados: composição, inversão de controle, parametrização co
 - Identificação, isolamento de tenant, autorização e invariantes obrigatórias não podem depender de opções que um consumidor possa esquecer. Distinguir mecanismos técnicos de políticas específicas de domínio.
 - Transações, auditoria e publicação de eventos exigem definição de fronteiras e falhas. Eventos confirmados não devem ser anunciados antes da confirmação do estado; eventual Outbox transacional é alternativa a estudar.
 
-A organização sugerida abaixo é ilustrativa, não convenção obrigatória:
+A organização sugerida abaixo é ilustrativa, não convenção obrigatória. A aprovação de 2026-12-04 privilegia uma estrutura inicial simples, sem compositor próprio obrigatório:
 
 ```text
 cmd/server/
@@ -110,8 +110,8 @@ Experimento proposto, ainda não autorizado para execução: prototipar funciona
 
 ## 8. Questões abertas e próximos estudos
 
-1. Qual estrutura/deploy e quais fronteiras de domínio e módulos efetivamente adotar?
-2. Qual equilíbrio entre Vertical Slice, camadas, ports/adapters e liberdade interna dos módulos?
+1. Quais fronteiras concretas de domínio e módulos adotar no monólito modular aprovado?
+2. Como detalhar a organização Hexagonal + Vertical Slice aprovada, sem complexidade prematura?
 3. Quais mecanismos podem ser compartilhados sem ocultar regras? Onde ficam os componentes e repositories e como impor dependências?
 4. Go nativo sem framework/ORM será a escolha? Quais bibliotecas especializadas são justificadas?
 5. REST, GraphQL, RPC e WebSocket: quais casos merecem cada interface, e como preservar contratos e autorização comuns?
