@@ -4,11 +4,13 @@ Referências: [backend](../../backend/README.md), [infraestrutura](../../infrast
 
 ## Estado compartilhado
 
-O banco guarda os dados duráveis; o runtime da sessão pode coordenar alterações em memória, mas não é garantia única de integridade. Presença, cursor e zoom local não exigem persistência por evento. Sincronizar estado lógico, não frames, partículas ou cada pixel do arraste.
+O banco guarda os dados duráveis; o runtime do mundo ativo pode coordenar alterações em memória, mas não é garantia única de integridade. Presença, cursor e zoom local não exigem persistência por evento. Sincronizar estado lógico, não frames, partículas ou cada pixel do arraste.
 
-Mundo persistente e sessão temporária de compartilhamento são acordos: o cenário é único, não há cópia por partida; posições e recursos correntes dos atores permanecem. O mestre pode utilizar o mundo sem iniciar formalmente uma sessão. Uma sessão ativa por mundo continua apenas hipótese; simultaneidade, reconexão e momento de gravação das ações ao vivo ainda precisam de decisão. Edição de cenário exige salvamento manual e aviso de alterações não salvas.
+Mundo persistente e sessão temporária de compartilhamento são acordos: o cenário é único, não há cópia por partida; posições e recursos correntes dos atores permanecem. O mestre pode utilizar o mundo sem iniciar formalmente uma sessão. Uma sessão ativa por mundo continua apenas hipótese. SYNC-001 aprova persistência das ações oficiais duráveis ao confirmar a operação; edição de cenário exige salvamento manual e aviso de alterações não salvas, sem sobrescrever estado oficial alterado ao vivo. Detalhes de simultaneidade e fronteiras de edição permanecem abertos. Ver [decisões de sincronização](../sync-decisions.md).
 
 ## Operações concorrentes
+
+SYNC-002 aprova coordenação seletiva por mundo e Read Committed como isolamento inicial usual, complementado por transações, atualizações condicionais, constraints, locks pontuais e versões quando necessário.
 
 - Transações e atualizações incrementais/condicionais para recursos; locks de linha quando necessários. Um recurso com 200 de mana e duas ativações simultâneas de custo 120 não pode aceitar ambas se saldo negativo for proibido.
 - Ativação de habilidade: validar autoridade, atribuição e custos; executar rolagem oficial, registrar resultado e descontar recursos atomicamente; publicar alterações confirmadas após commit.
@@ -23,9 +25,9 @@ Registrar operações aplicáveis do mestre para desfazer/refazer (Ctrl+Z/Ctrl+Y
 
 ## Eventos e recuperação
 
-Comandos representam intenção; eventos representam alterações confirmadas. Propostas: idempotência por sessão/comando com associação à identidade do emissor, Transactional Outbox para registrar eventos na mesma transação de negócio, e auditoria seletiva. Outbox não garante por si só entrega exatamente uma vez ao cliente; duplicatas, ordenação, reconnect e ressincronização exigem protocolo próprio.
+Comandos representam intenção; eventos representam alterações confirmadas. SYNC-003 aprova idempotência de operações críticas com identidade, escopo, intenção e resultado, atomicamente com efeitos duráveis. SYNC-004 aprova publicação inicial após commit, sem efeitos de negócio obrigatórios dependentes do Pub/Sub volátil. Transactional Outbox é evolução seletiva, não requisito inicial. SYNC-005 aprova snapshot autorizado e deltas, recuperação na reconexão e ressincronização; distinguir revisões de estado e sequência de entrega por visão autorizada. Outbox não garante entrega exatamente uma vez. Auditoria seletiva, retenção e contratos concretos ainda a definir.
 
-Não pressupor Event Sourcing nem broker obrigatório. Runtime por sessão com goroutines/channels é hipótese do backend; publicação confiável, recuperação após falha, retenção e eventual escalabilidade ainda a definir.
+Não pressupor Event Sourcing nem broker obrigatório. Runtime coordenado por mundo ativo conforme ADR-005 e SYNC-002; detalhes de publicação, recuperação, retenção e escalabilidade permanecem a definir. Watermill é candidato a validar durante implementação conforme TECH-007.
 
 ## Índices candidatos
 

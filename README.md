@@ -25,6 +25,9 @@ O objetivo desta base é preservar a visão do produto, os acordos atuais e as h
 
 - [Segurança e identidade](specs/architecture/security-decisions.md) — SEC-001 a SEC-010 aprovadas em 2026-12-05: identidade global, autenticação stateful, autorização contextual em Go, isolamento por escopo, segurança da aplicação, GraphQL, WebSocket e assets; controles iniciais separados de evoluções, incluindo RLS. SEC-011 a SEC-013: contratos de aplicação aprovados, decisões de infraestrutura parcialmente aprovadas, pendentes de levantamento da VPS existente. Revisão da modelagem de dados pendente.
 
+- [Sincronização e consistência](specs/architecture/sync-decisions.md) — SYNC-001 a SYNC-006 aprovadas em 2026-12-05: persistência imediata das ações oficiais, transações, idempotência, publicação após commit, snapshots/deltas e reconciliação; Outbox como evolução.
+- [Stack complementar](specs/architecture/tech-decisions.md) — TECH-001 a TECH-008 aprovadas em 2026-12-05, incluindo Go/Chi, pgx/sqlc, Goose, Coder WebSocket, gqlgen, Axios, npm, validação e testes; Watermill candidato a validar durante implementação.
+
 ## Evolução futura
 
 Cada área poderá receber diretórios de funcionalidades, quando o responsável decidir iniciar a especificação formal:

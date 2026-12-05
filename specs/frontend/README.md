@@ -83,7 +83,7 @@ Preferir reaproveitamento seletivo de comportamentos, algoritmos e aprendizados,
 | Renderização do tabletop | PixiJS aprovado como escolha inicial em FE-008; Three.js alternativa condicionada |
 | Testes | Vitest e Playwright como candidatos |
 
-As decisões FE-005 e FE-006 aprovam as bibliotecas de navegação e estado indicadas acima. PixiJS foi escolhido em FE-008; componentização, bibliotecas de interface e estilização foram consolidadas em FE-013 a FE-016. Demais bibliotecas e versões continuam em avaliação. A [IDEA-001](../ideas.md#idea-001--área-de-personagens-e-entrada-imersiva-no-mundo) permanece uma ideia de produto, não requisito de MVP.
+As decisões FE-005 e FE-006 aprovam as bibliotecas de navegação e estado indicadas acima. PixiJS foi escolhido em FE-008; componentização, bibliotecas de interface e estilização foram consolidadas em FE-013 a FE-016. A stack complementar foi aprovada posteriormente em [TECH-005/006/008](../architecture/tech-decisions.md): Axios, WebSocket nativo, React Hook Form, Zod, npm, Vitest, React Testing Library, Playwright, ESLint, Prettier e geração incremental de contratos. Versões e configurações continuam em avaliação. A [IDEA-001](../ideas.md#idea-001--área-de-personagens-e-entrada-imersiva-no-mundo) permanece uma ideia de produto, não requisito de MVP.
 
 ### Diretriz de arquitetura e custos aceitos
 
@@ -181,14 +181,14 @@ Adotar mecanismos nativos do React para estado local de interface, Zustand para 
 | Estado gráfico de alta frequência | Runtime de renderização, sem atualização global reativa a cada frame |
 | Navegação | Router e URL, quando pertinente |
 
-O backend Go mantém a autoridade oficial sobre o estado compartilhado. O cliente representa apenas dados autorizados e distingue estado confirmado, alterações locais e operações pendentes. Stores não substituem casos de uso nem devem concentrar algoritmos de domínio; o núcleo não precisa depender diretamente de Zustand. Definir um proprietário para cada informação, derivar visualizações e evitar caches mutáveis concorrentes (inclusive entre Zustand e TanStack Query). Atualizações devem ocorrer por operações explícitas, com fluxo previsível; utilizar confirmação prévia ou atualização otimista conforme a natureza da operação, sem apresentar resultados oficiais não confirmados como definitivos. Sincronização, reconciliação, invalidação, reconexão, ordenação, persistência e limites do histórico ainda exigem detalhamento. Preservar salvamento manual e demais acordos de produto.
+O backend Go mantém a autoridade oficial sobre o estado compartilhado. O cliente representa apenas dados autorizados e distingue estado confirmado, alterações locais e operações pendentes. Stores não substituem casos de uso nem devem concentrar algoritmos de domínio; o núcleo não precisa depender diretamente de Zustand. Definir um proprietário para cada informação, derivar visualizações e evitar caches mutáveis concorrentes (inclusive entre Zustand e TanStack Query). Atualizações devem ocorrer por operações explícitas, com fluxo previsível; utilizar confirmação prévia ou atualização otimista conforme a natureza da operação, sem apresentar resultados oficiais não confirmados como definitivos. SYNC-001 a SYNC-006 aprovam persistência de ações oficiais, snapshots/deltas autorizados e reconciliação conforme operação. Contratos, invalidação, reconexão, ordenação e limites do histórico ainda exigem detalhamento. Preservar salvamento manual e demais acordos de produto.
 
 ## FE-007 — API Client Layer, fachada e fronteira pública
 
 **Data:** 2026-12-05  
 **Estado:** aprovado pelo responsável; implementação ainda não autorizada.
 
-Centralizar a descoberta de endpoints e operações de comunicação em registros e uma API Facade, com métodos nomeados e tipados (por exemplo, `api.worlds.get(id)`). Manter clientes de transporte compartilhados para REST, GraphQL e WebSocket e implementações específicas nas camadas de infraestrutura dos domínios. Páginas e componentes não devem espalhar URLs, credenciais, cabeçalhos ou lógica de transporte; preferir operações de aplicação e métodos encapsulados. A fachada compõe interfaces públicas de módulos, não é um serviço monolítico de lógica. Preservar a direção de dependências e evitar ciclos entre composição da fachada e clientes compartilhados. Contratos, bibliotecas de transporte, nomes de arquivos e distribuição concreta de operações seguem abertos.
+Centralizar a descoberta de endpoints e operações de comunicação em registros e uma API Facade, com métodos nomeados e tipados (por exemplo, `api.worlds.get(id)`). Manter clientes de transporte compartilhados para REST, GraphQL e WebSocket e implementações específicas nas camadas de infraestrutura dos domínios. Páginas e componentes não devem espalhar URLs, credenciais, cabeçalhos ou lógica de transporte; preferir operações de aplicação e métodos encapsulados. A fachada compõe interfaces públicas de módulos, não é um serviço monolítico de lógica. Preservar a direção de dependências e evitar ciclos entre composição da fachada e clientes compartilhados. Axios e WebSocket nativo foram aprovados em TECH-005; contratos, nomes de arquivos e distribuição concreta de operações seguem abertos.
 
 Exemplo de pontos de descoberta (ilustrativo): `routes.tsx` para navegação, `endpoints.ts` para endereços públicos, `api/index.ts` para composição dos métodos e `worlds.api.ts` para implementação de chamadas do domínio. Estes pontos centrais não precisam concentrar todas as declarações em um único arquivo físico conforme a aplicação crescer.
 
@@ -290,6 +290,10 @@ Criar fundamentos e componentes conforme necessidades reais das funcionalidades;
 ## Segurança da interface e dos transportes
 
 Conforme [SEC-007 a SEC-010](../architecture/security-decisions.md), utilizar conteúdo textual seguro, escape contextual, não aceitar HTML arbitrário inicialmente, evitar sinks inseguros, integrar token CSRF ao API Client, respeitar CSP/CORS e não armazenar credenciais de sessão em stores do cliente. Conexões e dados WebSocket são autorizados no Go. URLs assinadas de assets são temporárias; não persistir como identidade de arquivo ou registrar em logs. Controles iniciais acompanham cada funcionalidade; Markdown avançado e processamento de mapas para proteção de pixels são evoluções condicionadas à necessidade. Configurações e testes não foram realizados.
+
+## Stack complementar e sincronização — aprovação de 2026-12-05
+
+Ver [TECH](../architecture/tech-decisions.md) e [SYNC](../architecture/sync-decisions.md). Axios encapsulado na API Facade para REST/GraphQL HTTP; WebSocket nativo para tempo real; npm com lockfile e npm ci; React Hook Form, Zod, Vitest, React Testing Library, Playwright, ESLint e Prettier; geração incremental de contratos. Separar estado oficial, rascunho, prévia e pendências; reconciliar snapshots e deltas autorizados, preservar edição manual e confirmação pelo Go. Não impor CRDT, Socket.IO ou replay persistente inicialmente. Não houve instalação ou testes.
 
 ## Pendências
 

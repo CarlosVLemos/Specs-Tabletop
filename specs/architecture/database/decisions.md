@@ -25,7 +25,7 @@ actor.actors foi substituída conceitualmente por actor.definitions e actor.inst
 
 ## Pendências transversais
 
-Precisão numérica, tipos, nulabilidade, constraints compostas, integridade de subtipos, políticas de visibilidade, índices definitivos, exclusão/arquivamento, mecanismo de autenticação, capacidade e latência, contratos de eventos, momento de persistência e recuperação, estratégia de migration, testes, backup e recuperação (detalhamento adiado).
+Precisão numérica, tipos, nulabilidade, constraints compostas, integridade de subtipos, políticas de visibilidade, índices definitivos, exclusão/arquivamento, mecanismo de autenticação, capacidade e latência, contratos de eventos, fronteiras e detalhes de persistência e recuperação conforme SYNC, configuração de migrations Goose e testes, backup e recuperação (detalhamento adiado).
 
 O princípio de simplicidade permanece: a autoridade narrativa do mestre não deve ser substituída por simulação obrigatória. Ver [constituição](../../constitution.md).
 
@@ -83,7 +83,7 @@ Acordos de produto consolidados após discussão e autorização de registro. Co
 
 DB-010 e DB-011 eram hipóteses abertas; DB-013 e DB-014 também eram hipóteses, agora parcialmente resolvidas. A mudança decorre da preferência por mundo único persistente, liberdade do mestre e redução de complexidade. O limite de dez é o padrão; a menção anterior a 19 não fixa um máximo absoluto.
 
-Permanecem abertos: limite absoluto e validade/uso do link versus acesso individual; momento de gravação de ações ao vivo em relação ao salvamento manual; duração, abrangência e limites de Undo/Redo; movimento/localização de múltiplas representações; propagação de alterações de modelos; permissões adicionais sobre recursos além de HP/energia e detalhes de habilidades; comunicação privada mestre-jogador (distinta de mensagens entre jogadores); arraste e animações da barra; simultaneidade de contextos de compartilhamento; política de exclusão/arquivamento, reconexão e detalhamento físico. Não inferir aprovação de novas tabelas, código, migrations ou infraestrutura.
+Permanecem abertos: limite absoluto e validade/uso do link versus acesso individual; detalhes de fronteiras de edição e ações oficiais conforme SYNC-001; duração, abrangência e limites de Undo/Redo; movimento/localização de múltiplas representações; propagação de alterações de modelos; permissões adicionais sobre recursos além de HP/energia e detalhes de habilidades; comunicação privada mestre-jogador (distinta de mensagens entre jogadores); arraste e animações da barra; simultaneidade de contextos de compartilhamento; política de exclusão/arquivamento, reconexão e detalhamento físico. Não inferir aprovação de novas tabelas, código, migrations ou infraestrutura.
 
 ## Complemento de decisões — controle de atores e HUD (2026-12-03)
 
@@ -120,3 +120,7 @@ VIS-006 resolve a composição do HUD anteriormente aberta. Atributos disponíve
 ## Complemento conceitual de identidade e autenticação — 2026-12-05
 
 SEC-001 e SEC-002 aprovam conta global, vínculo permanente de jogador por mundo, acesso assíncrono autorizado e autenticação stateful. Preservam convidados temporários e autoridade contextual. Complementam DB-001, DB-002, DB-010, DB-011 e decisões ID anteriores. A revisão da baseline deve separar os ciclos de vida de identidade, autenticação, convites, vínculos, participação, associação de personagem e controle, sem homologar tabelas agora. Ver [decisões de segurança e lembrete de modelagem](../security-decisions.md).
+
+## Consolidação de sincronização e stack — 2026-12-05
+
+[SYNC-001 a SYNC-006](../sync-decisions.md) aprovam persistência das ações oficiais duráveis, salvamento manual de rascunho, coordenação seletiva por mundo, transações, idempotência crítica, publicação pós-commit e snapshots/deltas autorizados. Outbox permanece evolução seletiva. [TECH-002, TECH-003 e TECH-006](../tech-decisions.md) aprovam pgx/sqlc, Goose e Testcontainers para integração com PostgreSQL. DB-009 deve ser lida com SEC-005/006 e SYNC: RLS e Outbox são evoluções, transações e idempotência crítica são iniciais. Revisar baseline, sem homologar tabelas, migrations ou tipos físicos neste registro.

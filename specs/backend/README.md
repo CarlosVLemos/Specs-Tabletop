@@ -45,16 +45,20 @@ Sessões temporárias controladas pelo mestre:
 - Construção e alterações do cenário em tempo real, com publicação/visibilidade controlada pelo mestre.
 - O mestre escolhe o cenário de início, inclusive o anterior, sem progressão obrigatória.
 - Posições e recursos correntes dos atores persistem entre partidas; encerrar o acesso não reinicia o mundo. O cenário é único, editável antes e durante a partida.
-- Edição do cenário com salvamento manual e aviso de alterações não salvas; registrar operações aplicáveis do mestre para Ctrl+Z/Ctrl+Y. Momento de persistência das ações ao vivo e abrangência do histórico ainda abertos.
+- Edição do cenário com salvamento manual e aviso de alterações não salvas; registrar operações aplicáveis do mestre para Ctrl+Z/Ctrl+Y. SYNC-001 aprova persistência de ações oficiais duráveis ao confirmar, distinta do salvamento manual de rascunhos; abrangência do histórico ainda aberta.
 - Névoa compartilhada por todos os jogadores; detalhes de efeitos visuais serão definidos durante o desenvolvimento.
 
-## Sincronização e consistência — proposta
+## Sincronização e consistência — decisões aprovadas
 
 REST principalmente para operações convencionais, GraphQL para consultas personalizadas e relacionais, e WebSocket para interação e sincronização em tempo real. Os adaptadores reutilizam casos de uso. Chamadas diretas executam operações que exigem resultado; Pub/Sub interno distribui eventos confirmados. A divisão exata das operações, os contratos e o mecanismo de entrega ainda estão em estudo. Exemplos conceituais: `PresentScene`, `TransferCharacter`, `MoveEntity`, `AdjustResource`, `ActivateAbility`, `ChangeVisibility`; eventos confirmados como `ScenePresented`, `EntityMoved`, `DiceRolled`, `ResourceChanged`.
 
 Uma ativação com custo e rolagem deve ser consistente; reenvios não devem descontar duas vezes. O backend valida tenant, sessão, autoridade e restrições operacionais antes de publicar o resultado aos destinatários autorizados. Não interpreta a narrativa.
 
-A unidade primária de coordenação é o mundo ativo, não a sessão. Operações conflitantes são coordenadas por mensagens e ordenação seletiva, com mecanismos nativos do Go; operações independentes podem executar concorrentemente. O desenho concreto do runtime com goroutines/channels permanece em estudo. PostgreSQL é a fonte oficial do estado persistente. Momento de persistência, atomicidade, idempotência, recuperação e reconexão precisam ser detalhados antes da implementação; não se assume Event Sourcing.
+A unidade primária de coordenação é o mundo ativo, não a sessão. Operações conflitantes são coordenadas por mensagens e ordenação seletiva, com mecanismos nativos do Go; operações independentes podem executar concorrentemente. O desenho concreto do runtime com goroutines/channels permanece em estudo. PostgreSQL é a fonte oficial do estado persistente. SYNC-001 a SYNC-006 aprovam persistência imediata de ações oficiais duráveis, salvamento manual de rascunhos, Read Committed com proteção transacional adequada, idempotência crítica, publicação pós-commit e snapshot/deltas autorizados com reconciliação. Outbox é evolução seletiva. Contratos e mecanismos concretos permanecem por detalhar; não se assume Event Sourcing. Ver [decisões de sincronização](../architecture/sync-decisions.md).
+
+## Stack complementar
+
+[TECH-001 a TECH-008](../architecture/tech-decisions.md) aprovam Standard Library First, not Standard Library Only; net/http + Chi, pgx/pgxpool + sqlc, Goose, coder/websocket, gqlgen, x/time/rate, go-playground/validator, x/crypto/argon2, Testcontainers e geração incremental de contratos. Watermill/GoChannel é candidato prioritário para PoC durante a implementação do Pub/Sub, não dependência definitiva. Não exigir framework web abrangente, ORM, broker externo ou pesquisa adicional antecipada.
 
 ## Segurança da aplicação
 
@@ -62,11 +66,11 @@ SEC-007 a SEC-010 aprovam validação de entrada, SQL parametrizado, proteção 
 
 ## Pendências
 
-Schema definitivo, semântica operacional de múltiplas representações, propagação de modelos, momento de persistência, regras de unidades/distância, contrato de comandos/eventos, detalhamento dos fluxos de autenticação, convite e revogação, permissões detalhadas, limites de recursos e expressões de dados, simultaneidade e reconexão.
+Schema definitivo, semântica operacional de múltiplas representações, propagação de modelos, fronteiras de persistência e edição, regras de unidades/distância, contrato de comandos/eventos, detalhamento dos fluxos de autenticação, convite e revogação, permissões detalhadas, limites de recursos e expressões de dados, simultaneidade e reconexão.
 
 ## Referência de modelagem de dados
 
-Consultar a [baseline de banco 0.1](../architecture/database/README.md) para as estruturas candidatas, separação de definições e instâncias, valores iniciais/correntes de recursos e consistência de comandos. A modelagem física e a política de gravação das ações ao vivo continuam abertas; a continuidade de posições e recursos está acordada.
+Consultar a [baseline de banco 0.1](../architecture/database/README.md) para as estruturas candidatas, separação de definições e instâncias, valores iniciais/correntes de recursos e consistência de comandos. A modelagem física e os detalhes das fronteiras de gravação permanecem abertos; a continuidade de posições e recursos e a persistência das ações oficiais duráveis estão acordadas.
 
 ## Armazenamento de assets
 

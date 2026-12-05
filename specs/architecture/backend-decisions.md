@@ -48,7 +48,7 @@ Distinguir comandos (intenções que podem ser aceitas ou rejeitadas) de eventos
 
 Os consumidores de eventos respeitam as mesmas fronteiras de autorização. Operações que exigem atomicidade, inclusive registros duráveis necessários ao resultado, não devem depender de consumidores assíncronos sem garantias adequadas.
 
-Não se decide nesta revisão se assinantes serão síncronos ou assíncronos, nem implementação do barramento, persistência, Outbox, entrega, ordenação, retries, idempotência ou reconexão. A direção de coordenação concorrente está definida no ADR-005. Esses detalhes permanecem em estudo.
+Não se decide nesta revisão se assinantes serão síncronos ou assíncronos, nem implementação do barramento, persistência, Outbox, entrega, ordenação, retries, idempotência ou reconexão. A direção de coordenação concorrente está definida no ADR-005. Esses detalhes foram posteriormente aprofundados em [SYNC-001 a SYNC-006](sync-decisions.md) e [TECH-007](tech-decisions.md#tech-007--pubsub-watermill-como-candidato-prioritário); contratos concretos permanecem em estudo.
 
 ## ADR-005 — Coordenação concorrente inspirada no Actor Model
 
@@ -58,9 +58,9 @@ Adotar o mundo ativo como unidade primária de coordenação concorrente. Opera�
 
 Utilizar mecanismos nativos do Go, como goroutines, channels e sincronização pontual. A inspiração no Actor Model não exige sua adoção integral, um framework de atores, um ator computacional por entidade, uma única fila para todas as operações ou manter o mundo inteiro em memória. A coordenação não concentra regras de negócio, que permanecem nos casos de uso e no domínio.
 
-PostgreSQL é a fonte oficial do estado persistente, com transações, constraints e mecanismos de controle de concorrência conforme as invariantes. Isso não altera o salvamento manual de edição nem determina o momento de persistência das ações ao vivo. Estado transitório pode permanecer em memória quando adequado.
+PostgreSQL é a fonte oficial do estado persistente, com transações, constraints e mecanismos de controle de concorrência conforme as invariantes. A decisão posterior SYNC-001 determina persistência das ações oficiais duráveis ao confirmar a operação e preserva salvamento manual de rascunhos de edição. Estado transitório pode permanecer em memória quando adequado.
 
-Quantidade e capacidade de filas, ciclo de vida do runtime, limites de espera, recuperação, idempotência, ordenação exata e eventual coordenação entre réplicas permanecem em aberto. Não há garantia de escala ou desempenho sem validação.
+Quantidade e capacidade de filas, ciclo de vida do runtime, limites de espera, detalhes de recuperação e idempotência conforme SYNC, ordenação exata e eventual coordenação entre réplicas permanecem em aberto. Não há garantia de escala ou desempenho sem validação.
 
 ## ADR-006 — Rich Domain Model
 
@@ -74,6 +74,6 @@ Não impor DDD completo, CQRS formal ou Event Sourcing global inicialmente. Máq
 
 ## Pendências
 
-Detalhes de concorrência e runtime, modelagem de domínio e estado, momento de persistência, Undo/Redo, contratos das interfaces e eventos, garantias de entrega, granularidade de slices, propriedade e implementação de repositories, bibliotecas e detalhes de implantação permanecem em aberto. Não há autorização para implementação, migrations, provisionamento ou novos requisitos de produto.
+Detalhes de concorrência e runtime, modelagem de domínio e estado, fronteiras e detalhes de persistência conforme SYNC, Undo/Redo, contratos das interfaces e eventos, garantias de entrega, granularidade de slices, propriedade e implementação de repositories, versões/configuração das bibliotecas aprovadas em TECH e detalhes de implantação permanecem em aberto. Não há autorização para implementação, migrations, provisionamento ou novos requisitos de produto.
 
 Histórico e alternativas: [discussão arquitetural](backend-design-discussion.md).

@@ -14,7 +14,7 @@ Separar quatro dimensões de decisão: estrutura/deploy, organização interna e
 | Tema | Estado | Registro |
 |---|---|---|
 | Go (Golang) | Escolha expressa do responsável | Linguagem do backend. Go e Golang são o mesmo nome de linguagem; não há framework chamado Golang. |
-| Go nativo / Standard Library First | Proposta em estudo | Priorizar biblioteca padrão, sem framework web abrangente nem ORM inicialmente; bibliotecas especializadas são admissíveis. |
+| Go nativo / Standard Library First | Aprovado após revisão em TECH-001 | Priorizar biblioteca padrão quando suficiente; Chi e bibliotecas especializadas aprovadas conforme [TECH](tech-decisions.md), sem framework abrangente ou ORM obrigatório. |
 | Monólito modular | Aprovado em 2026-12-04 | Uma unidade de implantação com fronteiras modulares; ver ADR-001. |
 | Registro central de interfaces externas | Preferência expressa | Um ponto de referência análogo ao api.php do Laravel, com áreas distintas por interface; centralizar a exposição e composição, não a implementação das funcionalidades. |
 | REST, GraphQL e WebSocket | Aprovados em 2026-12-05 | Interfaces complementares; ver ADR-003. Contratos e divisão exata das operações em aberto. |
@@ -38,7 +38,7 @@ Separar quatro dimensões de decisão: estrutura/deploy, organização interna e
 
 Uma composição sugerida pelo assistente foi monólito modular + princípios hexagonais + casos de uso verticais + comunicação orientada a eventos + DDD seletivo + CQRS seletivo. A proposta histórica de runtime para mundos/sessões evoluiu para coordenação seletiva inspirada no Actor Model por mundo ativo, aprovada no ADR-005. Rich Domain Model foi aprovado no ADR-006. DDD completo, CQRS formal e Event Sourcing global não são requisitos iniciais. Event Sourcing global e microserviços iniciais não foram recomendados, mas não há rejeição arquitetural definitiva. Não confundir eventos de domínio com Event Sourcing, nem goroutines/channels com uma implementação completa do Actor Model.
 
-A biblioteca padrão de Go (net/http, ServeMux, context, encoding/json, sync, log/slog, testing, httptest) é candidata para infraestrutura básica. pgx, sqlc, coder/websocket, goose, bibliotecas de validação/criptografia, OpenTelemetry e Testcontainers foram exemplos de dependências a avaliar, não seleção de stack.
+A biblioteca padrão de Go (net/http, ServeMux, context, encoding/json, sync, log/slog, testing, httptest) é candidata para infraestrutura básica. pgx, sqlc, coder/websocket, goose, bibliotecas de validação/criptografia, OpenTelemetry e Testcontainers foram exemplos históricos de dependências a avaliar. A seleção revisada consta em [TECH-001 a TECH-008](tech-decisions.md); OpenTelemetry permanece evolução e Watermill é candidato a validar durante implementação.
 
 ## 4. Exposição e distribuição de comunicação
 
@@ -79,7 +79,7 @@ Conceitos relacionados: composição, inversão de controle, parametrização co
 - Preferir leitura local do fluxo e dependências rastreáveis. Evitar reflexão, registros dinâmicos opacos, cadeias de factories/resolvers e configurações universais que ocultam o comportamento.
 - Não confundir redução de arquivos/linhas com redução de complexidade. Extrair abstrações por necessidade comprovada, não por antecipação de reutilização.
 - Identificação, isolamento de tenant, autorização e invariantes obrigatórias não podem depender de opções que um consumidor possa esquecer. Distinguir mecanismos técnicos de políticas específicas de domínio.
-- Transações, auditoria e publicação de eventos exigem definição de fronteiras e falhas. Eventos confirmados não devem ser anunciados antes da confirmação do estado; eventual Outbox transacional é alternativa a estudar.
+- Transações, auditoria e publicação de eventos exigem definição de fronteiras e falhas. Eventos confirmados não devem ser anunciados antes da confirmação do estado; Outbox transacional é evolução seletiva aprovada em SYNC-004.
 
 A organização sugerida abaixo é ilustrativa, não convenção obrigatória. A aprovação de 2026-12-04 privilegia uma estrutura inicial simples, sem compositor próprio obrigatório:
 
@@ -116,9 +116,9 @@ Experimento proposto, ainda não autorizado para execução: prototipar funciona
 1. Quais fronteiras concretas de domínio e módulos adotar no monólito modular aprovado?
 2. Como detalhar a organização Hexagonal + Vertical Slice aprovada, sem complexidade prematura?
 3. Quais mecanismos podem ser compartilhados sem ocultar regras? Onde ficam os componentes e repositories e como impor dependências?
-4. Go nativo sem framework/ORM será a escolha? Quais bibliotecas especializadas são justificadas?
+4. Detalhar integração e configuração da stack aprovada em TECH; não reabrir seleção geral sem necessidade concreta.
 5. Como detalhar contratos e divisão de operações entre REST, GraphQL e WebSocket, preservando autorização comum? RPC e SSE não são requisitos iniciais.
-6. Como implementar a comunicação híbrida e a coordenação seletiva por mundo ativo aprovadas, garantindo ordenação, idempotência, reconexão, transações e recuperação?
+6. Detalhar a implementação da comunicação híbrida e coordenação seletiva por mundo conforme SYNC; validar Watermill durante a implementação conforme TECH-007.
 7. Como detalhar o Rich Domain Model aprovado, estado persistente e transitório, Undo/Redo e o runtime dos mundos? Outros mecanismos seriam úteis em pontos específicos?
 8. Como avaliar compreensão local e custo de agentes sem sacrificar segurança, desempenho ou manutenção?
 
