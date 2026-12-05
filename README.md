@@ -13,7 +13,7 @@ O objetivo desta base é preservar a visão do produto, os acordos atuais e as h
 - [AGENTS.md](AGENTS.md) — orientações de trabalho para agentes e manutenção documental.
 - [Constituição](specs/constitution.md) — princípios, escopo e limites globais.
 - [Arquitetura](specs/architecture/README.md) — visão do domínio e fronteiras entre módulos.
-  - [Decisões arquiteturais do backend](specs/architecture/backend-decisions.md) — monólito modular, Hexagonal + Vertical Slice e comunicação interna e externa aprovados em 2026-12-04 e 2026-12-05.
+  - [Decisões arquiteturais do backend](specs/architecture/backend-decisions.md) — monólito modular, Hexagonal + Vertical Slice, comunicação interna e externa, coordenação seletiva inspirada no Actor Model e Rich Domain Model aprovados em 2026-12-04 e 2026-12-05.
   - [Discussão arquitetural do backend](specs/architecture/backend-design-discussion.md) — preferências de organização, composição e alternativas ainda em estudo.
 - [Infraestrutura](specs/infrastructure/README.md) — direções operacionais e escolhas ainda abertas.
 - [Backend](specs/backend/README.md) — capacidades, dados e sincronização.

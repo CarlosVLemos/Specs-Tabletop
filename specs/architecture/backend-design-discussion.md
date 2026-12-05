@@ -19,6 +19,8 @@ Separar quatro dimensões de decisão: estrutura/deploy, organização interna e
 | Registro central de interfaces externas | Preferência expressa | Um ponto de referência análogo ao api.php do Laravel, com áreas distintas por interface; centralizar a exposição e composição, não a implementação das funcionalidades. |
 | REST, GraphQL e WebSocket | Aprovados em 2026-12-05 | Interfaces complementares; ver ADR-003. Contratos e divisão exata das operações em aberto. |
 | Comunicação interna híbrida | Aprovada em 2026-12-05 | Chamadas diretas para execução; Event-Driven e Pub/Sub no processo para distribuição de fatos confirmados; ver ADR-004. |
+| Coordenação seletiva inspirada no Actor Model | Aprovada em 2026-12-05 | Mundo ativo como unidade primária; mecanismos nativos do Go e consistência persistente no PostgreSQL; ver ADR-005. |
+| Rich Domain Model | Aprovado em 2026-12-05 | Encapsular comportamentos e invariantes relevantes, preservando Homebrew; ver ADR-006. |
 | Repositories | Preferência expressa | Organizar o acesso a dados com repositories. Escopo, contratos, localização e granularidade ainda não definidos. |
 | Organização Hexagonal + Vertical Slice | Aprovada em 2026-12-04 | Organizar por funcionalidades e preservar independência das regras em relação à infraestrutura; começar simples, ver ADR-002. |
 | Componentes reutilizáveis de backend | Preferência em elaboração | Composição de comportamentos parametrizados, inspirada em componentes Vue; mecanismos reutilizáveis recebem regras, funções e parâmetros do consumidor. |
@@ -34,7 +36,7 @@ Separar quatro dimensões de decisão: estrutura/deploy, organização interna e
 | Comunicação interna | Chamadas diretas síncronas, Event-Driven, publish/subscribe, event bus, mensageria, Actor Model | Quando exigir resposta/consistência imediata, quando distribuir fatos confirmados e como ordenar ações concorrentes. |
 | Domínio e estado | DDD, CQRS seletivo, Event Sourcing, máquinas de estado, modelos ricos ou anêmicos, consistência forte/eventual | Como preservar invariantes, representar estado, consultar, recuperar e desfazer alterações. |
 
-Uma composição sugerida pelo assistente foi monólito modular + princípios hexagonais + casos de uso verticais + comunicação orientada a eventos + DDD seletivo + CQRS seletivo. Runtime inspirado no Actor Model para mundos/sessões ativos é hipótese. Event Sourcing global e microserviços iniciais não foram recomendados, mas não há rejeição arquitetural definitiva. Não confundir eventos de domínio com Event Sourcing, nem goroutines/channels com uma implementação completa do Actor Model.
+Uma composição sugerida pelo assistente foi monólito modular + princípios hexagonais + casos de uso verticais + comunicação orientada a eventos + DDD seletivo + CQRS seletivo. A proposta histórica de runtime para mundos/sessões evoluiu para coordenação seletiva inspirada no Actor Model por mundo ativo, aprovada no ADR-005. Rich Domain Model foi aprovado no ADR-006. DDD completo, CQRS formal e Event Sourcing global não são requisitos iniciais. Event Sourcing global e microserviços iniciais não foram recomendados, mas não há rejeição arquitetural definitiva. Não confundir eventos de domínio com Event Sourcing, nem goroutines/channels com uma implementação completa do Actor Model.
 
 A biblioteca padrão de Go (net/http, ServeMux, context, encoding/json, sync, log/slog, testing, httptest) é candidata para infraestrutura básica. pgx, sqlc, coder/websocket, goose, bibliotecas de validação/criptografia, OpenTelemetry e Testcontainers foram exemplos de dependências a avaliar, não seleção de stack.
 
@@ -116,8 +118,8 @@ Experimento proposto, ainda não autorizado para execução: prototipar funciona
 3. Quais mecanismos podem ser compartilhados sem ocultar regras? Onde ficam os componentes e repositories e como impor dependências?
 4. Go nativo sem framework/ORM será a escolha? Quais bibliotecas especializadas são justificadas?
 5. Como detalhar contratos e divisão de operações entre REST, GraphQL e WebSocket, preservando autorização comum? RPC e SSE não são requisitos iniciais.
-6. Como implementar a comunicação híbrida aprovada e garantir concorrência, ordenação, idempotência, reconexão, transações e recuperação?
-7. Como tratar estado persistente, estado de sessão, Undo/Redo e possíveis runtimes concorrentes? CQRS ou Event Sourcing seriam úteis em pontos específicos?
+6. Como implementar a comunicação híbrida e a coordenação seletiva por mundo ativo aprovadas, garantindo ordenação, idempotência, reconexão, transações e recuperação?
+7. Como detalhar o Rich Domain Model aprovado, estado persistente e transitório, Undo/Redo e o runtime dos mundos? Outros mecanismos seriam úteis em pontos específicos?
 8. Como avaliar compreensão local e custo de agentes sem sacrificar segurança, desempenho ou manutenção?
 
 Estudar cada alternativa por problema motivador, mecanismo, princípios, trade-offs, situações inadequadas, implementação em Go e aplicação ao Aether. A decisão final deve ser formulada e defendida pelo responsável; o assistente pode contestar e ajudar a testar. Registrar ADRs aprovados separadamente quando houver decisão explícita.

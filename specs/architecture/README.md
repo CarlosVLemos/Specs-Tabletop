@@ -71,7 +71,7 @@ A escolha de React substitui a direção anterior de Vue para evolução do fron
 
 ## Discussão arquitetural do backend
 
-Go é a linguagem escolhida pelo responsável. Monólito modular e organização Hexagonal + Vertical Slice foram aprovados em 2026-12-04; ver [decisões arquiteturais](backend-decisions.md). A comunicação interna e externa foi aprovada em 2026-12-05 (ADR-003 e ADR-004). Concorrência, domínio e estado e detalhes de organização e comunicação permanecem em estudo. Ver [registro da discussão](backend-design-discussion.md) para organização vertical, componentes reutilizáveis, interfaces centralizadas e critérios de compreensão local e colaboração com agentes.
+Go é a linguagem escolhida pelo responsável. Monólito modular e organização Hexagonal + Vertical Slice foram aprovados em 2026-12-04; ver [decisões arquiteturais](backend-decisions.md). A comunicação interna e externa foi aprovada em 2026-12-05 (ADR-003 e ADR-004). Coordenação concorrente seletiva por mundo ativo inspirada no Actor Model e Rich Domain Model foram aprovados em 2026-12-05 (ADR-005 e ADR-006). PostgreSQL é a fonte oficial do estado persistente. Detalhes de runtime, concorrência, modelagem de domínio e estado, organização e comunicação permanecem em estudo. Ver [registro da discussão](backend-design-discussion.md) para organização vertical, componentes reutilizáveis, interfaces centralizadas e critérios de compreensão local e colaboração com agentes.
 
 ## Arquitetura de dados
 

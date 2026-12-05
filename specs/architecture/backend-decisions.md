@@ -48,10 +48,32 @@ Distinguir comandos (intenções que podem ser aceitas ou rejeitadas) de eventos
 
 Os consumidores de eventos respeitam as mesmas fronteiras de autorização. Operações que exigem atomicidade, inclusive registros duráveis necessários ao resultado, não devem depender de consumidores assíncronos sem garantias adequadas.
 
-Não se decide nesta revisão se assinantes serão síncronos ou assíncronos, nem implementação do barramento, persistência, Outbox, entrega, ordenação, retries, idempotência, reconexão ou coordenação concorrente. Esses detalhes permanecem em estudo.
+Não se decide nesta revisão se assinantes serão síncronos ou assíncronos, nem implementação do barramento, persistência, Outbox, entrega, ordenação, retries, idempotência ou reconexão. A direção de coordenação concorrente está definida no ADR-005. Esses detalhes permanecem em estudo.
+
+## ADR-005 — Coordenação concorrente inspirada no Actor Model
+
+**Data:** 2026-12-05. **Estado:** aprovado.
+
+Adotar o mundo ativo como unidade primária de coordenação concorrente. Operações potencialmente conflitantes sobre o estado compartilhado devem passar pela coordenação adequada, por mensagens e ordenação seletiva, independentemente da interface de entrada. Operações independentes podem executar concorrentemente; uploads, processamento de imagens e informações transitórias não precisam bloquear a fila de alterações do mundo.
+
+Utilizar mecanismos nativos do Go, como goroutines, channels e sincronização pontual. A inspiração no Actor Model não exige sua adoção integral, um framework de atores, um ator computacional por entidade, uma única fila para todas as operações ou manter o mundo inteiro em memória. A coordenação não concentra regras de negócio, que permanecem nos casos de uso e no domínio.
+
+PostgreSQL é a fonte oficial do estado persistente, com transações, constraints e mecanismos de controle de concorrência conforme as invariantes. Isso não altera o salvamento manual de edição nem determina o momento de persistência das ações ao vivo. Estado transitório pode permanecer em memória quando adequado.
+
+Quantidade e capacidade de filas, ciclo de vida do runtime, limites de espera, recuperação, idempotência, ordenação exata e eventual coordenação entre réplicas permanecem em aberto. Não há garantia de escala ou desempenho sem validação.
+
+## ADR-006 — Rich Domain Model
+
+**Data:** 2026-12-05. **Estado:** aprovado.
+
+Encapsular estado, comportamentos e invariantes nas entidades e demais tipos de domínio quando existirem regras relevantes. Casos de uso das slices coordenam operações e reutilizam comportamentos de domínio, sem duplicar regras ou acoplar o domínio à infraestrutura.
+
+Preservar a natureza Homebrew e a autoridade narrativa do mestre: distinguir garantias obrigatórias de segurança, isolamento e consistência das regras configuráveis do mundo e dos acordos de produto já aprovados. Entidades simples não precisam de comportamentos artificiais. Não confundir entidade de domínio com ator computacional.
+
+Não impor DDD completo, CQRS formal ou Event Sourcing global inicialmente. Máquinas de estado e outros mecanismos podem ser avaliados pontualmente conforme necessidade. Fronteiras de agregados, contratos, modelagem física e regras detalhadas permanecem em aberto.
 
 ## Pendências
 
-Concorrência, domínio e estado, contratos das interfaces e eventos, garantias de entrega e persistência, granularidade de slices, propriedade e implementação de repositories, bibliotecas e detalhes de implantação permanecem em aberto. Não há autorização para implementação, migrations, provisionamento ou novos requisitos de produto.
+Detalhes de concorrência e runtime, modelagem de domínio e estado, momento de persistência, Undo/Redo, contratos das interfaces e eventos, garantias de entrega, granularidade de slices, propriedade e implementação de repositories, bibliotecas e detalhes de implantação permanecem em aberto. Não há autorização para implementação, migrations, provisionamento ou novos requisitos de produto.
 
 Histórico e alternativas: [discussão arquitetural](backend-design-discussion.md).

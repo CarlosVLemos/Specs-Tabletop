@@ -4,7 +4,7 @@
 
 ## Responsabilidades
 
-Go é a linguagem escolhida pelo responsável; monólito modular e organização Hexagonal + Vertical Slice foram aprovados em 2026-12-04 (ver [decisões arquiteturais](../architecture/backend-decisions.md)). A comunicação externa (REST, GraphQL e WebSocket) e interna (chamadas diretas, Event-Driven e Pub/Sub interno) foi aprovada em 2026-12-05. Detalhes de organização, composição de componentes, repositories e contratos de comunicação ainda estão em estudo (ver [registro da discussão arquitetural](../architecture/backend-design-discussion.md)). Identidade/tenancy, mundos, cenários, assets, personagens, habilidades, combate, sessões, chat/dados e distribuição em tempo real são fronteiras conceituais, não serviços independentes.
+Go é a linguagem escolhida pelo responsável; monólito modular e organização Hexagonal + Vertical Slice foram aprovados em 2026-12-04 (ver [decisões arquiteturais](../architecture/backend-decisions.md)). A comunicação externa (REST, GraphQL e WebSocket) e interna (chamadas diretas, Event-Driven e Pub/Sub interno) foi aprovada em 2026-12-05. Coordenação seletiva por mundo ativo inspirada no Actor Model e Rich Domain Model foram aprovados em 2026-12-05 (ADR-005 e ADR-006). Detalhes de organização, composição de componentes, repositories e contratos de comunicação ainda estão em estudo (ver [registro da discussão arquitetural](../architecture/backend-design-discussion.md)). Identidade/tenancy, mundos, cenários, assets, personagens, habilidades, combate, sessões, chat/dados e distribuição em tempo real são fronteiras conceituais, não serviços independentes.
 
 ### Mundos e cenários
 
@@ -50,7 +50,7 @@ REST principalmente para operações convencionais, GraphQL para consultas perso
 
 Uma ativação com custo e rolagem deve ser consistente; reenvios não devem descontar duas vezes. O backend valida tenant, sessão, autoridade e restrições operacionais antes de publicar o resultado aos destinatários autorizados. Não interpreta a narrativa.
 
-Runtime por sessão com goroutines/channels e processamento ordenado é hipótese a avaliar. Momento de persistência, atomicidade, idempotência, recuperação e reconexão precisam ser detalhados antes da implementação; não se assume Event Sourcing.
+A unidade primária de coordenação é o mundo ativo, não a sessão. Operações conflitantes são coordenadas por mensagens e ordenação seletiva, com mecanismos nativos do Go; operações independentes podem executar concorrentemente. O desenho concreto do runtime com goroutines/channels permanece em estudo. PostgreSQL é a fonte oficial do estado persistente. Momento de persistência, atomicidade, idempotência, recuperação e reconexão precisam ser detalhados antes da implementação; não se assume Event Sourcing.
 
 ## Pendências
 
