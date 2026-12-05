@@ -1,6 +1,6 @@
 # Segurança e identidade — decisões iniciais
 
-**Data:** 2026-12-05. **Estado:** decisões conceituais aprovadas; implementação não autorizada.
+**Data:** 2026-12-05. **Estado:** contratos de segurança da aplicação aprovados; decisões operacionais SEC-011 a SEC-013 parcialmente aprovadas e pendentes de levantamento da VPS existente. Implementação e alterações operacionais não autorizadas.
 
 ## SEC-001 — Identidade global e participação contextual
 
@@ -129,6 +129,60 @@ Avaliar entrega intermediada pelo Go para assets que exijam verificação a cada
 ## Regra de implementação incremental da segurança
 
 SEC-007 a SEC-010 distinguem proteções essenciais de evoluções futuras. Cada funcionalidade deve incluir seus controles iniciais e testes antes de exposição a usuários não confiáveis; não é necessário construir todos os controles de interfaces ainda inexistentes. Evoluções não são requisitos da primeira implementação e não devem ser antecipadas sem necessidade concreta ou autorização. Antes de exposição pública, avaliar riscos residuais e se alguma evolução precisa ser promovida a requisito de lançamento. Não confundir primeira implementação com homologação para produção. Nenhum controle foi implementado ou validado neste registro.
+
+## SEC-011 — Segmentação de redes, exposição mínima e comunicação segura
+
+**Estado:** contrato de aplicação aprovado em 2026-12-05; topologia e configuração operacional parcialmente aprovadas, pendentes de levantamento da VPS existente.
+
+### Contrato aprovado para a aplicação
+
+Preservar FE-007: entrada pública HTTPS/WSS por reverse proxy, sem exposição pública direta das portas do backend ou PostgreSQL, e somente interfaces públicas necessárias. Aplicação não depende de ocultar endpoints. Frontend estático sem credenciais privilegiadas; backend acessa banco por interface privada e Supabase por HTTPS. Validar identidade e autoridade mesmo atrás do proxy. Não confiar em cabeçalhos encaminhados sem configuração explícita de proxies confiáveis. Configuração de endereços, portas internas e origens por ambiente, sem acoplamento a topologia física específica.
+
+### Primeira implantação — direção parcialmente aprovada
+
+Topologia candidata com duas redes Docker: aether-web para proxy/frontend/backend e aether-data para backend/PostgreSQL, sem acesso direto do frontend/proxy à rede de dados. Os nomes, redes, publicação de portas, firewall e configuração de proxy devem ser reconciliados com o ambiente existente antes de aprovação operacional. Entrada pública 443 e, se necessário, 80 para redirecionamento/validação de certificados; SSH administrativo restrito. Não publicar portas de banco e backend. TLS público com certificados e renovação automatizada (Let's Encrypt é opção); comunicação interna na VPS por rede privada inicialmente como hipótese a confirmar. Verificar exposição efetiva, inclusive interação entre regras Docker e firewall; não assumir que UFW bloqueia toda porta publicada.
+
+### Evoluções futuras
+
+TLS interno ou mTLS, segmentação adicional, VPN administrativa e outras medidas conforme risco e topologia. Nenhuma adoção de Kubernetes inicialmente; possibilidade de estudo/experimentação futura, sem compromisso de migração.
+
+## SEC-012 — Hardening da VPS, containers e gerenciamento de segredos
+
+**Estado:** contratos de aplicação aprovados em 2026-12-05; medidas de host e Docker parcialmente aprovadas, pendentes de inventário e verificação.
+
+### Contratos aprovados para a aplicação
+
+Não incluir segredos em Git, frontend, imagens de build ou logs. Receber configuração e credenciais protegidas no runtime, por mecanismos compatíveis com o ambiente; separar credenciais de aplicação e administração/migrations, conceder somente acessos necessários. Fornecer exemplos de configuração sem valores reais. Projetar processos para execução sem privilégios elevados, sem exigir acesso ao socket Docker, modo privileged ou volumes/capabilities excessivos. Controlar procedência das dependências e imagens, e prever limites de recursos. Não exigir Vault, Kubernetes ou gerenciador dedicado de segredos inicialmente.
+
+### Primeira implantação — direção parcialmente aprovada
+
+Linux com suporte ativo e correções de segurança; SSH por chave, usuário administrativo com sudo, restrição de acesso remoto root e por senha após verificar acesso alternativo seguro; firewall com negação de entradas não autorizadas e restrição por origem quando viável. Containers com privilégio mínimo, volumes e capabilities restritos, imagens de procedência conhecida e limites compatíveis com a VPS. Segredos em armazenamento protegido no servidor e injeção no runtime; arquivos montados por Compose são possibilidade, não garantia de criptografia em repouso. Não impor alterações de SSH, usuários, firewall, distribuição, Docker ou segredos antes de conhecer as configurações existentes.
+
+### Evoluções futuras
+
+Docker rootless, filesystem somente leitura quando aplicável, isolamento adicional, gestão centralizada de segredos e VPN administrativa. Detalhar conforme necessidade, sem obrigatoriedade na primeira implantação.
+
+## SEC-013 — Segurança operacional e requisitos de disponibilização pública
+
+**Estado:** contratos de aplicação aprovados em 2026-12-05; controles operacionais parcialmente aprovados, pendentes de contextualização e validação do ambiente.
+
+### Durante o desenvolvimento — contratos aprovados
+
+Configuração reproduzível, segredos fora do Git, logs sem credenciais, dependências controladas e configuração separável por ambiente. Não misturar dados reais de usuários com testes sem controle. Projetar a persistência para recuperação e prever verificação de saúde e falhas sem expor detalhes sensíveis. Não antecipar infraestrutura completa de observabilidade, CI/CD ou backup nesta etapa.
+
+### Antes de disponibilização pública — critérios de segurança e direção operacional
+
+Não expor dados reais de usuários sem estratégia mínima de backup e restauração testada. Verificar portas realmente expostas, configuração de segurança, vulnerabilidades e riscos residuais, incluindo controles das SEC anteriores. Direção operacional: backups automatizados, cópias fora da VPS, teste de restauração, monitoramento básico e alertas de disco/falhas. Ferramentas, frequência, retenção, objetivos de recuperação e procedimentos concretos permanecem abertos. A aprovação conceitual não confirma que esses controles já existem nem homologa a VPS para produção.
+
+### Evoluções futuras
+
+Recuperação point-in-time, replicação, alta disponibilidade, observabilidade avançada, WAF e proteção adicional de disponibilidade conforme necessidade. Kubernetes permanece possibilidade de experimentação futura, não requisito nem decisão de implantação.
+
+## Levantamento da infraestrutura existente — pendência explícita
+
+O responsável informou que algumas configurações de acesso à VPS já foram realizadas e fornecerá contexto posteriormente. Não há inventário técnico ou evidência suficiente para identificar quais controles estão efetivamente configurados ou sua eficácia. Registrar como relato do responsável, não como verificação técnica. Antes de fechar as decisões operacionais SEC-011 a SEC-013, distinguir: (1) configuração existente confirmada; (2) configuração proposta ainda não aplicada; (3) lacuna/risco; (4) evolução futura. Revisar acesso administrativo, sistema operacional, firewall e portas efetivas, Docker/redes e serviços existentes, proxy/TLS, segredos, backups e monitoramento, sem coletar credenciais ou valores secretos.
+
+Preservar o ambiente existente; nenhuma alteração operacional, auditoria ativa, acesso à VPS ou provisionamento está autorizado por esta decisão. A discussão arquitetural de segurança da aplicação pode ser encerrada sem bloquear o início do desenvolvimento pela pendência de inventário operacional. A validação de implantação e disponibilização pública permanece necessária. Ver [infraestrutura](../infrastructure/README.md).
 
 ## Lembrete obrigatório para revisão da modelagem de dados
 

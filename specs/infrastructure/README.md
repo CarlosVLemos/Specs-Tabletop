@@ -1,6 +1,6 @@
 # Infraestrutura — visão inicial
 
-**Estado:** decisões de armazenamento e implantação Docker do frontend registradas; demais hipóteses técnicas em discussão. Nenhum ambiente foi provisionado por este contrato.
+**Estado:** decisões de armazenamento, implantação Docker do frontend e contratos de segurança da aplicação registrados. Direções operacionais SEC-011 a SEC-013 parcialmente aprovadas, pendentes de levantamento da VPS existente. O responsável informa que algumas configurações de acesso à VPS já foram realizadas; não foram verificadas neste projeto. Nenhum ambiente foi provisionado ou alterado por este contrato.
 
 ## Direção proposta
 
@@ -15,7 +15,7 @@
 
 As decisões [FE-002 e FE-003](../frontend/README.md), aprovadas em 2026-12-05, estabelecem React + Vite, TypeScript, SPA modular estática e implantação do frontend em container Docker na VPS, sem necessidade de runtime Node.js permanente. O servidor de arquivos, produto e configuração do proxy, fallback de rotas, configuração de build e orquestração permanecem em aberto. Não há autorização para criar containers ou provisionar infraestrutura.
 
-A decisão [FE-007](../frontend/README.md#fe-007--api-client-layer-fachada-e-fronteira-pública) aprova reverse proxy como entrada pública HTTPS/WSS e rede privada Docker para backend e PostgreSQL, sem publicar diretamente suas portas na internet. Encaminhar somente as interfaces necessárias e manter operações exclusivamente internas fora da exposição pública. O navegador poderá observar as requisições públicas; autorização continua responsabilidade do backend. Não exigir BFF adicional inicialmente. Nginx é candidato; configuração de redes, TLS, sessões, CORS, rate limiting e limites GraphQL segue por detalhar; SEC-007 a SEC-010 definem os controles iniciais da aplicação. Nenhuma infraestrutura foi provisionada.
+A decisão [FE-007](../frontend/README.md#fe-007--api-client-layer-fachada-e-fronteira-pública) aprova reverse proxy como entrada pública HTTPS/WSS e rede privada Docker para backend e PostgreSQL, sem publicar diretamente suas portas na internet. Encaminhar somente as interfaces necessárias e manter operações exclusivamente internas fora da exposição pública. O navegador poderá observar as requisições públicas; autorização continua responsabilidade do backend. Não exigir BFF adicional inicialmente. Nginx é candidato; configuração de redes, TLS, sessões, CORS, rate limiting e limites GraphQL segue por detalhar; SEC-007 a SEC-010 definem os controles iniciais da aplicação. Nenhuma infraestrutura foi provisionada por este contrato; configuração existente não verificada.
 
 Começar simples. Não assumir necessidade de Redis, Kafka, RabbitMQ, Kubernetes ou microsserviços antes de evidência de escala ou disponibilidade. O provedor inicial de arquivos está definido; regiões, domínio, capacidade operacional e demais serviços específicos não estão definidos.
 
@@ -28,6 +28,14 @@ Começar simples. Não assumir necessidade de Redis, Kafka, RabbitMQ, Kubernetes
 - Diferenciar dados duráveis de presença efêmera; detalhamento de backup e restauração foi adiado; não há estratégia aprovada.
 - Evitar transmitir cada frame ou partícula: sincronizar configurações, posições e acontecimentos necessários; renderizar localmente.
 - Avaliar observabilidade, limites de upload, armazenamento, disponibilidade e custo antes de definir ambiente de produção.
+
+## Contratos de segurança e situação operacional — 2026-12-05
+
+[SEC-011 a SEC-013](../architecture/security-decisions.md#sec-011--segmentação-de-redes-exposição-mínima-e-comunicação-segura) aprovam os contratos da aplicação: HTTPS/WSS na fronteira pública, banco/backend sem publicação direta, configuração por ambiente, segredos protegidos no runtime, privilégio mínimo, dependências controladas e requisitos de segurança antes de exposição pública. Não vincular código a detalhes físicos da VPS.
+
+A topologia candidata de duas redes Docker (web e dados), firewall/SSH, hardening do host, containers, TLS, gestão operacional de segredos, backups e monitoramento tem aprovação parcial, não configuração definitiva. O responsável informará o estado da VPS posteriormente. Distinguir controles comprovadamente existentes, propostas ainda não aplicadas, lacunas e evoluções. Não presumir SSH por chave, firewall, redes, certificados ou backups já configurados apenas pelo relato genérico. Não alterar o ambiente sem autorização específica.
+
+Primeira implantação: reconciliar medidas propostas com ambiente existente. Antes de disponibilização pública: verificar exposição efetiva, segurança, recuperação testada e riscos residuais. Evolução: VPN, rootless, segredos centralizados, TLS interno, replicação/alta disponibilidade e eventual experimentação com Kubernetes. Kubernetes não é requisito inicial nem migração aprovada. O levantamento operacional não bloqueia a conclusão do planejamento de segurança da aplicação.
 
 ## Pendências
 

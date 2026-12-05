@@ -58,7 +58,7 @@ A unidade primária de coordenação é o mundo ativo, não a sessão. Operaçõ
 
 ## Segurança da aplicação
 
-SEC-007 a SEC-010 aprovam validação de entrada, SQL parametrizado, proteção CSRF e navegador, limites locais de abuso e custo GraphQL, autorização WebSocket por mensagem/execução/destinatário, revogação de acessos ativos e entrega autorizada de assets privados. Cada controle inicial acompanha a implementação da superfície correspondente; limites distribuídos, consultas persistidas, WAF e processamento avançado de mapas são evoluções. Ver [decisões de segurança](../architecture/security-decisions.md). Limites numéricos, mecanismos concretos e testes permanecem pendentes.
+SEC-007 a SEC-010 aprovam validação de entrada, SQL parametrizado, proteção CSRF e navegador, limites locais de abuso e custo GraphQL, autorização WebSocket por mensagem/execução/destinatário, revogação de acessos ativos e entrega autorizada de assets privados. Cada controle inicial acompanha a implementação da superfície correspondente; limites distribuídos, consultas persistidas, WAF e processamento avançado de mapas são evoluções. Ver [decisões de segurança](../architecture/security-decisions.md). Limites numéricos, mecanismos concretos e testes permanecem pendentes. SEC-011 a SEC-013 aprovam contratos de configuração por ambiente, segredos protegidos no runtime, privilégio mínimo e comunicação segura na fronteira pública, sem acoplamento a detalhes físicos da VPS. Configuração operacional da infraestrutura permanece parcialmente aprovada e pendente de levantamento.
 
 ## Pendências
 
