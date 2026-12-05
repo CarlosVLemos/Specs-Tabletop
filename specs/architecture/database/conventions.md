@@ -29,3 +29,5 @@ version (BIGINT) não é obrigatório nem representa histórico de versões. Usa
 Relacional para identidade, propriedade, relacionamentos, coordenadas, recursos, custos e participantes. JSONB para configurações de efeitos, metadados visuais, geometria candidata de névoa, detalhes de rolagens e configurações extensíveis validadas. Não armazenar referências críticas exclusivamente em JSONB nem guardar o mundo inteiro em um documento opaco.
 
 Formatos, defaults, limites e versões de payloads JSON devem ser definidos antes da implementação. Não confiar em permissões arbitrárias vindas do cliente.
+
+DB-017 e DB-018 aprovam grade tipada incorporada ao cenário e atributos personalizados em JSONB validado, distintos de recursos e metadata. Tipos, escalas, schemas de validação e constraints finais serão definidos por domínio, sem homologação física global.

@@ -28,7 +28,7 @@ Chat deve aceitar expressões como `1d20`, `1d100` e, como evolução natural, b
 
 ### Identidade e autenticação
 
-Conta global, vínculo permanente de jogador por convite de inscrição e acesso assíncrono autorizado, além de convidados temporários. Autenticação stateful no PostgreSQL, tokens opacos com hash, cookies HttpOnly/Secure e Argon2id para senhas. Não adotar JWT ou Redis inicialmente. Separar autenticação, vínculo administrativo, vínculo de mundo, participação e delegação; ver [SEC-001 e SEC-002](../architecture/security-decisions.md). A revisão de dados deve consolidar esses conceitos sem antecipar schema físico. SEC-003 a SEC-006 aprovam políticas de autorização híbrida por domínio em Go, aplicáveis a REST, GraphQL e WebSocket, com negação por padrão, validação do recurso e escopo autorizado. O isolamento inicial é responsabilidade do Go; RLS é evolução planejada posterior, mantendo contexto limitado e privilégio mínimo. Ver [decisões de segurança](../architecture/security-decisions.md).
+Conta global, vínculo permanente de jogador por convite de inscrição e acesso assíncrono autorizado, além de convidados temporários. Autenticação stateful no PostgreSQL, tokens opacos com hash, cookies HttpOnly/Secure e Argon2id para senhas. Não adotar JWT ou Redis inicialmente. Separar autenticação, vínculo administrativo, vínculo de mundo, participação e delegação; ver [SEC-001 e SEC-002](../architecture/security-decisions.md). A revisão lógica DB-015/016 consolidou esses conceitos; detalhamento físico por domínio sem antecipar migrations. SEC-003 a SEC-006 aprovam políticas de autorização híbrida por domínio em Go, aplicáveis a REST, GraphQL e WebSocket, com negação por padrão, validação do recurso e escopo autorizado. O isolamento inicial é responsabilidade do Go; RLS é evolução planejada posterior, mantendo contexto limitado e privilégio mínimo. Ver [decisões de segurança](../architecture/security-decisions.md).
 
 ### Sessão
 
@@ -70,8 +70,10 @@ Schema definitivo, semântica operacional de múltiplas representações, propag
 
 ## Referência de modelagem de dados
 
-Consultar a [baseline de banco 0.1](../architecture/database/README.md) para as estruturas candidatas, separação de definições e instâncias, valores iniciais/correntes de recursos e consistência de comandos. A modelagem física e os detalhes das fronteiras de gravação permanecem abertos; a continuidade de posições e recursos e a persistência das ações oficiais duráveis estão acordadas.
+Consultar a [baseline de banco 0.2](../architecture/database/README.md) para as estruturas candidatas, separação de definições e instâncias, valores iniciais/correntes de recursos e consistência de comandos. A modelagem física e os detalhes das fronteiras de gravação permanecem abertos; a continuidade de posições e recursos e a persistência das ações oficiais duráveis estão acordadas.
 
 ## Armazenamento de assets
 
 Supabase Storage Free é o provedor inicial de arquivos; o PostgreSQL permanece na VPS. O backend autoriza acesso e mantém uma abstração de armazenamento, sem acoplar o domínio ao fornecedor. Ver [decisão de armazenamento](../infrastructure/storage.md).
+
+DB-015 a DB-020 consolidam a baseline lógica 0.2, com 40 tabelas candidatas. Discutir colunas, contratos, constraints e pendências pertinentes ao iniciar cada domínio. Não criar estruturas de evolução antecipadamente.

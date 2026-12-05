@@ -89,4 +89,6 @@ SEC-003 a SEC-006 aprovam autorização híbrida predominantemente relacional, p
 
 ## Sincronização e stack complementar
 
-[SYNC-001 a SYNC-006](sync-decisions.md) e [TECH-001 a TECH-008](tech-decisions.md) aprovadas em 2026-12-05. Ações oficiais duráveis persistidas ao confirmar, idempotência crítica, Pub/Sub pós-commit, snapshots/deltas autorizados e reconciliação. Outbox é evolução seletiva. Stack Go com bibliotecas especializadas, Axios e npm no frontend, testes e geração incremental de contratos; Watermill/GoChannel candidato a validar durante implementação, sem nova etapa de pesquisa. Revisão de dados permanece pendente.
+[SYNC-001 a SYNC-006](sync-decisions.md) e [TECH-001 a TECH-008](tech-decisions.md) aprovadas em 2026-12-05. Ações oficiais duráveis persistidas ao confirmar, idempotência crítica, Pub/Sub pós-commit, snapshots/deltas autorizados e reconciliação. Outbox é evolução seletiva. Stack Go com bibliotecas especializadas, Axios e npm no frontend, testes e geração incremental de contratos; Watermill/GoChannel candidato a validar durante implementação, sem nova etapa de pesquisa. Revisão lógica de dados concluída em DB-015 a DB-020; detalhamento físico incremental por domínio.
+
+Baseline lógica 0.2: [40 tabelas candidatas](database/README.md), dez schemas preservados, identidade/autenticação/vínculos separados, grade incorporada ao cenário, atributos personalizados, habilidades individuais e comunicação sem sessão RPG obrigatória. Detalhar por domínio antes de implementação; nenhuma migration autorizada.

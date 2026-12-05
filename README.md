@@ -23,7 +23,7 @@ O objetivo desta base é preservar a visão do produto, os acordos atuais e as h
 
   - [Componentização e Design System](specs/frontend/README.md#fe-013--componentização-por-domínio-e-componentes-compartilhados) — FE-013 a FE-016 aprovadas em 2026-12-05: componentes por domínio e compartilhados, Tailwind CSS e CSS Variables, Radix Primitives, shadcn/ui seletivo, Lucide e Design System incremental.
 
-- [Segurança e identidade](specs/architecture/security-decisions.md) — SEC-001 a SEC-010 aprovadas em 2026-12-05: identidade global, autenticação stateful, autorização contextual em Go, isolamento por escopo, segurança da aplicação, GraphQL, WebSocket e assets; controles iniciais separados de evoluções, incluindo RLS. SEC-011 a SEC-013: contratos de aplicação aprovados, decisões de infraestrutura parcialmente aprovadas, pendentes de levantamento da VPS existente. Revisão da modelagem de dados pendente.
+- [Segurança e identidade](specs/architecture/security-decisions.md) — SEC-001 a SEC-010 aprovadas em 2026-12-05: identidade global, autenticação stateful, autorização contextual em Go, isolamento por escopo, segurança da aplicação, GraphQL, WebSocket e assets; controles iniciais separados de evoluções, incluindo RLS. SEC-011 a SEC-013: contratos de aplicação aprovados, decisões de infraestrutura parcialmente aprovadas, pendentes de levantamento da VPS existente. Revisão lógica da modelagem concluída em DB-015 a DB-020; detalhes físicos por domínio.
 
 - [Sincronização e consistência](specs/architecture/sync-decisions.md) — SYNC-001 a SYNC-006 aprovadas em 2026-12-05: persistência imediata das ações oficiais, transações, idempotência, publicação após commit, snapshots/deltas e reconciliação; Outbox como evolução.
 - [Stack complementar](specs/architecture/tech-decisions.md) — TECH-001 a TECH-008 aprovadas em 2026-12-05, incluindo Go/Chi, pgx/sqlc, Goose, Coder WebSocket, gqlgen, Axios, npm, validação e testes; Watermill candidato a validar durante implementação.
@@ -49,11 +49,11 @@ As decisões de produto registradas são o ponto de partida; propostas técnicas
 
 ## Arquitetura de dados
 
-- [Baseline de banco de dados 0.1](specs/architecture/database/README.md) — modelagem relacional inicial, dicionário, relacionamentos, isolamento e decisões.
+- [Baseline de banco de dados 0.2](specs/architecture/database/README.md) — modelagem relacional inicial, dicionário, relacionamentos, isolamento e decisões.
 
 ## Revisão conceitual de 2026-12-03
 
-As decisões de identidade, compartilhamento temporário, continuidade do mundo, edição, turnos, visibilidade e chat estão consolidadas no [registro de decisões](specs/architecture/database/decisions.md#revisão-conceitual-02--2026-12-03). A baseline relacional 0.1 continua sendo candidata e foi alinhada conceitualmente, sem homologação de schema físico.
+As decisões de identidade, compartilhamento temporário, continuidade do mundo, edição, turnos, visibilidade e chat estão consolidadas no [registro de decisões](specs/architecture/database/decisions.md#revisão-conceitual-02--2026-12-03). A baseline relacional foi revisada em 2026-12-05 (0.2, 40 tabelas candidatas); detalhes físicos serão discutidos por domínio, sem homologação de schema ou autorização de implementação.
 
 ## Armazenamento
 

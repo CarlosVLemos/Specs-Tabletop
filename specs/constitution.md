@@ -39,13 +39,17 @@ A escolha inicial de armazenamento não aprova outras versões, bibliotecas, pro
 
 ## Segurança e qualidade
 
-SEC-001 e SEC-002, aprovadas em 2026-12-05, estabelecem identidade global, vínculos contextuais e autenticação stateful com PostgreSQL, tokens opacos, cookies seguros e Argon2id, sem JWT ou Redis inicialmente. Separar os ciclos de vida de autenticação, vínculo de tenant/mundo, participação e controle. Ver [decisões de segurança](architecture/security-decisions.md); revisão da modelagem ainda pendente. SEC-003 a SEC-006 estabelecem autorização híbrida RBAC/ReBAC/ABAC com políticas por domínio em Go, isolamento por escopo e contexto limitado, privilégio mínimo no banco e RLS como evolução posterior, não requisito da implementação inicial.
+SEC-001 e SEC-002, aprovadas em 2026-12-05, estabelecem identidade global, vínculos contextuais e autenticação stateful com PostgreSQL, tokens opacos, cookies seguros e Argon2id, sem JWT ou Redis inicialmente. Separar os ciclos de vida de autenticação, vínculo de tenant/mundo, participação e controle. Ver [decisões de segurança](architecture/security-decisions.md); revisão lógica da modelagem concluída em DB-015 a DB-020; detalhamento físico por domínio. SEC-003 a SEC-006 estabelecem autorização híbrida RBAC/ReBAC/ABAC com políticas por domínio em Go, isolamento por escopo e contexto limitado, privilégio mínimo no banco e RLS como evolução posterior, não requisito da implementação inicial.
 
 O servidor deve verificar tenant, sessão, permissões e autoridade sobre entidades. Informações ocultas do mestre não devem ser entregues indevidamente aos clientes. Estado oficial não pode depender da confiança no navegador. Endpoints públicos são observáveis; não depender de ocultação para autorização. Expor somente interfaces necessárias pelo reverse proxy, preservar segredos no servidor e restringir acesso direto ao backend e banco por rede privada, conforme FE-007. Preferir evolução incremental, validação de dados, testes de operações críticas, recuperação de sessão e proteção de credenciais.
 
 SEC-007 a SEC-010 estabelecem proteção de entradas e navegador (incluindo CSRF com token associado à sessão), limites de abuso e GraphQL, segurança WebSocket, buckets privados com URLs assinadas e validação de uploads. Aplicar controles essenciais junto de cada funcionalidade; deixar RLS, limites distribuídos, consultas persistidas, WAF e proteção avançada de pixels como evoluções. Névoa visual não garante sigilo da imagem integral entregue. Ver [decisões de segurança](architecture/security-decisions.md).
 
 SEC-011 a SEC-013 aprovam os contratos de segurança que afetam a aplicação, incluindo fronteira HTTPS/WSS, configuração de runtime sem segredos no código, privilégio mínimo, dependências controladas e recuperação antes da disponibilização pública. Topologia concreta, hardening da VPS, configuração Docker e controles operacionais estão parcialmente aprovados, sujeitos ao levantamento do ambiente existente informado pelo responsável. Não presumir implantação ou auditoria concluída. Kubernetes não é requisito inicial. Ver [decisões de segurança](architecture/security-decisions.md) e [infraestrutura](infrastructure/README.md).
+
+## Modelagem de dados
+
+Baseline lógica 0.2 aprovada em 2026-12-05, preservando dez schemas e 40 tabelas candidatas (correção do inventário anterior: 34, não 33). DB-015 a DB-020 consolidam identidade, vínculos permanentes, grade incorporada, atributos JSONB validados, habilidades individuais e comunicação/idempotência sem sessão RPG obrigatória. Detalhar por domínio, sem exigir criação simultânea das tabelas, DDL ou migrations agora. Ver [baseline](architecture/database/README.md).
 
 ## Questões abertas
 

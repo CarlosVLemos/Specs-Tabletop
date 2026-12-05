@@ -1,6 +1,6 @@
-# Arquitetura de dados — baseline 0.1
+# Arquitetura de dados — baseline 0.2
 
-**Estado:** contrato inicial aprovado para evolução documental em 2026-12-02, alinhado ao contrato conceitual 0.2 em 2026-12-03. Não é schema físico homologado, migration ou autorização de implementação.
+**Estado:** baseline lógica 0.2 aprovada em 2026-12-05, preservando a estrutura original e incorporando DB-015 a DB-020. Detalhamento físico incremental por domínio. Não é schema físico homologado, migration ou autorização de implementação.
 
 ## Referências
 
@@ -20,17 +20,17 @@ PostgreSQL, um banco, schemas por domínio e não por tenant. Os schemas são na
 
 | Schema | Responsabilidade | Tabelas candidatas |
 |---|---|---:|
-| identity | Usuários, tenants, vínculos | 3 |
-| world | Mundos e regras | 2 |
+| identity | Contas, tenants, vínculos, autenticação e identidades temporárias | 6 |
+| world | Mundos, regras, vínculos permanentes e convites | 4 |
 | asset | Arquivos e pastas | 2 |
 | scene | Cenários, objetos, grade, ações, névoa, efeitos | 6 |
-| actor | Definições, instâncias, recursos e marcadores | 6 |
-| combat | Habilidades, atribuições e custos | 3 |
+| actor | Definições, instâncias, recursos, marcadores e associações | 7 |
+| combat | Habilidades, atribuições por modelo/instância e custos | 4 |
 | session | Sessões, participantes, convites, controle e turnos | 6 |
 | communication | Chat e rolagens | 2 |
 | audit | Auditoria | 1 |
 | integration | Idempotência e outbox | 2 |
-| **Total** | Inventário candidato, não escopo de primeira entrega | **33** |
+| **Total** | Inventário candidato, incluindo evoluções | **40** |
 
 ## Princípio central de reutilização
 
@@ -45,12 +45,10 @@ O mestre cadastra uma vez e reutiliza quantas vezes quiser; cada instância poss
 - [Consistency](consistency.md): concorrência, transações, índices e tempo real.
 - [Decisions](decisions.md): acordos e pendências.
 
-O modelo deve ser revisado antes de qualquer implementação. Mundo e cenários possuem estado persistente único; posições e recursos dos atores continuam entre partidas, sem entidades próprias de campanha. O momento de gravação das ações ao vivo, tipos finais, constraints, permissões detalhadas, índices e estratégias de recuperação permanecem sujeitos à validação. As decisões novas não homologam colunas ou tabelas físicas nem exigem novas tabelas neste momento.
+## Revisão aprovada — 2026-12-05
 
-## Lembrete para revisão de dados — 2026-12-05
+O inventário anterior declarava 33 tabelas, mas o dicionário continha 34 (sete em scene, não seis). A revisão acrescenta sete tabelas e incorpora grid_settings em scenes: 34 + 7 - 1 = 40. Preservados os dez schemas e o núcleo do modelo. Ver [DB-015 a DB-020](decisions.md#revisão-lógica-02--2026-12-05).
 
-A baseline de 33 tabelas candidatas antecede SEC-001 e SEC-002. A próxima revisão deve reconciliar conta global, vínculos de tenant e mundo, autenticação stateful, identidade temporária, dois propósitos de convite, participação RPG, associação permanente a personagens e delegação ativa. Ver [decisões de segurança](../security-decisions.md#lembrete-obrigatório-para-revisão-da-modelagem-de-dados). O inventário, dicionário e relacionamentos físicos não foram alterados neste registro; não inferir novas tabelas ou migrations.
+A revisão atende SEC-001/002 (identidade e autenticação), SEC-003 a SEC-006 (autorização e integridade por escopo), SYNC-001 a SYNC-006 (persistência, idempotência e sincronização) e TECH-002/003/006 (pgx/sqlc, Goose e testes). O detalhamento de cada domínio ocorrerá quando suas funcionalidades forem especificadas, antes das migrations correspondentes, sem exigir uma segunda fase de revisão global. Tipos finais, cardinalidades, constraints, índices, retenção, permissões e questões abertas permanecem sujeitos à discussão incremental.
 
-SEC-003 a SEC-006 aprovam isolamento inicial no Go com contexto limitado e evolução posterior para RLS. A revisão de dados deve avaliar integridade por escopo e preservar condições para a evolução, sem exigir políticas RLS na primeira implementação. Ver [decisões de segurança](../security-decisions.md).
-
-SYNC-001 a SYNC-006 e TECH-002/003/006 devem orientar a revisão da baseline: persistência imediata de ações oficiais duráveis, salvamento manual de rascunhos, atomicidade, idempotência crítica, snapshots/deltas e pgx/sqlc, Goose, Testcontainers. Outbox e RLS são evoluções; o inventário de 33 tabelas candidatas não representa requisitos iniciais nem foi alterado. Ver [sincronização](../sync-decisions.md) e [stack complementar](../tech-decisions.md).
+Não implementar as 40 tabelas antecipadamente. Estruturas iniciais acompanham as respectivas funcionalidades; pastas e auditoria seletiva conforme necessidade; outbox e RLS são evoluções. Não criar tabelas para conexão WebSocket, câmera, prévias ou filas em memória. O histórico de undo/redo após salvamento continua aberto. Nenhum DDL ou migration foi produzido.

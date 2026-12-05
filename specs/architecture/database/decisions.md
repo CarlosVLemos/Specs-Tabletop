@@ -124,3 +124,20 @@ SEC-001 e SEC-002 aprovam conta global, vínculo permanente de jogador por mundo
 ## Consolidação de sincronização e stack — 2026-12-05
 
 [SYNC-001 a SYNC-006](../sync-decisions.md) aprovam persistência das ações oficiais duráveis, salvamento manual de rascunho, coordenação seletiva por mundo, transações, idempotência crítica, publicação pós-commit e snapshots/deltas autorizados. Outbox permanece evolução seletiva. [TECH-002, TECH-003 e TECH-006](../tech-decisions.md) aprovam pgx/sqlc, Goose e Testcontainers para integração com PostgreSQL. DB-009 deve ser lida com SEC-005/006 e SYNC: RLS e Outbox são evoluções, transações e idempotência crítica são iniciais. Revisar baseline, sem homologar tabelas, migrations ou tipos físicos neste registro.
+
+## Revisão lógica 0.2 — 2026-12-05
+
+**Estado:** aprovada pelo responsável para evolução incremental por domínio, não schema físico homologado.
+
+| ID | Decisão |
+|---|---|
+| DB-015 | Separar identidade global, autenticação e participação: acrescentar identity.auth_sessions, identity.account_tokens e identity.guest_identities. Conta e convidado são identidades alternativas, sem usuários fictícios. |
+| DB-016 | Acrescentar world.memberships, world.invites e actor.assignments para vínculo permanente, inscrição e associação de personagens. Preservar session.invites e session.actor_controls como conceitos temporários distintos. |
+| DB-017 | Incorporar grid_settings em scene.scenes, com campos tipados para grade, escala e alinhamento. Não eliminar funcionalidade da grade. Manter camadas, objetos, ações, névoa e efeitos; geometria e vínculo espacial a detalhar. |
+| DB-018 | Atributos personalizados em JSONB validado inicialmente, copiados de definição para instância, distintos de recursos consumíveis; normalização especializada somente conforme necessidade. |
+| DB-019 | Acrescentar combat.instance_abilities, preservando atribuições por definição e permitindo conjuntos individuais. Política de propagação, cópia e overrides da habilidade permanece aberta. |
+| DB-020 | Comunicação pertence ao mundo, com sessão RPG opcional; idempotência de operações críticas também não exige sessão. Preservar identidade, escopo, audiência e atomicidade conforme SEC e SYNC. |
+
+Correção do inventário histórico: baseline 0.1 declarava 33, mas possuía 34 tabelas no dicionário (scene tinha sete). Revisão 0.2: sete adições, uma incorporação, total de 40 candidatas em dez schemas. Não implica criação simultânea. RLS e Outbox são evoluções; auditoria e pastas conforme necessidade; idempotência crítica inicial. A revisão preserva DB-001 a DB-014 e os acordos de produto anteriores.
+
+O responsável aprovou discutir detalhes restantes ao entrar em cada domínio. A revisão global de modelagem está concluída no nível lógico; não antecipar DDL, migrations, especificações formais ou código sem autorização. Permanecem abertas localização/movimento de múltiplas representações, propagação de modelos/habilidades, identificação de recursos no HUD, permissões e atributos, cardinalidades e integridade física, validade de convites, retenção, undo/redo publicado, névoa e efeitos. Resolver as questões pertinentes antes de implementar cada domínio; não presumir aprovação de detalhes ilustrativos de colunas.

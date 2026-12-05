@@ -27,3 +27,7 @@ Assets privados: armazenar chaves de objetos; SEC-010 aprova URLs assinadas de c
 ## Pendências
 
 Matriz de autorização, detalhamento de identidade temporária e revogação, revisão dos vínculos de mundo e sessões de autenticação, política de RLS e contexto transacional do pool (evolução posterior), visibilidade por participante, retenção e testes de isolamento.
+
+## Revisão lógica 0.2
+
+DB-015/016/020 incorporam identidades temporárias, sessões de autenticação, vínculos permanentes de mundo, convites de inscrição e associações de atores. Separar autorização administrativa, leitura autorizada, participação e controle ativo; identidade de convidado não é conta global. Comunicação tem mundo obrigatório e sessão opcional. Definir integridade composta, revogação e caminhos de acesso por domínio antes das migrations; RLS permanece evolução.

@@ -8,12 +8,19 @@ Referências: [dicionário](data-dictionary.md), [arquitetura](../README.md), [m
 erDiagram
     USERS ||--o{ TENANT_MEMBERSHIPS : participates
     TENANTS ||--o{ TENANT_MEMBERSHIPS : contains
+    USERS o|--o{ AUTH_SESSIONS : authenticates
+    GUEST_IDENTITIES o|--o{ AUTH_SESSIONS : authenticates
+    USERS ||--o{ ACCOUNT_TOKENS : receives
     TENANTS ||--o{ WORLDS : owns
+    USERS ||--o{ WORLD_MEMBERSHIPS : joins
+    WORLDS ||--o{ WORLD_MEMBERSHIPS : contains
+    WORLDS ||--o{ WORLD_INVITES : enrolls
+    WORLD_MEMBERSHIPS ||--o{ ACTOR_ASSIGNMENTS : associates
+    ACTOR_INSTANCES ||--o{ ACTOR_ASSIGNMENTS : assigned
     TENANTS ||--o{ ASSETS : owns
     FOLDERS o|--o{ ASSETS : organizes
     WORLDS ||--o{ WORLD_RULES : defines
     WORLDS ||--o{ SCENES : contains
-    SCENES ||--|| GRID_SETTINGS : configures
     SCENES ||--o{ LAYERS : contains
     SCENES ||--o{ SCENE_OBJECTS : contains
     LAYERS ||--o{ SCENE_OBJECTS : groups
@@ -36,21 +43,28 @@ erDiagram
     RESOURCE_DEFINITIONS ||--o{ ABILITY_COSTS : defines
     ABILITIES ||--o{ ACTOR_ABILITIES : assigned
     ACTOR_DEFINITIONS ||--o{ ACTOR_ABILITIES : learns
+    ACTOR_INSTANCES ||--o{ INSTANCE_ABILITIES : learns
+    ABILITIES ||--o{ INSTANCE_ABILITIES : assigned
     WORLDS ||--o{ SESSIONS : hosts
     SCENES o|--o{ SESSIONS : presented_in
     SESSIONS ||--o{ PARTICIPANTS : contains
     USERS o|--o{ PARTICIPANTS : joins
+    GUEST_IDENTITIES o|--o{ PARTICIPANTS : joins
+    SESSIONS ||--o{ GUEST_IDENTITIES : scopes
     SESSIONS ||--o{ INVITES : generates
     PARTICIPANTS ||--o{ ACTOR_CONTROLS : receives
     ACTOR_INSTANCES ||--o{ ACTOR_CONTROLS : controlled_by
     SESSIONS ||--o{ TURN_TRACKERS : maintains
     TURN_TRACKERS ||--o{ TURN_ENTRIES : orders
     ACTOR_INSTANCES ||--o{ TURN_ENTRIES : participates
-    SESSIONS ||--o{ MESSAGES : receives
+    WORLDS ||--o{ MESSAGES : records
+    WORLDS ||--o{ DICE_ROLLS : records
+    SESSIONS o|--o{ MESSAGES : receives
+    SESSIONS o|--o{ DICE_ROLLS : contextualizes
     MESSAGES ||--o| DICE_ROLLS : records
 ```
 
-Cardinalidades físicas são candidatas. Múltiplas representações visuais de uma mesma instância de ator são permitidas; a localização operacional e a semântica de movimento/transferência ainda precisam ser definidas. Não duplicar recursos correntes entre tokens.
+Cardinalidades físicas são candidatas. As relações alternativas de conta/convidado em auth_sessions e participants são mutuamente exclusivas, não duas autorizações simultâneas. Grade pertence ao cenário sem tabela separada. Múltiplas representações visuais de uma mesma instância de ator são permitidas; a localização operacional e a semântica de movimento/transferência ainda precisam ser definidas. Não duplicar recursos correntes entre tokens.
 
 ## Invariantes
 
@@ -63,4 +77,8 @@ Cardinalidades físicas são candidatas. Múltiplas representações visuais de 
 - Participante, concessão de controle, mensagem, rolagem e tracker devem referenciar a mesma sessão quando associados. current_entry_id pertence ao próprio tracker; evitar inconsistência ao remover uma entrada.
 - Hierarquias opcionais de pastas/cenários não devem formar ciclos.
 - Controle ativo exclusivo: cada jogador controla no máximo uma instância por vez e cada instância é delegada a no máximo um jogador por vez, sem restringir a autoridade do mestre. A implementação das constraints e o escopo físico diante de possíveis sessões simultâneas permanecem abertos.
-- A política de exclusão, comportamento operacional das múltiplas representações e propagação das definições ainda exigem decisão. Sessões usam o estado do mundo sem duplicação; posições e recursos persistem entre partidas. O histórico de comunicação durável e sua relação com sessões temporárias ainda exigem validação física.
+- A política de exclusão, comportamento operacional das múltiplas representações e propagação das definições ainda exigem decisão. Sessões usam o estado do mundo sem duplicação; posições e recursos persistem entre partidas. O histórico de comunicação pertence ao mundo; sessão opcional conforme DB-020, com integridade física a detalhar.
+
+- Vínculo administrativo, vínculo permanente de mundo, autenticação, participação, associação permanente de ator e delegação ativa possuem ciclos independentes. Revogação de vínculo invalida acessos dependentes sem excluir conta ou ator.
+- Atribuições de habilidade por instância não devem sobrescrever conjuntos de outros atores; propagação de mudanças de definições/habilidades será decidida no domínio.
+- Mensagens, rolagens e idempotência não exigem sessão RPG. Escopos opcionais e unicidade idempotente devem impedir ambiguidades de NULL; efeitos e registro idempotente atômicos conforme SYNC-003.

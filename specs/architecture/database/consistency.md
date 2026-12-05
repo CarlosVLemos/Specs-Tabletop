@@ -46,3 +46,5 @@ Não pressupor Event Sourcing nem broker obrigatório. Runtime coordenado por mu
 | integration.outbox_events | Índice parcial para publicação pendente, se adotado |
 
 Avaliar índices das FKs compostas e evitar duplicar índices gerados por PK/UQ. Índices únicos parciais são candidatos para implementar o controle ativo exclusivo já acordado, nos dois sentidos; escopo físico e mecanismo definitivo permanecem abertos. Sessão ativa única por mundo continua hipótese. Não adotar particionamento, sharding ou PostGIS sem necessidade demonstrada. Nenhum benchmark foi executado.
+
+DB-017 a DB-020: grade incorporada ao cenário; atributos personalizados e atribuições individuais de habilidades não devem sobrescrever estados de outras instâncias. Comunicação e idempotência independem de sessão RPG; mundo obrigatório na comunicação, escopo coerente e unicidade idempotente sem ambiguidades de NULL. Definir mecanismos físicos por domínio. Outbox permanece evolução.

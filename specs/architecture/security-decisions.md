@@ -184,8 +184,10 @@ O responsável informou que algumas configurações de acesso à VPS já foram r
 
 Preservar o ambiente existente; nenhuma alteração operacional, auditoria ativa, acesso à VPS ou provisionamento está autorizado por esta decisão. A discussão arquitetural de segurança da aplicação pode ser encerrada sem bloquear o início do desenvolvimento pela pendência de inventário operacional. A validação de implantação e disponibilização pública permanece necessária. Ver [infraestrutura](../infrastructure/README.md).
 
-## Lembrete obrigatório para revisão da modelagem de dados
+## Lembrete de modelagem — revisão lógica atendida
 
 Revisar separadamente os conceitos de conta global, vínculo administrativo de tenant, vínculo permanente de mundo, sessão de autenticação, identidade temporária, convite de inscrição versus convite temporário, participação em sessão RPG, associação persistente de personagem e delegação ativa. Definir cardinalidades, escopos, integridade referencial, unicidade, expiração, revogação, retenção e impactos na baseline 0.1. Não presumir uma tabela por conceito nem alterar agora o inventário candidato, dicionário ou relacionamentos físicos. A etapa de revisão de dados deve reconciliar estes acordos antes da implementação. Ver [baseline](database/README.md) e [decisões de dados](database/decisions.md).
 
 A revisão de dados deve também preservar escopos coerentes de tenant/mundo e avaliar integridade composta, permitindo evolução posterior para RLS sem impor políticas SQL na primeira entrega. Não houve implementação, instalação de dependências, teste de segurança, medição de RLS ou benchmark de Argon2id.
+
+Em 2026-12-05, DB-015 a DB-020 atenderam à revisão lógica deste lembrete na [baseline 0.2](database/README.md). Cardinalidades, escopos físicos, retenção, unicidade e integridade serão discutidos por domínio; RLS segue evolução posterior. Não interpretar a revisão lógica como homologação de schema.
