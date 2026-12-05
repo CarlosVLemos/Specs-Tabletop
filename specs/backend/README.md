@@ -32,7 +32,7 @@ Conta global, vínculo permanente de jogador por convite de inscrição e acesso
 
 ### Sessão
 
-O mestre usa o mundo sem início formal de sessão, compartilha a tela externamente ou disponibiliza link de acesso. Sessão é o contexto temporário de participação e interação no mundo existente, sem cópia de cenário. Cadastro de conta com nome de usuário, e-mail e senha; convidado sem conta informa somente nome, sem reconhecimento persistente em partidas futuras. Acesso de uma hora por padrão, prorrogável pelo mestre; dez convidados por padrão. O limite máximo absoluto e a relação entre validade do link e acesso individual ainda estão abertos.
+O mestre usa o mundo sem início formal de sessão, compartilha a tela externamente ou disponibiliza link de acesso. Sessão é o contexto temporário de participação e interação no mundo existente, sem cópia de cenário. Cadastro de conta com username, display_name, e-mail e senha (DB-021 e SEC-014); convidado sem conta informa somente nome, sem reconhecimento persistente em partidas futuras. Acesso de uma hora por padrão, prorrogável pelo mestre; dez convidados por padrão. O limite máximo absoluto e a relação entre validade do link e acesso individual ainda estão abertos.
 
 Sessões temporárias controladas pelo mestre:
 - Apresentação passiva, participação ativa ou combinação das duas.
@@ -77,3 +77,8 @@ Consultar a [baseline de banco 0.2](../architecture/database/README.md) para as 
 Supabase Storage Free é o provedor inicial de arquivos; o PostgreSQL permanece na VPS. O backend autoriza acesso e mantém uma abstração de armazenamento, sem acoplar o domínio ao fornecedor. Ver [decisão de armazenamento](../infrastructure/storage.md).
 
 DB-015 a DB-020 consolidam a baseline lógica 0.2, com 40 tabelas candidatas. Discutir colunas, contratos, constraints e pendências pertinentes ao iniciar cada domínio. Não criar estruturas de evolução antecipadamente.
+
+
+## Identidade e acesso — recorte 002 aprovado em 2026-12-05
+
+Aplicar [DB-021](../architecture/database/decisions.md) e [SEC-014](../architecture/security-decisions.md#sec-014--identidade-e-acesso-inicial-sem-serviço-de-e-mail). Cadastro, disponibilidade de username, login, logout, sessão atual e CSRF via seis rotas REST acordadas em SEC-014. E-mail obrigatório e único, ainda não verificado; login manual após cadastro permitido temporariamente. Sem envio, recuperação ou verificação de e-mail nesta entrega; sem tenant/mundo/convidados ou tabelas antecipadas. Os contratos detalhados e a modelagem física serão formalizados na spec 002-identidade-e-acesso do backend, ainda pendente; não inferir implementação autorizada.

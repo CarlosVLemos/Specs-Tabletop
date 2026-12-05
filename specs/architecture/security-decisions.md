@@ -4,7 +4,7 @@
 
 ## SEC-001 — Identidade global e participação contextual
 
-Uma conta Aether possui username, e-mail e senha, independentemente de ser mestre ou jogador. A mesma identidade pode administrar seus próprios mundos e integrar outros como jogador. Não criar tipos globais de conta mestre/player. O vínculo permanente com um mundo não concede acesso administrativo ao tenant que o contém.
+Uma conta Aether possui username único, display_name não único (DB-021), e-mail e senha, independentemente de ser mestre ou jogador. A mesma identidade pode administrar seus próprios mundos e integrar outros como jogador. Não criar tipos globais de conta mestre/player. O vínculo permanente com um mundo não concede acesso administrativo ao tenant que o contém.
 
 O mestre pode gerar convite de inscrição em um mundo; o destinatário cadastra uma conta ou autentica uma existente, e o servidor valida o convite antes de estabelecer o vínculo. O jogador pode realizar login futuramente sem novo convite enquanto o vínculo estiver ativo. Vínculo permanente significa não depender da duração de uma partida, e não convite sem expiração. Convites temporários de convidados sem conta continuam disponíveis: apenas nome, uma hora por padrão prorrogável pelo mestre, dez convidados por padrão, sem reconhecimento automático entre partidas.
 
@@ -191,3 +191,14 @@ Revisar separadamente os conceitos de conta global, vínculo administrativo de t
 A revisão de dados deve também preservar escopos coerentes de tenant/mundo e avaliar integridade composta, permitindo evolução posterior para RLS sem impor políticas SQL na primeira entrega. Não houve implementação, instalação de dependências, teste de segurança, medição de RLS ou benchmark de Argon2id.
 
 Em 2026-12-05, DB-015 a DB-020 atenderam à revisão lógica deste lembrete na [baseline 0.2](database/README.md). Cardinalidades, escopos físicos, retenção, unicidade e integridade serão discutidos por domínio; RLS segue evolução posterior. Não interpretar a revisão lógica como homologação de schema.
+
+
+## SEC-014 — Identidade e acesso inicial sem serviço de e-mail
+
+**Data:** 2026-12-05. **Estado:** escopo aprovado pelo responsável; implementação e exposição pública não autorizadas por este registro.
+
+Cadastro exige username e display_name conforme DB-021, e-mail único e senha entre 12 e 128 caracteres, permitindo espaços e símbolos, sem composição artificial obrigatória; não truncar senha. Confirmação de senha na interface, não persistida. Validação definitiva no Go. Consulta de disponibilidade de username com debounce no cliente, limites contra abuso no servidor e unicidade definitiva na criação. Login aceita username ou e-mail e senha; mensagens de credenciais inválidas genéricas. Sessões stateful, cookie HttpOnly/Secure, Argon2id, CSRF e prazos iniciais de 24 horas ou 30 dias com lembrar de mim preservados de SEC-002/007/008.
+
+A decisão inicial de exigir verificação de e-mail antes do primeiro login foi substituída temporariamente pela ausência de infraestrutura de envio: cadastro bem-sucedido retorna ao login manual, mesmo com email_verified_at nulo. Não autenticar automaticamente nem marcar e-mails como verificados. Verificação, recuperação de senha, reenvio, account_tokens e serviço de e-mail ficam para entrega posterior. Configuração exclusivamente no servidor AUTH_REQUIRE_EMAIL_VERIFICATION=false na fase inicial; ativação só após fluxos reais disponíveis. Não simular envio nem permitir que cliente altere verificação. Antes de exposição pública, implementar verificação e recuperação, inclusive política para contas preexistentes e endereços não verificados. Prazos de tokens anteriores continuam referência futura.
+
+Contratos de fronteira aprovados para 002: GET /api/v1/auth/csrf, GET /api/v1/auth/username/availability, POST /api/v1/auth/register, POST /api/v1/auth/login, POST /api/v1/auth/logout, GET /api/v1/auth/session. Detalhar payloads, status, códigos, expiração, limites e CSRF pré-autenticação na spec do backend; manter Synchronizer Token Pattern inclusive para login e cadastro, renovação na mudança de sessão, validação de origem e não modificar estado de negócio via GET. Não implementar GraphQL, WebSocket, convites ou autorização contextual de mundos nesta entrega. Não confundir guard cliente com autorização servidor.

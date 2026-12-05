@@ -141,3 +141,12 @@ SEC-001 e SEC-002 aprovam conta global, vínculo permanente de jogador por mundo
 Correção do inventário histórico: baseline 0.1 declarava 33, mas possuía 34 tabelas no dicionário (scene tinha sete). Revisão 0.2: sete adições, uma incorporação, total de 40 candidatas em dez schemas. Não implica criação simultânea. RLS e Outbox são evoluções; auditoria e pastas conforme necessidade; idempotência crítica inicial. A revisão preserva DB-001 a DB-014 e os acordos de produto anteriores.
 
 O responsável aprovou discutir detalhes restantes ao entrar em cada domínio. A revisão global de modelagem está concluída no nível lógico; não antecipar DDL, migrations, especificações formais ou código sem autorização. Permanecem abertas localização/movimento de múltiplas representações, propagação de modelos/habilidades, identificação de recursos no HUD, permissões e atributos, cardinalidades e integridade física, validade de convites, retenção, undo/redo publicado, névoa e efeitos. Resolver as questões pertinentes antes de implementar cada domínio; não presumir aprovação de detalhes ilustrativos de colunas.
+
+
+## Complemento de identidade — 2026-12-05
+
+| ID | Estado | Decisão |
+|---|---|---|
+| DB-021 | Acordo | Formalizar colunas existentes identity.users.username e display_name: username globalmente único, 3–32 caracteres ASCII minúsculos, números, pontos e underscores, sem distinção de caixa, sem @ armazenado; display_name obrigatório, não único, 1–100 caracteres, admite espaços, acentos, Unicode e emojis. UUID é a identidade relacional estável. Alteração futura de ambos permitida, restrições do username a detalhar. Cadastro exige ambos, e-mail e senha. |
+
+Complementa ID-001 e DB-015 sem alterar inventário de 40 tabelas e dez schemas. Não cria coluna, tabela, DDL ou migration. A confirmação de senha é apenas de interface. Unicidade atômica, normalização, contagem de caracteres Unicode e constraints físicas serão detalhadas na spec do backend. Consulta de disponibilidade não garante reserva. Busca e convites por username são evolução, não requisito atual. Na entrega 002, email_verified_at permanece nulo e account_tokens fica adiada, conforme SEC-014.
