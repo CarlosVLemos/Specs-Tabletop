@@ -1,6 +1,6 @@
 # Frontend — visão inicial
 
-**Estado:** direção visual e funcional acordada em alto nível; migração para React aprovada em 2026-12-03 e React + Vite como base aprovados em 2026-12-05; TypeScript, Docker, SPA modular e Domain-Based + Layered confirmados em 2026-12-05; React Router, Zustand, TanStack Query e camada de comunicação centralizada confirmados em 2026-12-05; PixiJS e composição da engine, ferramentas, sistema espacial e histórico inicial aprovados em 2026-12-05 (FE-008 a FE-012); sem especificações de componentes ou plano de refatoração.
+**Estado:** direção visual e funcional acordada em alto nível; migração para React aprovada em 2026-12-03 e React + Vite como base aprovados em 2026-12-05; TypeScript, Docker, SPA modular e Domain-Based + Layered confirmados em 2026-12-05; React Router, Zustand, TanStack Query e camada de comunicação centralizada confirmados em 2026-12-05; PixiJS e composição da engine, ferramentas, sistema espacial e histórico inicial aprovados em 2026-12-05 (FE-008 a FE-012); componentização, estilização, primitivas de interface e Design System aprovados em 2026-12-05 (FE-013 a FE-016); sem especificações de componentes ou plano de refatoração.
 
 ## Experiência central
 
@@ -78,12 +78,12 @@ Preferir reaproveitamento seletivo de comportamentos, algoritmos e aprendizados,
 | Navegação | React Router em Data Mode, aprovado em FE-005 |
 | Estado local e compartilhado | React nativo e Zustand, aprovados em FE-006 |
 | Estado remoto | TanStack Query, aprovado em FE-006 |
-| Componentes e estilo | Radix UI, Tailwind CSS, CSS próprio e design tokens |
+| Componentes e estilo | Radix Primitives, shadcn/ui seletivo, Lucide, Tailwind CSS, CSS Variables e CSS próprio; aprovados em FE-013 a FE-016 |
 | Renderização 3D | Three.js, React Three Fiber e Drei |
 | Renderização do tabletop | PixiJS aprovado como escolha inicial em FE-008; Three.js alternativa condicionada |
 | Testes | Vitest e Playwright como candidatos |
 
-As decisões FE-005 e FE-006 aprovam as bibliotecas de navegação e estado indicadas acima. PixiJS foi escolhido em FE-008; demais bibliotecas e versões continuam em avaliação. A [IDEA-001](../ideas.md#idea-001--área-de-personagens-e-entrada-imersiva-no-mundo) permanece uma ideia de produto, não requisito de MVP.
+As decisões FE-005 e FE-006 aprovam as bibliotecas de navegação e estado indicadas acima. PixiJS foi escolhido em FE-008; componentização, bibliotecas de interface e estilização foram consolidadas em FE-013 a FE-016. Demais bibliotecas e versões continuam em avaliação. A [IDEA-001](../ideas.md#idea-001--área-de-personagens-e-entrada-imersiva-no-mundo) permanece uma ideia de produto, não requisito de MVP.
 
 ### Diretriz de arquitetura e custos aceitos
 
@@ -102,7 +102,7 @@ A aplicação é predominantemente interativa no navegador, com backend Go indep
 
 A direção de implantação, confirmada em FE-003, é um frontend SPA compilado em arquivos estáticos e servido em container Docker na VPS. Node.js pode ser usado no build sem permanecer no runtime de produção. Servidor de arquivos (por exemplo, Nginx), fallback de rotas, proxy, imagens base, Dockerfile e orquestração definitiva serão detalhados posteriormente. A decisão não autoriza provisionamento.
 
-Bibliotecas e frameworks complementares podem ser adotados conforme problemas concretos, sem impor um framework full-stack. A organização por domínio e camadas foi aprovada em FE-004; navegação, estado e camada de comunicação foram posteriormente aprovados em FE-005 a FE-007. Organização física, bibliotecas de transporte, componentes e testes continuam em avaliação; renderizador inicial definido em FE-008. A preferência por agrupamento de páginas inspirado nos Route Groups do Next.js foi preservada em FE-005, sem impor estrutura física definitiva.
+Bibliotecas e frameworks complementares podem ser adotados conforme problemas concretos, sem impor um framework full-stack. A organização por domínio e camadas foi aprovada em FE-004; navegação, estado e camada de comunicação foram posteriormente aprovados em FE-005 a FE-007. Organização física, bibliotecas de transporte, componentes concretos e testes continuam em avaliação; renderizador inicial definido em FE-008 e estratégia de componentização em FE-013 a FE-016. A preferência por agrupamento de páginas inspirado nos Route Groups do Next.js foi preservada em FE-005, sem impor estrutura física definitiva.
 
 A separação entre página/interface, núcleo do tabletop e renderização permanece diretriz de arquitetura: não concentrar algoritmos de movimentação, renderização e combate na página do tabuleiro. O backend mantém a autoridade sobre regras e estado compartilhado. A separação foi consolidada em FE-004 e aprofundada em FE-008 a FE-012; contratos concretos permanecem abertos.
 
@@ -153,7 +153,7 @@ src/
 └── main.tsx
 ```
 
-Fronteiras da engine, direção de dependências e renderizador inicial foram aprofundados em FE-008 a FE-012; contratos concretos e componentização permanecem em estudo. Navegação, gerenciamento de estado e comunicação foram consolidados em FE-005 a FE-007. Não há autorização de implementação.
+Fronteiras da engine, direção de dependências e renderizador inicial foram aprofundados em FE-008 a FE-012; componentização foi consolidada em FE-013 a FE-016; contratos concretos permanecem em estudo. Navegação, gerenciamento de estado e comunicação foram consolidados em FE-005 a FE-007. Não há autorização de implementação.
 
 ## FE-005 — Navegação explícita com React Router
 
@@ -249,9 +249,47 @@ Operações ao vivo exigem validação do Go e reconciliação com estado autori
 
 A [pesquisa da engine](engine-research.md) e a [proposta final de composição](engine-composition-proposal.md) fundamentam FE-008 a FE-012. A exploração geral da engine está encerrada; novas investigações devem responder a problemas concretos de implementação. A sequência sugerida (mapa, grade, câmera, seleção; régua, arraste e undo local; névoa e confirmação autorizada; efeito de referência) orienta validação incremental, não constitui plano formal nem autorização de implementação. Não houve benchmark ou instalação de dependências.
 
+## FE-013 — Componentização por domínio e componentes compartilhados
+
+**Data:** 2026-12-05  
+**Estado:** aprovado pelo responsável; implementação ainda não autorizada.
+
+Preservar Domain-Based + Layered (FE-004). Componentes genéricos de interface pertencem à área compartilhada (por exemplo, `shared/ui/`); componentes com semântica, comportamento ou composição específicos de uma funcionalidade permanecem na apresentação do respectivo domínio. Páginas compõem funcionalidades e layouts, sem concentrar regras ou mecanismos da engine. Componentes compartilhados não devem depender de domínios específicos. Promover componentes para a área compartilhada quando houver generalidade ou reutilização justificável, evitando abstrações antecipadas e depósitos genéricos de componentes.
+
+Aplicar princípios de composição do Atomic Design, sem impor classificação rígida em átomos, moléculas e organismos ou diretórios obrigatórios. Exemplos: Button, Input e Dialog genéricos compartilhados; inspetor de cenário, toolbar, HUD de combate e ordem de turnos no domínio correspondente. Estrutura física, nomes e granularidade são ilustrativos e evolutivos.
+
+## FE-014 — Tailwind CSS, CSS Variables e CSS complementar
+
+**Data:** 2026-12-05  
+**Estado:** aprovado pelo responsável; implementação ainda não autorizada.
+
+Adotar Tailwind CSS como mecanismo principal de estilização utilitária da interface React, CSS Variables para tokens semânticos e CSS próprio quando necessário a estilos especializados, animações ou composições que não se expressem adequadamente em utilitários. Integrar a configuração do Tailwind aos tokens do Design System, evitando fontes concorrentes para valores semânticos e repetição desnecessária de valores visuais. Não exigir que todo estilo seja expresso em Tailwind. A renderização do tabuleiro e seus recursos gráficos continuam sob responsabilidade do adaptador PixiJS (FE-008 a FE-011), sem impor CSS como mecanismo de estilização da cena. Versões, configuração e organização física serão definidas na implementação.
+
+## FE-015 — Primitivas de interface e componentes adaptáveis
+
+**Data:** 2026-12-05  
+**Estado:** aprovado pelo responsável; implementação ainda não autorizada.
+
+Adotar Radix Primitives como base inicial para comportamentos complexos de interface quando apropriado, incluindo diálogos, menus, popovers e gerenciamento de foco; utilizar shadcn/ui seletivamente como fonte de código de componentes adaptáveis à identidade do Aether e Lucide (Lucide React) para ícones da interface. Preferir componentes HTML nativos quando suficientes. Componentes incorporados passam a integrar o código do projeto, com responsabilidade pela manutenção, acessibilidade e atualização; não importar todo o catálogo indiscriminadamente nem impor sua aparência original. Construir componentes próprios quando as necessidades específicas do domínio ou do editor justificarem.
+
+Não adotar inicialmente uma biblioteca visual completa como base obrigatória nem reproduzir manualmente comportamentos complexos já atendidos por primitivas adequadas. Verificar compatibilidade de versões, licenças, dependências, navegação por teclado, foco e acessibilidade no contexto real. A adoção das primitivas não constitui garantia automática de acessibilidade. Não houve instalação nem testes de integração.
+
+## FE-016 — Design System próprio, semântico e incremental
+
+**Data:** 2026-12-05  
+**Estado:** aprovado pelo responsável; implementação ainda não autorizada.
+
+Construir o Design System do Aether incrementalmente, como conjunto próprio de fundamentos visuais, tokens, componentes reutilizáveis, padrões de interação e composição, independente das regras de domínio. Preservar a direção visual Estúdio Dockável, escura e com destaque discreto, sem fixar nesta decisão paleta, tipografia, medidas, logotipo ou identidade visual definitiva.
+
+Manter CSS Variables como fonte dos tokens semânticos, integradas ao Tailwind e ao CSS complementar (FE-014). Distinguir valores primitivos, funções semânticas (superfícies, texto, destaque, bordas, estados de erro e sucesso etc.) e tokens específicos de componente apenas quando necessários. Definir progressivamente tipografia, espaçamento, bordas, sombras e movimento. Evitar espalhar valores fixos para papéis semânticos recorrentes. Cores e recursos configuráveis de RPG não se confundem com tokens globais da interface.
+
+Padronizar feedback de carregamento e erro, validação de campos, confirmações de ações destrutivas relevantes, alterações não salvas, estados desabilitados, foco visível, navegação por teclado e comportamento de diálogos. Respeitar acessibilidade e contexto, sem impor confirmação indiscriminada. Manter convenções localizáveis para desenvolvedores e agentes de IA. Utilizar componentes compartilhados e primitivas selecionadas em FE-013 e FE-015; componentes específicos de domínio seguem as mesmas convenções sem perder sua responsabilidade funcional.
+
+Criar fundamentos e componentes conforme necessidades reais das funcionalidades; não exigir catálogo completo antes do desenvolvimento. `shared/styles/` e `shared/ui/` são exemplos de organização. Storybook, pacote independente de componentes, múltiplos temas e personalização de temas não são requisitos iniciais. A possibilidade de evolução não implica implementar essas capacidades agora. Valores finais dos tokens, documentação visual detalhada, critérios e testes de acessibilidade permanecem por definir.
+
 ## Pendências
 
-Versões e validação experimental do renderizador, dependências complementares, representação persistente da névoa, entrega de imagens privadas, alcance do histórico após salvar, sincronização e consistência, design tokens, organização exata dos painéis de posição inicialmente fixa, permissões e ciclo de vida das marcações, resolução mínima, acessibilidade, componentes e stores definitivos, estratégia de testes, persistência local e comportamento de reconexão. Nenhuma implementação foi autorizada.
+Versões e validação experimental do renderizador, dependências complementares, representação persistente da névoa, entrega de imagens privadas, alcance do histórico após salvar, sincronização e consistência, valores definitivos dos design tokens, organização exata dos painéis de posição inicialmente fixa, permissões e ciclo de vida das marcações, resolução mínima, acessibilidade, componentes e stores definitivos, estratégia de testes, persistência local e comportamento de reconexão. Nenhuma implementação foi autorizada.
 
 ## Referência de dados e integração
 

@@ -21,6 +21,8 @@ O objetivo desta base é preservar a visão do produto, os acordos atuais e as h
 
   - [Engine do tabletop](specs/frontend/README.md#fe-008--pixijs-como-renderizador-inicial-do-tabletop) — FE-008 a FE-012 aprovadas em 2026-12-05: PixiJS, composição, ferramentas, sistema espacial e histórico inicial. [Pesquisa](specs/frontend/engine-research.md) e [proposta técnica](specs/frontend/engine-composition-proposal.md) preservadas como referências.
 
+  - [Componentização e Design System](specs/frontend/README.md#fe-013--componentização-por-domínio-e-componentes-compartilhados) — FE-013 a FE-016 aprovadas em 2026-12-05: componentes por domínio e compartilhados, Tailwind CSS e CSS Variables, Radix Primitives, shadcn/ui seletivo, Lucide e Design System incremental.
+
 ## Evolução futura
 
 Cada área poderá receber diretórios de funcionalidades, quando o responsável decidir iniciar a especificação formal:
