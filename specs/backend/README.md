@@ -56,6 +56,10 @@ Uma ativação com custo e rolagem deve ser consistente; reenvios não devem des
 
 A unidade primária de coordenação é o mundo ativo, não a sessão. Operações conflitantes são coordenadas por mensagens e ordenação seletiva, com mecanismos nativos do Go; operações independentes podem executar concorrentemente. O desenho concreto do runtime com goroutines/channels permanece em estudo. PostgreSQL é a fonte oficial do estado persistente. Momento de persistência, atomicidade, idempotência, recuperação e reconexão precisam ser detalhados antes da implementação; não se assume Event Sourcing.
 
+## Segurança da aplicação
+
+SEC-007 a SEC-010 aprovam validação de entrada, SQL parametrizado, proteção CSRF e navegador, limites locais de abuso e custo GraphQL, autorização WebSocket por mensagem/execução/destinatário, revogação de acessos ativos e entrega autorizada de assets privados. Cada controle inicial acompanha a implementação da superfície correspondente; limites distribuídos, consultas persistidas, WAF e processamento avançado de mapas são evoluções. Ver [decisões de segurança](../architecture/security-decisions.md). Limites numéricos, mecanismos concretos e testes permanecem pendentes.
+
 ## Pendências
 
 Schema definitivo, semântica operacional de múltiplas representações, propagação de modelos, momento de persistência, regras de unidades/distância, contrato de comandos/eventos, detalhamento dos fluxos de autenticação, convite e revogação, permissões detalhadas, limites de recursos e expressões de dados, simultaneidade e reconexão.

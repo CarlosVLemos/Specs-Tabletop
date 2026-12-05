@@ -43,6 +43,8 @@ SEC-001 e SEC-002, aprovadas em 2026-12-05, estabelecem identidade global, vínc
 
 O servidor deve verificar tenant, sessão, permissões e autoridade sobre entidades. Informações ocultas do mestre não devem ser entregues indevidamente aos clientes. Estado oficial não pode depender da confiança no navegador. Endpoints públicos são observáveis; não depender de ocultação para autorização. Expor somente interfaces necessárias pelo reverse proxy, preservar segredos no servidor e restringir acesso direto ao backend e banco por rede privada, conforme FE-007. Preferir evolução incremental, validação de dados, testes de operações críticas, recuperação de sessão e proteção de credenciais.
 
+SEC-007 a SEC-010 estabelecem proteção de entradas e navegador (incluindo CSRF com token associado à sessão), limites de abuso e GraphQL, segurança WebSocket, buckets privados com URLs assinadas e validação de uploads. Aplicar controles essenciais junto de cada funcionalidade; deixar RLS, limites distribuídos, consultas persistidas, WAF e proteção avançada de pixels como evoluções. Névoa visual não garante sigilo da imagem integral entregue. Ver [decisões de segurança](architecture/security-decisions.md).
+
 ## Questões abertas
 
 Momento de persistência das ações ao vivo em relação ao salvamento manual, alcance e duração do histórico de operações, simultaneidade de contextos de compartilhamento, permissões detalhadas, limites de escala e de expressões de dados, identidade visual final, validação experimental do renderizador e dependências gráficas, representação persistente da névoa e entrega de imagens privadas, modelagem definitiva de dados e infraestrutura de produção. Ver [registro de decisões](architecture/database/decisions.md).

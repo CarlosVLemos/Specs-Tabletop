@@ -63,6 +63,73 @@ Desde a primeira etapa, delimitar escopo de acesso por operação/caso de uso e 
 
 Na evolução com RLS, estabelecer o contexto autorizado limitado à transação (por exemplo, `set_config(..., true)`), utilizando a mesma transação para todas as consultas dependentes desse contexto. Não manter tenant de uma requisição como configuração persistente da conexão reutilizada pelo pool. Avaliar ausência de contexto com negação por padrão, políticas USING/WITH CHECK, FORCE ROW LEVEL SECURITY quando pertinente e testes de commit, rollback, cancelamento, concorrência e reutilização de conexões. Consultas de identidade global, resolução segura do escopo e operações administrativas requerem caminhos explícitos e limitados, não bypass genérico. Os mecanismos SQL, políticas por tabela, helper transacional específico para RLS e testes de integração de RLS ficam para sua adoção futura; não implementá-los antecipadamente apenas por esta decisão.
 
+## SEC-007 — Proteção de entradas, SQL Injection, XSS, CSRF e navegador
+
+**Estado:** aprovado em 2026-12-05; proteções iniciais acompanham as respectivas funcionalidades.
+
+### Primeira implementação
+
+- Consultas SQL parametrizadas; allowlist para identificadores, ordenação e outras partes estruturais não parametrizáveis. Validar entradas e limites no Go, sem confiar na validação do cliente.
+- Tratar chat, regras Homebrew, descrições, nomes e anotações como dados não confiáveis. Preferir texto simples e escape adequado ao contexto; não aceitar HTML arbitrário inicialmente. Evitar `dangerouslySetInnerHTML`; eventual uso excepcional exige sanitização apropriada. Validar protocolos de URLs e evitar sinks inseguros.
+- Adotar Content Security Policy (CSP) restritiva e compatível com React, PixiJS e origens de assets autorizadas, sem flexibilização indiscriminada. Configurar cabeçalhos de proteção do navegador conforme contexto.
+- Para autenticação stateful, adotar Synchronizer Token Pattern: token CSRF imprevisível associado à sessão, entregue por resposta autorizada e enviado pelo API Client em cabeçalho nas operações protegidas, validado pelo Go. Não confundir esse token com credencial de autenticação. Proteger login, logout e demais operações mutáveis, inclusive mutations GraphQL; não modificar estado por GET. Complementar com validação de origem, SameSite e CORS restritivo; não tratar CORS ou SameSite como defesa suficiente isoladamente.
+- Testar rejeição de entradas inválidas, operações sem autorização/token CSRF válido e conteúdo potencialmente executável. Não registrar credenciais ou tokens.
+
+### Evoluções futuras
+
+Formatação avançada por subconjunto seguro de Markdown somente se necessária, sem HTML arbitrário e com renderização/sanitização apropriada. Endurecimento adicional de CSP, instrumentação e auditorias conforme risco observado. WAF especializado não é dependência inicial (SEC-008). Configuração exata de CSP, CSRF, CORS e cabeçalhos fica para implementação e validação; nenhuma proteção foi testada.
+
+## SEC-008 — Controle de abuso, limites de recursos e segurança do GraphQL
+
+**Estado:** aprovado em 2026-12-05; limites iniciais por superfície, sem infraestrutura distribuída obrigatória.
+
+### Primeira implementação
+
+- Limitar tamanho de requisições, tempo de execução, concorrência e frequência conforme custo e risco da operação; usar limites no reverse proxy e limitador local no Go, com memória limitada, expiração de contadores e identidade/IP de origem obtida de forma confiável. Não confiar em cabeçalhos de encaminhamento arbitrários.
+- Proteger login e verificação Argon2id por conta, IP e concorrência; recuperação de senha, convites e demais fluxos sensíveis por escopos apropriados, evitando enumeração de contas e bloqueio abusivo de terceiros. Limitar REST por identidade e custo, WebSocket por conexão/participante/operação, uploads por tamanho/frequência/quota e expressões de dados por tamanho e complexidade. Definir limites numéricos durante implementação, antes de expor cada superfície.
+- GraphQL: autorização dos recursos e campos conforme SEC-003/004, limites de profundidade, complexidade/custo, paginação, aliases, batching, tamanho e tempo de execução. Validar consultas e impedir mutations via GET. Não pressupor que uma requisição equivale a uma operação barata ou que autorização de objeto pai autoriza todas as relações.
+- Aplicar proteções no momento em que a funcionalidade entrar no produto; não implementar infraestrutura de GraphQL antes da própria interface.
+
+### Evoluções futuras
+
+Rate limiting distribuído quando existirem múltiplas instâncias ou necessidade observada de contadores compartilhados/duráveis; consultas GraphQL persistidas ou allowlist de operações; WAF especializado se risco justificar. Contadores locais são perdidos no reinício e não são compartilhados entre réplicas. Não introduzir Redis, serviço de políticas ou WAF por antecipação. Limites e eficácia deverão ser medidos e testados; não há benchmark aprovado.
+
+## SEC-009 — Segurança de conexões e mensagens WebSocket
+
+**Estado:** aprovado em 2026-12-05.
+
+### Primeira implementação
+
+- WSS na fronteira pública; handshake com autenticação stateful válida e allowlist de origem explícita para clientes web. Cookies não substituem proteção contra conexões cross-site. Não transmitir credenciais de autenticação em URLs.
+- Autorizar inscrição no mundo e sessão, validar tipo, esquema, tamanho e frequência das mensagens, e aplicar políticas de domínio no recebimento e no momento efetivo da execução, inclusive comandos enfileirados.
+- Filtrar eventos e snapshots por destinatário e autoridade vigente; não publicar indiscriminadamente eventos privados no canal compartilhado. Validar novamente acesso na reconexão.
+- Expiração, logout, remoção de vínculo/participante e revogação de delegação devem invalidar inscrições, operações e entregas afetadas, encerrando a conexão quando apropriado. Não confundir revogação de controle com logout global. A validação inicial do handshake não concede acesso indefinido.
+- Limitar conexões, mensagens, filas e inatividade; lidar com clientes lentos e desconexão sem crescimento ilimitado de memória. Testar origem inválida, acesso a outro mundo, mensagens inválidas, revogação durante conexão/execução e filtragem de destinatários.
+
+### Evoluções futuras
+
+Coordenação distribuída de limites, inscrições e revogações quando houver múltiplas instâncias. Proteções adicionais de disponibilidade conforme medições e risco. Contratos de mensagens, heartbeat, backpressure, revalidação, consistência e reconexão serão detalhados com a sincronização; não antecipar broker ou Redis.
+
+## SEC-010 — Segurança de assets, uploads e visibilidade
+
+**Estado:** aprovado em 2026-12-05; entrega inicial por URLs assinadas e limitação de névoa visual explicitamente registradas.
+
+### Primeira implementação
+
+- Preservar Supabase Storage como provedor inicial de arquivos, buckets privados e autenticação própria no Go, sem Supabase Auth. Armazenar chaves de objetos, não URLs assinadas permanentes. Credenciais privilegiadas do provedor ficam exclusivamente no servidor.
+- Emitir URLs assinadas de curta duração somente após validar identidade, tenant, mundo, recurso e visibilidade. Permitir download direto pelo navegador para reduzir tráfego na VPS. Definir validade e cache conforme risco, sem pré-carregar assets não autorizados. URLs são credenciais de acesso temporárias: não registrar em logs, não persistir como identidade de asset e evitar divulgação indevida.
+- Reconhecer que URLs já emitidas podem continuar válidas até expiração e que bytes já entregues não podem ser recuperados por revogação. Não prometer revogação imediata de downloads previamente autorizados.
+- Restringir uploads inicialmente a imagens necessárias (PNG, JPEG, WebP); validar formato real, tamanho, dimensões, custo de decodificação/descompressão, identidade, autorização, frequência e quota. Gerar chaves no servidor e impedir sobrescrita de recursos alheios. Não aceitar HTML, SVG arbitrário ou executáveis inicialmente. Validar antes de disponibilizar o arquivo; mecanismo e limites exatos de upload permanecem abertos.
+- Filtrar no Go dados, referências de assets, monstros, objetos ocultos, regras privadas e rolagens secretas antes do envio. A névoa gráfica é representação visual, não autorização. Se a imagem base integral for entregue ao jogador, pixels nela presentes poderão ser examinados independentemente da máscara. Informar essa limitação ao mestre e não tratar a imagem integral como confidencial em suas regiões ocultas. Conteúdo que exija sigilo real não deve integrar uma imagem entregue integralmente a participantes sem autorização.
+
+### Evoluções futuras
+
+Avaliar entrega intermediada pelo Go para assets que exijam verificação a cada novo download, sem presumir recuperação de bytes previamente entregues. Avaliar mapas segmentados, recortes autorizados ou composição no servidor para proteger pixels ainda não revelados; não implementar esse processamento avançado na primeira entrega. Evoluir formatos, processamento e verificações de arquivos conforme necessidade. Limites numéricos, TTL, cache, política de entrega de imagens secretas e implementação concreta ficam por detalhar.
+
+## Regra de implementação incremental da segurança
+
+SEC-007 a SEC-010 distinguem proteções essenciais de evoluções futuras. Cada funcionalidade deve incluir seus controles iniciais e testes antes de exposição a usuários não confiáveis; não é necessário construir todos os controles de interfaces ainda inexistentes. Evoluções não são requisitos da primeira implementação e não devem ser antecipadas sem necessidade concreta ou autorização. Antes de exposição pública, avaliar riscos residuais e se alguma evolução precisa ser promovida a requisito de lançamento. Não confundir primeira implementação com homologação para produção. Nenhum controle foi implementado ou validado neste registro.
+
 ## Lembrete obrigatório para revisão da modelagem de dados
 
 Revisar separadamente os conceitos de conta global, vínculo administrativo de tenant, vínculo permanente de mundo, sessão de autenticação, identidade temporária, convite de inscrição versus convite temporário, participação em sessão RPG, associação persistente de personagem e delegação ativa. Definir cardinalidades, escopos, integridade referencial, unicidade, expiração, revogação, retenção e impactos na baseline 0.1. Não presumir uma tabela por conceito nem alterar agora o inventário candidato, dicionário ou relacionamentos físicos. A etapa de revisão de dados deve reconciliar estes acordos antes da implementação. Ver [baseline](database/README.md) e [decisões de dados](database/decisions.md).

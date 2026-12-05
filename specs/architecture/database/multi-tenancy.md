@@ -22,7 +22,7 @@ Validar a autoridade da sessão em cada comando, e filtrar respostas, snapshots,
 
 Névoa coletiva não elimina a necessidade de filtrar dados ocultos. HP e energia dos personagens do grupo são visíveis aos jogadores; recursos dos inimigos ficam ocultos por padrão, inclusive em snapshots, respostas e eventos. O grupo do HUD é derivado das atribuições de atores aos jogadores. Jogadores podem consultar atributos dos personagens do grupo, mas não as habilidades dos demais jogadores; o mestre pode consultar todas. A filtragem deve ocorrer no servidor, não apenas na interface. Identificação dos recursos das barras, política de revelação de inimigos e permissões de criação/remoção de marcações compartilhadas permanecem abertas. Histórico de chat e rolagens é persistente com acesso híbrido; convidados só acessam o contexto atual autorizado, e rolagens secretas do mestre não podem ser entregues aos jogadores. Não há mensagens privadas entre jogadores.
 
-Assets privados: armazenar chaves de objetos; entregar acesso somente mediante autorização (URLs temporárias ou mecanismo equivalente). Avaliar expiração, cache e revogação. Hash de tokens de convite, limitação de uso e expiração são propostas. Nunca registrar credenciais ou tokens em logs/auditoria.
+Assets privados: armazenar chaves de objetos; SEC-010 aprova URLs assinadas de curta duração inicialmente, emitidas somente mediante autorização. Avaliar expiração, cache e revogação; URLs já emitidas podem continuar válidas até expiração. Entrega intermediada e proteção avançada de pixels são evoluções. Hash de tokens de convite, limitação de uso e expiração são propostas. Nunca registrar credenciais ou tokens em logs/auditoria.
 
 ## Pendências
 
