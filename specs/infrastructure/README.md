@@ -13,7 +13,9 @@
 | Desenvolvimento | Docker Compose como opção de ambiente reproduzível |
 | Processamento | Um backend modular inicialmente, sem broker obrigatório |
 
-As decisões [FE-002 e FE-003](../frontend/README.md), aprovadas em 2026-12-05, estabelecem React + Vite, TypeScript, SPA modular estática e implantação do frontend em container Docker na VPS, sem necessidade de runtime Node.js permanente. O servidor de arquivos, proxy, fallback de rotas, configuração de build e orquestração permanecem em aberto. Não há autorização para criar containers ou provisionar infraestrutura.
+As decisões [FE-002 e FE-003](../frontend/README.md), aprovadas em 2026-12-05, estabelecem React + Vite, TypeScript, SPA modular estática e implantação do frontend em container Docker na VPS, sem necessidade de runtime Node.js permanente. O servidor de arquivos, produto e configuração do proxy, fallback de rotas, configuração de build e orquestração permanecem em aberto. Não há autorização para criar containers ou provisionar infraestrutura.
+
+A decisão [FE-007](../frontend/README.md#fe-007--api-client-layer-fachada-e-fronteira-pública) aprova reverse proxy como entrada pública HTTPS/WSS e rede privada Docker para backend e PostgreSQL, sem publicar diretamente suas portas na internet. Encaminhar somente as interfaces necessárias e manter operações exclusivamente internas fora da exposição pública. O navegador poderá observar as requisições públicas; autorização continua responsabilidade do backend. Não exigir BFF adicional inicialmente. Nginx é candidato; configuração de redes, TLS, sessões, CORS, rate limiting e limites GraphQL seguem abertas. Nenhuma infraestrutura foi provisionada.
 
 Começar simples. Não assumir necessidade de Redis, Kafka, RabbitMQ, Kubernetes ou microsserviços antes de evidência de escala ou disponibilidade. O provedor inicial de arquivos está definido; regiões, domínio, capacidade operacional e demais serviços específicos não estão definidos.
 
