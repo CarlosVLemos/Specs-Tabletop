@@ -104,3 +104,8 @@ Chat público conforme autorização, sem mensagens privadas entre jogadores; ro
 | integration.outbox_events | id UUID PK; tenant_id UUID FK; session_id UUID opcional; event_type TEXT; payload JSONB; created_at, published_at TIMESTAMPTZ (publicação opcional) | Publicação confiável após commit, ordenação e retry a definir. |
 
 processed_commands integra as funcionalidades críticas iniciais conforme SYNC-003; audit.events é seletiva conforme necessidade; outbox_events é evolução posterior conforme SYNC-004. Não criar estruturas auxiliares indiscriminadamente. O histórico de operações aplicáveis do mestre deve suportar desfazer/refazer; não se assume que audit.events seja suficiente ou que Event Sourcing seja obrigatório. Os campos introduzidos para materializar as relações revisadas são candidatos; nenhuma definição de DDL foi validada.
+
+
+## Recorte físico aprovado da entrega 002
+
+Ver [DB-022](decisions.md#db-022--recorte-físico-inicial-de-identity-2026-12-05) para tipos e constraints de users e auth_sessions. O inventário acima permanece a baseline lógica evolutiva; a FK de convidado e demais tabelas não são implementadas nesta entrega.

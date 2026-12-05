@@ -82,3 +82,8 @@ DB-015 a DB-020 consolidam a baseline lógica 0.2, com 40 tabelas candidatas. Di
 ## Identidade e acesso — recorte 002 aprovado em 2026-12-05
 
 Aplicar [DB-021](../architecture/database/decisions.md) e [SEC-014](../architecture/security-decisions.md#sec-014--identidade-e-acesso-inicial-sem-serviço-de-e-mail). Cadastro, disponibilidade de username, login, logout, sessão atual e CSRF via seis rotas REST acordadas em SEC-014. E-mail obrigatório e único, ainda não verificado; login manual após cadastro permitido temporariamente. Sem envio, recuperação ou verificação de e-mail nesta entrega; sem tenant/mundo/convidados ou tabelas antecipadas. Os contratos detalhados e a modelagem física serão formalizados na spec 002-identidade-e-acesso do backend, ainda pendente; não inferir implementação autorizada.
+
+
+## Detalhamento técnico aprovado — 002 (2026-12-05)
+
+[DB-022](../architecture/database/decisions.md) e [SEC-015](../architecture/security-decisions.md#sec-015--contrato-técnico-inicial-de-autenticação-2026-12-05) consolidam o recorte físico, contratos REST e mecanismos de segurança da 002. Identity organizado em Vertical Slices register, login, logout, current_session, username_availability e csrf, domínio e infraestrutura compartilhados no módulo, interfaces pequenas pelo consumidor e composição explícita; preservar ADRs e Foundation. A spec executável pertence ao Aether-Backend. Valores candidatos de custo/limites devem ser medidos; não houve benchmark, migration, código ou implantação nesta revisão.
