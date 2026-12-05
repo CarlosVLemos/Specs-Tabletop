@@ -1,6 +1,6 @@
 # Frontend — visão inicial
 
-**Estado:** direção visual e funcional acordada em alto nível; migração para React aprovada conceitualmente em 2026-12-03; sem especificações de componentes ou plano de refatoração.
+**Estado:** direção visual e funcional acordada em alto nível; migração para React aprovada em 2026-12-03 e React + Vite como base aprovados em 2026-12-05; sem especificações de componentes ou plano de refatoração.
 
 ## Experiência central
 
@@ -60,7 +60,7 @@ O levantamento anterior encontrou erros de tipagem, inconsistências de zoom/arr
 
 ### Decisão e motivação
 
-Substituir Vue 3 por React como framework principal do novo frontend e retirar Vuetify da stack de destino. Preservar a identidade visual Estúdio Dockável, a experiência image-first e os acordos de produto existentes. TypeScript e Vite permanecem como direção de continuidade.
+Substituir Vue 3 por React como framework principal do novo frontend e retirar Vuetify da stack de destino. Preservar a identidade visual Estúdio Dockável, a experiência image-first e os acordos de produto existentes. TypeScript e Vite foram indicados como direção de continuidade nesta decisão; Vite foi confirmado posteriormente em FE-002.
 
 A decisão não decorre de incapacidade técnica do Vue. Os motivos são a valorização profissional e empregabilidade pretendidas pelo responsável, o ecossistema de computação gráfica associado ao React/Three.js e a necessidade de reconstruir partes relevantes do protótipo para atender à arquitetura e às funcionalidades do Aether. Não há benchmark que comprove superioridade de desempenho de um framework sobre o outro neste projeto.
 
@@ -74,7 +74,7 @@ Preferir reaproveitamento seletivo de comportamentos, algoritmos e aprendizados,
 
 | Responsabilidade | Direção em avaliação |
 |---|---|
-| Linguagem e build | TypeScript e Vite (continuidade proposta) |
+| Linguagem e build | TypeScript (continuidade proposta); Vite aprovado em FE-002 |
 | Navegação | React Router |
 | Estado local | Zustand, em substituição candidata ao Pinia |
 | Estado remoto | TanStack Query |
@@ -83,13 +83,30 @@ Preferir reaproveitamento seletivo de comportamentos, algoritmos e aprendizados,
 | Renderização do tabletop | Three.js em projeção ortográfica ou PixiJS; avaliar por protótipos |
 | Testes | Vitest e Playwright como candidatos |
 
-A decisão de trocar o framework e retirar Vuetify não equivale à aprovação dessas bibliotecas, versões ou de uma engine gráfica específica. A [IDEA-001](../ideas.md#idea-001--área-de-personagens-e-entrada-imersiva-no-mundo) permanece uma ideia de produto, não requisito de MVP.
+As decisões FE-001 e FE-002 não equivalem à aprovação das bibliotecas complementares, versões ou de uma engine gráfica específica. A [IDEA-001](../ideas.md#idea-001--área-de-personagens-e-entrada-imersiva-no-mundo) permanece uma ideia de produto, não requisito de MVP.
 
 ### Diretriz de arquitetura e custos aceitos
 
 React deve atuar como camada de interface, não aprisionar o núcleo do domínio. Como diretriz proposta para detalhamento, preservar em TypeScript independente do framework, quando viável, geometria, transformações espaciais, comandos, histórico reversível e contratos de domínio. Manter atualizações de alta frequência da câmera, partículas e renderização fora do estado reativo global quando possível. O servidor continua autoridade sobre estado compartilhado e permissões.
 
 O responsável aceita a perda de reaproveitamento direto de componentes Vue, a reconstrução de partes do frontend, a curva de aprendizado, a responsabilidade adicional por renderizações/efeitos e a manutenção de componentes visuais próprios. A estratégia de transição, escolha do renderizador, bibliotecas complementares, métricas e testes seguem abertas.
+
+## FE-002 — React + Vite como base do frontend
+
+**Data:** 2026-12-05  
+**Estado:** aprovado pelo responsável; implementação ainda não autorizada.
+
+Adotar React + Vite como base do novo frontend do Aether, consolidando FE-001. Manter TypeScript como direção de continuidade. Não adotar Next.js como framework de base nesta etapa.
+
+A aplicação é predominantemente interativa no navegador, com backend Go independente responsável por regras oficiais, autorização, persistência e comunicação REST, GraphQL e WebSocket. Não há necessidade identificada de SSR ou de um runtime Node.js permanente para o núcleo do produto. A escolha privilegia simplicidade de build, implantação e manutenção na VPS, sem presumir vantagem de FPS ou desempenho não medida.
+
+A direção de implantação é um frontend SPA compilado em arquivos estáticos e servido em container Docker na VPS. Node.js pode ser usado no build sem permanecer no runtime de produção. Servidor de arquivos (por exemplo, Nginx), fallback de rotas, proxy, imagens base, Dockerfile e orquestração definitiva serão detalhados posteriormente. A decisão não autoriza provisionamento.
+
+Bibliotecas e frameworks complementares podem ser adotados conforme problemas concretos, sem impor um framework full-stack. Roteamento, organização de páginas, gerenciamento de estado, clientes de comunicação, componentes, renderizador e testes continuam em avaliação. A preferência por agrupamento de páginas inspirado nos Route Groups do Next.js não determina uma biblioteca nem uma estrutura física definitiva.
+
+A separação entre página/interface, núcleo do tabletop e renderização permanece diretriz de arquitetura: não concentrar algoritmos de movimentação, renderização e combate na página do tabuleiro. O backend mantém a autoridade sobre regras e estado compartilhado. O desenho detalhado dessa separação fica para decisão própria.
+
+Next.js não foi descartado por impossibilidade de uso com Docker; seu modo standalone e exportação estática são alternativas existentes. A escolha é contextual, evitando recursos de servidor e complexidade operacional que não se justificam inicialmente no Aether.
 
 ## Pendências
 

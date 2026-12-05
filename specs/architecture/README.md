@@ -57,7 +57,7 @@ Cada participante controla sua visualização local, sem centralização forçad
 
 ```mermaid
 flowchart LR
-  UI[Frontend React] <-->|REST / GraphQL / WebSocket| API[Backend Go]
+  UI[Frontend React + Vite] <-->|REST / GraphQL / WebSocket| API[Backend Go]
   API --> Domain[Domínios modulares]
   Domain --> DB[(PostgreSQL)]
   Domain --> Assets[Armazenamento de recursos]
@@ -67,7 +67,7 @@ flowchart LR
 
 O servidor é autoridade sobre o estado compartilhado e permissões; o cliente executa renderização, animações e interações locais. Ações de edição devem poder ser reutilizadas antes e durante a sessão. Comandos expressam intenção; eventos representam alterações confirmadas. Monólito modular é a estrutura aprovada. REST, GraphQL e WebSocket são as interfaces externas aprovadas. Internamente, combinar chamadas diretas para execução e eventos confirmados distribuídos por Pub/Sub no processo Go. O desenho é conceitual; não implica Event Sourcing nem define contratos ou garantias de entrega.
 
-A escolha de React substitui a direção anterior de Vue para evolução do frontend (ver [FE-001](../frontend/README.md#fe-001--migração-para-react)). Como diretriz arquitetural proposta, manter geometria, transformações espaciais, comandos, histórico e contratos de domínio independentes do framework de interface quando viável. O backend permanece autoridade sobre o estado compartilhado.
+A escolha de React substitui a direção anterior de Vue para evolução do frontend (ver [FE-001](../frontend/README.md#fe-001--migração-para-react)). React + Vite é a base aprovada em 2026-12-05, com direção de SPA estática em Docker na VPS (ver [FE-002](../frontend/README.md#fe-002--react--vite-como-base-do-frontend)). Como diretriz arquitetural proposta, manter geometria, transformações espaciais, comandos, histórico e contratos de domínio independentes do framework de interface quando viável. O backend permanece autoridade sobre o estado compartilhado.
 
 ## Discussão arquitetural do backend
 
