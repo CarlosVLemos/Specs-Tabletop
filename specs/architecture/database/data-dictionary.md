@@ -9,7 +9,7 @@ Inventário lógico aprovado para evolução incremental por domínio em 2026-12
 | Tabela | Colunas candidatas e tipos | Finalidade |
 |---|---|---|
 | users | id UUID PK; email TEXT UQ; password_hash TEXT; username TEXT UQ; display_name VARCHAR(100); status VARCHAR(20); email_verified_at TIMESTAMPTZ opcional; created_at, updated_at TIMESTAMPTZ | Conta global. Cadastro requer username, display_name, e-mail e senha. Username único globalmente, 3–32 caracteres ASCII (letras minúsculas, números, pontos e underscores), sem distinção de caixa; display_name obrigatório, não único, 1–100 caracteres, permite espaços, acentos, Unicode e emojis. UUID permanece identificador relacional estável. Ambos poderão ser alterados futuramente, com restrições de username a definir. Ver DB-021; constraints e normalização física a detalhar. E-mail permanece não verificado na entrega inicial sem serviço de envio. Argon2id conforme SEC-002. Não possui is_master. |
-| tenants | id UUID PK; name VARCHAR(150); status VARCHAR(20); created_at, updated_at, archived_at TIMESTAMPTZ (arquivamento opcional) | Espaço administrativo. |
+| tenants | id UUID PK; personal_owner_id UUID FK opcional UQ; name VARCHAR(150); status VARCHAR(20); created_at, updated_at, archived_at TIMESTAMPTZ (arquivamento opcional) | Espaço administrativo. |
 | tenant_memberships | tenant_id, user_id UUID PK composta/FKs; role VARCHAR(30); created_at TIMESTAMPTZ | Vínculo administrativo; papéis candidatos owner/admin/editor. Jogadores convidados não recebem membership automaticamente. |
 | auth_sessions | id UUID PK; user_id ou guest_identity_id UUID FK (exclusivos); token_hash UQ; created_at, expires_at, revoked_at TIMESTAMPTZ; dados de rotação e CSRF a detalhar | Sessão de autenticação stateful, independente da partida. Uma identidade exclusivamente; hash de token opaco conforme SEC-002. |
 | account_tokens | id UUID PK; user_id UUID FK; purpose; token_hash UQ; expires_at, consumed_at, revoked_at, created_at TIMESTAMPTZ | Recuperação de senha e verificação de e-mail, separados da autenticação e convites. Consumo único quando aplicável. |
@@ -21,6 +21,7 @@ Inventário lógico aprovado para evolução incremental por domínio em 2026-12
 |---|---|---|
 | worlds | id UUID PK; tenant_id UUID FK; name VARCHAR(150); description TEXT; cover_asset_id UUID FK opcional; system_name VARCHAR(150) opcional; settings JSONB; created_by UUID FK; created_at, updated_at, archived_at TIMESTAMPTZ (arquivamento opcional) | Mundo pertencente a um tenant, sem entidade própria de campanha/cidade; cenários representam esses conceitos. system_name apenas descritivo. |
 | rules | id UUID PK; tenant_id, world_id UUID FKs; title VARCHAR(200); content TEXT; visibility VARCHAR(20); sort_order INTEGER; created_at, updated_at TIMESTAMPTZ | Regras Homebrew textuais; inicialmente gerenciamento privado pelo mestre. |
+| documents | id UUID PK; tenant_id, world_id, asset_id UUID FKs por escopo; name VARCHAR(200); created_by UUID FK; created_at, updated_at TIMESTAMPTZ | Documento privado de um mundo; limite padrão configurável 10, incluindo reservas ativas. Sem quota acumulada definida. Ver DB-023. |
 | memberships | id UUID PK; tenant_id, world_id, user_id UUID FKs; status; created_at, revoked_at TIMESTAMPTZ; unicidade por mundo/usuário a detalhar | Vínculo permanente de jogador, independente de sessão RPG; não concede acesso administrativo ao tenant. |
 | invites | id UUID PK; tenant_id, world_id, created_by UUID FKs; token_hash UQ; expires_at, revoked_at, created_at TIMESTAMPTZ; limites/consumo a detalhar | Convite de inscrição permanente, exige conta existente ou cadastrada; distinto de session.invites. |
 
@@ -109,3 +110,8 @@ processed_commands integra as funcionalidades críticas iniciais conforme SYNC-0
 ## Recorte físico aprovado da entrega 002
 
 Ver [DB-022](decisions.md#db-022--recorte-físico-inicial-de-identity-2026-12-05) para tipos e constraints de users e auth_sessions. O inventário acima permanece a baseline lógica evolutiva; a FK de convidado e demais tabelas não são implementadas nesta entrega.
+
+
+## Recorte 003 aprovado
+
+DB-023 detalha tenant pessoal, owner, integridade composta de mundos/regras/documentos/capa, ciclo de vida de assets e exclusão recuperável. A capa é uma imagem opcional exclusivamente identificadora, não mapa nem background. world.documents é a única tabela lógica adicionada. Estados pending/ready/failed/deleting, metadados técnicos de recuperação no asset; não criar outras tabelas antecipadamente.

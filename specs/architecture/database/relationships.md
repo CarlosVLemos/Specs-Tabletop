@@ -82,3 +82,8 @@ Cardinalidades físicas são candidatas. As relações alternativas de conta/con
 - Vínculo administrativo, vínculo permanente de mundo, autenticação, participação, associação permanente de ator e delegação ativa possuem ciclos independentes. Revogação de vínculo invalida acessos dependentes sem excluir conta ou ator.
 - Atribuições de habilidade por instância não devem sobrescrever conjuntos de outros atores; propagação de mudanças de definições/habilidades será decidida no domínio.
 - Mensagens, rolagens e idempotência não exigem sessão RPG. Escopos opcionais e unicidade idempotente devem impedir ambiguidades de NULL; efeitos e registro idempotente atômicos conforme SYNC-003.
+
+
+## Complemento DB-023
+
+Tenant pessoal pertence a uma conta via personal_owner_id único e opcional; membership owner é a autoridade, não o identificador isolado. Mundo contém documentos (1:N); cada documento referencia asset do mesmo tenant. Capa opcional referencia asset do mesmo tenant. Na 003 ambos são exclusivos do mundo, não recursos de galeria. Usar integridade composta e garantir ausência de referências antes de limpeza física. Regras e documentos pertencem ao mundo; exclusão definitiva do mundo remove dependências atuais em transação e agenda limpeza recuperável por estado persistente dos assets; nunca excluir tenant/conta por consequência.

@@ -58,3 +58,8 @@ As decisões de identidade, compartilhamento temporário, continuidade do mundo,
 ## Armazenamento
 
 - [Decisão inicial e projeções de armazenamento](specs/infrastructure/storage.md) — Supabase Storage, PostgreSQL na VPS, capacidade e tráfego.
+
+
+## Recorte 003 — Gerenciamento de mundos
+
+Aprovado em 2026-12-05: DB-023, SEC-016, INF-005 e FE-018. Evolução incremental da baseline 0.2: 41 tabelas candidatas em dez schemas (40 anteriores + world.documents). Especificações executáveis nos repositórios Aether-Backend e Aether-Frontend; não autoriza implementação. Consultar [dados](specs/architecture/database/README.md), [segurança](specs/architecture/security-decisions.md), [armazenamento](specs/infrastructure/storage.md) e [frontend](specs/frontend/README.md).

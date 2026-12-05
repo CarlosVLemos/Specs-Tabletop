@@ -87,3 +87,8 @@ Aplicar [DB-021](../architecture/database/decisions.md) e [SEC-014](../architect
 ## Detalhamento técnico aprovado — 002 (2026-12-05)
 
 [DB-022](../architecture/database/decisions.md) e [SEC-015](../architecture/security-decisions.md#sec-015--contrato-técnico-inicial-de-autenticação-2026-12-05) consolidam o recorte físico, contratos REST e mecanismos de segurança da 002. Identity organizado em Vertical Slices register, login, logout, current_session, username_availability e csrf, domínio e infraestrutura compartilhados no módulo, interfaces pequenas pelo consumidor e composição explícita; preservar ADRs e Foundation. A spec executável pertence ao Aether-Backend. Valores candidatos de custo/limites devem ser medidos; não houve benchmark, migration, código ou implantação nesta revisão.
+
+
+## 003 — Gerenciamento de mundos aprovado
+
+DB-023/SEC-016/INF-005: tenancy provisionada no primeiro mundo, owner contextual, CRUD, arquivamento/restauração, exclusão definitiva com confirmação, regras privadas, capa e documentos privados (10 padrão; sem quota acumulada), armazenamento por adaptador. Módulos Tenancy, World e Asset, Vertical Slices e chamadas diretas, sem engine/PubSub/Actor Model nesta entrega. 18 rotas REST: POST/GET /api/v1/worlds; GET/PATCH/DELETE /api/v1/worlds/{id}; POST /{id}/archive e /restore; PUT/DELETE /{id}/cover; GET/POST /{id}/rules e PATCH/DELETE /{id}/rules/{ruleId}; GET/POST /{id}/documents, PATCH/DELETE /{id}/documents/{documentId}, GET /{id}/documents/{documentId}/access (todos sob /api/v1/worlds). Capa entregue por URL temporária nos DTOs autorizados de list/detail; detalhes na spec. Listagem paginada, pesquisa por nome e filtro ativo/arquivado. Sem novas tabelas além do recorte aprovado; sem implementação autorizada.

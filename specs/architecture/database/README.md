@@ -21,7 +21,7 @@ PostgreSQL, um banco, schemas por domínio e não por tenant. Os schemas são na
 | Schema | Responsabilidade | Tabelas candidatas |
 |---|---|---:|
 | identity | Contas, tenants, vínculos, autenticação e identidades temporárias | 6 |
-| world | Mundos, regras, vínculos permanentes e convites | 4 |
+| world | Mundos, regras, documentos, vínculos permanentes e convites | 5 |
 | asset | Arquivos e pastas | 2 |
 | scene | Cenários, objetos, grade, ações, névoa, efeitos | 6 |
 | actor | Definições, instâncias, recursos, marcadores e associações | 7 |
@@ -30,7 +30,7 @@ PostgreSQL, um banco, schemas por domínio e não por tenant. Os schemas são na
 | communication | Chat e rolagens | 2 |
 | audit | Auditoria | 1 |
 | integration | Idempotência e outbox | 2 |
-| **Total** | Inventário candidato, incluindo evoluções | **40** |
+| **Total** | Inventário candidato, incluindo evoluções | **41** |
 
 ## Princípio central de reutilização
 
@@ -52,3 +52,8 @@ O inventário anterior declarava 33 tabelas, mas o dicionário continha 34 (sete
 A revisão atende SEC-001/002 (identidade e autenticação), SEC-003 a SEC-006 (autorização e integridade por escopo), SYNC-001 a SYNC-006 (persistência, idempotência e sincronização) e TECH-002/003/006 (pgx/sqlc, Goose e testes). O detalhamento de cada domínio ocorrerá quando suas funcionalidades forem especificadas, antes das migrations correspondentes, sem exigir uma segunda fase de revisão global. Tipos finais, cardinalidades, constraints, índices, retenção, permissões e questões abertas permanecem sujeitos à discussão incremental.
 
 Não implementar as 40 tabelas antecipadamente. Estruturas iniciais acompanham as respectivas funcionalidades; pastas e auditoria seletiva conforme necessidade; outbox e RLS são evoluções. Não criar tabelas para conexão WebSocket, câmera, prévias ou filas em memória. O histórico de undo/redo após salvamento continua aberto. Nenhum DDL ou migration foi produzido.
+
+
+## Complemento DB-023 — 003 (2026-12-05)
+
+Aprovação incremental de world.documents: 40 + 1 = 41 tabelas candidatas; dez schemas preservados. A 003 materializa seis tabelas adicionais (tenants, tenant_memberships, worlds, rules, documents, assets), totalizando oito após 002. O recorte não autoriza migrations. Os totais anteriores são históricos.

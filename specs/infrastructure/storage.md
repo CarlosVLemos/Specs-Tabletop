@@ -63,3 +63,10 @@ WebSocket transmite referências, comandos e atualizações de estado, não imag
 ## Acompanhamento
 
 Monitorar bytes armazenados, egress por categoria, volume de assets, crescimento do banco (incluindo índices), WAL, logs, backups e disco livre da VPS. Reavaliar expansão antes de saturar quotas ou disco. Limites de upload, alertas e estratégia de backup são pendências; nenhum limite interno foi aprovado neste documento.
+
+
+## INF-005 — Capa e documentos de mundo (2026-12-05)
+
+Aprovado para 003. Expandir INF-001/SEC-010 conforme SEC-016: capa única opcional substituível, apenas identificação visual; documentos privados de referência (PDF/TXT/PNG/JPEG/WebP), dez por mundo por padrão configurável, capa não conta. Sem quota total por mundo nesta etapa; limites individuais técnicos e capacidade global devem ser definidos antes de habilitar uploads, não assumir 25 MB ou 100 MB como aprovados. Supabase Storage privado, PostgreSQL metadados, adaptador por contrato, URLs assinadas curtas e download direto; sem Supabase Auth. PDF por leitor nativo em nova aba/download, sem PDF.js obrigatório. Não provisionar serviço nem contratar plano.
+
+PostgreSQL e bucket não compartilham transação: reservar asset/associação pending e vaga atomicamente, enviar objeto fora da transação, confirmar ready após validação e verificação de escopo/estado; falhas compensadas e rastreadas. Estados pending/ready/failed/deleting; somente ready acessível; limpeza idempotente e reconciliação limitada recuperável após reinício usando registros persistentes, sem broker/Outbox obrigatório. Substituir capa somente após nova pronta; preservar anterior em falha. Exclusão lógica de acesso precede limpeza física, com registro durável e retries limitados; não remover arquivo com referência ativa. Monitorar bytes e capacidade sem inventar franquia interna. Testar falhas em ambos os lados, concorrência, objetos órfãos e links expirados.
