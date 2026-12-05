@@ -3,6 +3,8 @@
 **Data:** 2026-12-05  
 **Estado:** referência de pesquisa aprovada. Renderizador, dependências e estratégias de integração em avaliação.
 
+A [proposta final de composição da engine](engine-composition-proposal.md) consolida as recomendações, as alternativas e os critérios de validação para aprovação arquitetural.
+
 ## Objetivo
 
 Construir o núcleo do tabletop com os contratos do Aether e aproveitar soluções abertas para capacidades específicas. As opções incluem usar uma biblioteca especializada, adaptar um trecho com licença compatível ou estudar uma implementação para orientar uma solução própria. A separação entre núcleo TypeScript, renderização e interface React segue [FE-004](README.md#fe-004--domain-based--layered).
