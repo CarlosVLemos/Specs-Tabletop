@@ -4,7 +4,7 @@ Referências: [constituição](../../constitution.md), [infraestrutura](../../in
 
 ## Direção
 
-Um PostgreSQL compartilhado, tabelas compartilhadas com tenant_id. Schemas agrupam domínios; não criar schema por mestre. Usuário global separado de tenant e membership. Não existe is_master global. Uma conta pode administrar seu tenant e participar de outra sessão com autoridade limitada.
+Um PostgreSQL compartilhado, tabelas compartilhadas com tenant_id. Schemas agrupam domínios; não criar schema por mestre. Usuário global separado de tenant e membership. Não existe is_master global. Uma conta pode administrar seu tenant e integrar outros mundos como jogador permanente ou participar de sessões com autoridade limitada. Vínculo de mundo não concede membership administrativo do tenant. Ver [SEC-001 e SEC-002](../security-decisions.md).
 
 Participantes convidados não ganham acesso ao tenant. O mestre delega, substitui e revoga controle por ator e sessão. Controle exclusivo entre jogadores (no máximo um ator por jogador e um jogador por ator), sem limitar a autoridade do mestre. Movimentação por mouse/toque exige autorização do mestre; jogador delegado pode ajustar HP/energia e ativar habilidades do ator, sem bloqueio automático de habilidade por turno. Convidados sem conta entram por link informando apenas nome; não são reconhecidos automaticamente em partidas futuras. Acesso temporário com duração padrão de uma hora, prorrogável pelo mestre, e dez convidados por padrão. Deve existir identidade temporária autenticada e revogável. Limite absoluto, semântica de validade do link e reconexão ainda estão abertos.
 
@@ -26,4 +26,4 @@ Assets privados: armazenar chaves de objetos; entregar acesso somente mediante a
 
 ## Pendências
 
-Matriz de autorização, mecanismo de identidade temporária, política de RLS, gerenciamento de contexto do pool, visibilidade por participante, retenção e testes de isolamento.
+Matriz de autorização, detalhamento de identidade temporária e revogação, revisão dos vínculos de mundo e sessões de autenticação, política de RLS, gerenciamento de contexto do pool, visibilidade por participante, retenção e testes de isolamento.

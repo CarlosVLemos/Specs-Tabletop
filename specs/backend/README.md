@@ -26,6 +26,10 @@ O jogador pode ativar diretamente as habilidades cadastradas do ator sob seu con
 
 Chat deve aceitar expressões como `1d20`, `1d100` e, como evolução natural, bônus como `2d6+3`. Rolagens oficiais são geradas pelo backend; o mestre pode realizar rolagens secretas, não entregues aos jogadores. Chat público conforme permissões, sem mensagens privadas entre jogadores. Histórico de mensagens e rolagens persiste entre partidas, com acesso híbrido: mestre acessa histórico autorizado do mundo e convidados, apenas contexto atual autorizado. Limites e gramática das expressões serão definidos durante a implementação. Comunicação privada mestre-jogador ainda não decidida.
 
+### Identidade e autenticação
+
+Conta global, vínculo permanente de jogador por convite de inscrição e acesso assíncrono autorizado, além de convidados temporários. Autenticação stateful no PostgreSQL, tokens opacos com hash, cookies HttpOnly/Secure e Argon2id para senhas. Não adotar JWT ou Redis inicialmente. Separar autenticação, vínculo administrativo, vínculo de mundo, participação e delegação; ver [SEC-001 e SEC-002](../architecture/security-decisions.md). A revisão de dados deve consolidar esses conceitos sem antecipar schema físico.
+
 ### Sessão
 
 O mestre usa o mundo sem início formal de sessão, compartilha a tela externamente ou disponibiliza link de acesso. Sessão é o contexto temporário de participação e interação no mundo existente, sem cópia de cenário. Cadastro de conta com nome de usuário, e-mail e senha; convidado sem conta informa somente nome, sem reconhecimento persistente em partidas futuras. Acesso de uma hora por padrão, prorrogável pelo mestre; dez convidados por padrão. O limite máximo absoluto e a relação entre validade do link e acesso individual ainda estão abertos.
@@ -54,7 +58,7 @@ A unidade primária de coordenação é o mundo ativo, não a sessão. Operaçõ
 
 ## Pendências
 
-Schema definitivo, semântica operacional de múltiplas representações, propagação de modelos, momento de persistência, regras de unidades/distância, contrato de comandos/eventos, mecanismo técnico de autenticação e convite, permissões detalhadas, limites de recursos e expressões de dados, simultaneidade e reconexão.
+Schema definitivo, semântica operacional de múltiplas representações, propagação de modelos, momento de persistência, regras de unidades/distância, contrato de comandos/eventos, detalhamento dos fluxos de autenticação, convite e revogação, permissões detalhadas, limites de recursos e expressões de dados, simultaneidade e reconexão.
 
 ## Referência de modelagem de dados
 

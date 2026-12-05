@@ -116,3 +116,7 @@ Estas decisões complementam ACT-001 a ACT-003, CMB-004 e os acordos de autorida
 | VIS-015 | Disponibilizar marcações compartilhadas no tabuleiro, mantidas até remoção manual, sem expiração automática. |
 
 VIS-006 resolve a composição do HUD anteriormente aberta. Atributos disponíveis e sua modelagem, identificação de recursos para as barras, escopo de configuração das cores e visibilidade do HUD, detalhes visuais e permissões de criação/remoção de marcações, sua retenção entre sessões e modelagem física continuam abertos. Marcações espaciais não são necessariamente os marcadores de condição dos atores. Nenhuma tabela, migration, engine gráfica ou implementação é aprovada neste complemento.
+
+## Complemento conceitual de identidade e autenticação — 2026-12-05
+
+SEC-001 e SEC-002 aprovam conta global, vínculo permanente de jogador por mundo, acesso assíncrono autorizado e autenticação stateful. Preservam convidados temporários e autoridade contextual. Complementam DB-001, DB-002, DB-010, DB-011 e decisões ID anteriores. A revisão da baseline deve separar os ciclos de vida de identidade, autenticação, convites, vínculos, participação, associação de personagem e controle, sem homologar tabelas agora. Ver [decisões de segurança e lembrete de modelagem](../security-decisions.md).

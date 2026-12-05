@@ -22,7 +22,8 @@ Aether é uma plataforma de mestragem visual de RPG em tempo real. O mestre impo
 7. **Isolamento multi-tenant:** mestres compartilham infraestrutura de dados, mas não os dados privados uns dos outros. Acesso temporário não confere acesso administrativo ao mundo.
 8. **Simplicidade:** adicionar capacidades somente quando elas melhorarem a experiência; não exigir cadastro completo de regras para iniciar uma sessão.
 9. **Continuidade do mundo:** mundos contêm cenários; campanhas, cidades e regiões podem ser representadas por um ou mais cenários, sem entidades específicas. Sessões usam o mesmo estado do mundo, sem cópia de cenário. Posições e recursos correntes dos atores persistem entre partidas. O mestre salva a edição do cenário, recebe aviso de alterações não salvas e pode desfazer/refazer operações aplicáveis (Ctrl+Z/Ctrl+Y).
-10. **Comunicação e visibilidade:** névoa coletiva; chat público conforme autorização, sem mensagens privadas entre jogadores, com rolagens secretas do mestre e histórico persistente de acesso híbrido.
+10. **Identidade global e jogadores permanentes:** uma conta pode administrar seus mundos e integrar outros como jogador por convite de inscrição, sem acesso administrativo ao tenant alheio. Permitir consulta assíncrona de fichas e conteúdo previamente autorizado, sem interação oficial não autorizada. Associação permanente de personagem e delegação ativa são distintas; revogação do vínculo não exclui conta ou personagens. Convidados temporários continuam disponíveis.
+11. **Comunicação e visibilidade:** névoa coletiva; chat público conforme autorização, sem mensagens privadas entre jogadores, com rolagens secretas do mestre e histórico persistente de acesso híbrido.
 
 ## Limites iniciais
 
@@ -37,6 +38,8 @@ Go para backend; React como framework escolhido para a evolução do frontend, s
 A escolha inicial de armazenamento não aprova outras versões, bibliotecas, protocolos detalhados, fornecedores ou topologias.
 
 ## Segurança e qualidade
+
+SEC-001 e SEC-002, aprovadas em 2026-12-05, estabelecem identidade global, vínculos contextuais e autenticação stateful com PostgreSQL, tokens opacos, cookies seguros e Argon2id, sem JWT ou Redis inicialmente. Separar os ciclos de vida de autenticação, vínculo de tenant/mundo, participação e controle. Ver [decisões de segurança](architecture/security-decisions.md); revisão da modelagem ainda pendente.
 
 O servidor deve verificar tenant, sessão, permissões e autoridade sobre entidades. Informações ocultas do mestre não devem ser entregues indevidamente aos clientes. Estado oficial não pode depender da confiança no navegador. Endpoints públicos são observáveis; não depender de ocultação para autorização. Expor somente interfaces necessárias pelo reverse proxy, preservar segredos no servidor e restringir acesso direto ao backend e banco por rede privada, conforme FE-007. Preferir evolução incremental, validação de dados, testes de operações críticas, recuperação de sessão e proteção de credenciais.
 
