@@ -1,9 +1,9 @@
 # Aether — Referências para a engine do tabletop
 
 **Data:** 2026-12-05  
-**Estado:** referência de pesquisa aprovada. Renderizador, dependências e estratégias de integração em avaliação.
+**Estado:** referência de pesquisa aprovada; exploração geral encerrada em 2026-12-05. PixiJS e fronteiras da engine aprovados em FE-008 a FE-012; dependências específicas e validação experimental permanecem abertas.
 
-A [proposta final de composição da engine](engine-composition-proposal.md) consolida as recomendações, as alternativas e os critérios de validação para aprovação arquitetural.
+A [proposta final de composição da engine](engine-composition-proposal.md) consolida as recomendações, as alternativas e os critérios de validação que fundamentaram [FE-008 a FE-012](README.md#fe-008--pixijs-como-renderizador-inicial-do-tabletop). As hipóteses e comparações abaixo preservam o contexto histórico da pesquisa; não exigem um segundo adaptador nem novos ciclos exploratórios antes do desenvolvimento.
 
 ## Objetivo
 

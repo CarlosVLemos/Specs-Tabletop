@@ -1,6 +1,6 @@
 # Frontend — visão inicial
 
-**Estado:** direção visual e funcional acordada em alto nível; migração para React aprovada em 2026-12-03 e React + Vite como base aprovados em 2026-12-05; TypeScript, Docker, SPA modular e Domain-Based + Layered confirmados em 2026-12-05; React Router, Zustand, TanStack Query e camada de comunicação centralizada confirmados em 2026-12-05; sem especificações de componentes ou plano de refatoração.
+**Estado:** direção visual e funcional acordada em alto nível; migração para React aprovada em 2026-12-03 e React + Vite como base aprovados em 2026-12-05; TypeScript, Docker, SPA modular e Domain-Based + Layered confirmados em 2026-12-05; React Router, Zustand, TanStack Query e camada de comunicação centralizada confirmados em 2026-12-05; PixiJS e composição da engine, ferramentas, sistema espacial e histórico inicial aprovados em 2026-12-05 (FE-008 a FE-012); sem especificações de componentes ou plano de refatoração.
 
 ## Experiência central
 
@@ -80,16 +80,16 @@ Preferir reaproveitamento seletivo de comportamentos, algoritmos e aprendizados,
 | Estado remoto | TanStack Query, aprovado em FE-006 |
 | Componentes e estilo | Radix UI, Tailwind CSS, CSS próprio e design tokens |
 | Renderização 3D | Three.js, React Three Fiber e Drei |
-| Renderização do tabletop | Three.js em projeção ortográfica ou PixiJS; avaliar por protótipos |
+| Renderização do tabletop | PixiJS aprovado como escolha inicial em FE-008; Three.js alternativa condicionada |
 | Testes | Vitest e Playwright como candidatos |
 
-As decisões FE-005 e FE-006 aprovam as bibliotecas de navegação e estado indicadas acima. As demais bibliotecas, versões e engine gráfica específica continuam em avaliação. A [IDEA-001](../ideas.md#idea-001--área-de-personagens-e-entrada-imersiva-no-mundo) permanece uma ideia de produto, não requisito de MVP.
+As decisões FE-005 e FE-006 aprovam as bibliotecas de navegação e estado indicadas acima. PixiJS foi escolhido em FE-008; demais bibliotecas e versões continuam em avaliação. A [IDEA-001](../ideas.md#idea-001--área-de-personagens-e-entrada-imersiva-no-mundo) permanece uma ideia de produto, não requisito de MVP.
 
 ### Diretriz de arquitetura e custos aceitos
 
 React deve atuar como camada de interface, não aprisionar o núcleo do domínio. Conforme a diretriz aprovada em FE-004, preservar em TypeScript independente do framework, quando viável, geometria, transformações espaciais, comandos, histórico reversível e contratos de domínio. Manter atualizações de alta frequência da câmera, partículas e renderização fora do estado reativo global quando possível. O servidor continua autoridade sobre estado compartilhado e permissões.
 
-O responsável aceita a perda de reaproveitamento direto de componentes Vue, a reconstrução de partes do frontend, a curva de aprendizado, a responsabilidade adicional por renderizações/efeitos e a manutenção de componentes visuais próprios. A estratégia de transição, escolha do renderizador, bibliotecas complementares, métricas e testes seguem abertas.
+O responsável aceita a perda de reaproveitamento direto de componentes Vue, a reconstrução de partes do frontend, a curva de aprendizado, a responsabilidade adicional por renderizações/efeitos e a manutenção de componentes visuais próprios. A escolha inicial do renderizador foi consolidada em FE-008; estratégia de transição, bibliotecas complementares, métricas e testes seguem abertas.
 
 ## FE-002 — React + Vite como base do frontend
 
@@ -102,9 +102,9 @@ A aplicação é predominantemente interativa no navegador, com backend Go indep
 
 A direção de implantação, confirmada em FE-003, é um frontend SPA compilado em arquivos estáticos e servido em container Docker na VPS. Node.js pode ser usado no build sem permanecer no runtime de produção. Servidor de arquivos (por exemplo, Nginx), fallback de rotas, proxy, imagens base, Dockerfile e orquestração definitiva serão detalhados posteriormente. A decisão não autoriza provisionamento.
 
-Bibliotecas e frameworks complementares podem ser adotados conforme problemas concretos, sem impor um framework full-stack. A organização por domínio e camadas foi aprovada em FE-004; navegação, estado e camada de comunicação foram posteriormente aprovados em FE-005 a FE-007. Organização física, bibliotecas de transporte, componentes, renderizador e testes continuam em avaliação. A preferência por agrupamento de páginas inspirado nos Route Groups do Next.js foi preservada em FE-005, sem impor estrutura física definitiva.
+Bibliotecas e frameworks complementares podem ser adotados conforme problemas concretos, sem impor um framework full-stack. A organização por domínio e camadas foi aprovada em FE-004; navegação, estado e camada de comunicação foram posteriormente aprovados em FE-005 a FE-007. Organização física, bibliotecas de transporte, componentes e testes continuam em avaliação; renderizador inicial definido em FE-008. A preferência por agrupamento de páginas inspirado nos Route Groups do Next.js foi preservada em FE-005, sem impor estrutura física definitiva.
 
-A separação entre página/interface, núcleo do tabletop e renderização permanece diretriz de arquitetura: não concentrar algoritmos de movimentação, renderização e combate na página do tabuleiro. O backend mantém a autoridade sobre regras e estado compartilhado. A separação foi consolidada em FE-004; seu desenho detalhado permanece em aberto.
+A separação entre página/interface, núcleo do tabletop e renderização permanece diretriz de arquitetura: não concentrar algoritmos de movimentação, renderização e combate na página do tabuleiro. O backend mantém a autoridade sobre regras e estado compartilhado. A separação foi consolidada em FE-004 e aprofundada em FE-008 a FE-012; contratos concretos permanecem abertos.
 
 Next.js não foi descartado por impossibilidade de uso com Docker; seu modo standalone e exportação estática são alternativas existentes. A escolha é contextual, evitando recursos de servidor e complexidade operacional que não se justificam inicialmente no Aether.
 
@@ -153,7 +153,7 @@ src/
 └── main.tsx
 ```
 
-Fronteiras concretas, direção detalhada de dependências, contratos entre camadas, renderizador e componentização permanecem em estudo. Navegação, gerenciamento de estado e comunicação foram consolidados em FE-005 a FE-007. Não há autorização de implementação.
+Fronteiras da engine, direção de dependências e renderizador inicial foram aprofundados em FE-008 a FE-012; contratos concretos e componentização permanecem em estudo. Navegação, gerenciamento de estado e comunicação foram consolidados em FE-005 a FE-007. Não há autorização de implementação.
 
 ## FE-005 — Navegação explícita com React Router
 
@@ -196,9 +196,62 @@ Encapsular chamadas não é ocultá-las: URLs e operações executadas no navega
 
 Segurança deve permanecer efetiva mesmo quando todos os endpoints públicos forem conhecidos: validar autenticação, tenant, sessão, permissões e autoridade a cada operação, inclusive mensagens WebSocket; filtrar dados ocultos antes do envio; manter segredos exclusivamente no servidor; prever rate limiting, proteção contra XSS e CSRF conforme o mecanismo de sessão, limites de consultas GraphQL e controle de acesso a recursos. Cookies HttpOnly são uma possibilidade quando aplicáveis, não uma decisão definitiva de autenticação. Definir posteriormente topologia, política de exposição, TLS, credenciais, CORS, limites, mecanismos de sessão e testes de segurança. Nenhum ambiente foi provisionado e nenhuma garantia de segurança foi validada.
 
+## FE-008 — PixiJS como renderizador inicial do tabletop
+
+**Data:** 2026-12-05  
+**Estado:** aprovado pelo responsável; implementação ainda não autorizada.
+
+Adotar PixiJS como renderizador principal inicial do tabuleiro, com um único adaptador gráfico em produção no primeiro corte. A escolha privilegia a composição 2D, sprites, máscaras, camadas e referências reutilizáveis identificadas em Tableloom e Atlas VTT. Não representa superioridade de desempenho comprovada. Three.js permanece alternativa de revisão caso um requisito concreto de profundidade ou uma limitação essencial do Pixi justifique a mudança; poderá atender experiências 3D independentes, carregadas sob demanda quando entrarem no escopo. Não construir dois adaptadores antecipadamente nem introduzir outra engine no mesmo tabuleiro sem necessidade demonstrada. Pixi Viewport é candidato condicionado à compatibilidade e aos testes de interação. Versões, API gráfica efetiva e desempenho em dispositivos-alvo permanecem por validar.
+
+## FE-009 — Composição e independência da Aether Engine
+
+**Data:** 2026-12-05  
+**Estado:** aprovado pelo responsável; implementação ainda não autorizada.
+
+Construir uma engine especializada em edição, apresentação e interação de cenários RPG, não uma engine gráfica universal. Preservar FE-004: núcleo TypeScript independente de React, Zustand, PixiJS, Three.js e transporte, com documento lógico, IDs, coordenadas, geometria, grade e operações reversíveis aplicáveis. A sessão do editor coordena ferramentas, seleção, rascunho, histórico e operações de aplicação; React monta a experiência e observa apenas o estado necessário à interface. Uma projeção visual derivada alimenta o adaptador gráfico, sem instâncias de Sprite, Container ou Object3D no documento persistido. Recursos gráficos, partículas e atualizações por quadro pertencem ao runtime. A API Facade mantém a fronteira de comunicação e o Go permanece autoridade oficial.
+
+Incorporar capacidades externas por bibliotecas especializadas, adaptação de trechos compatíveis ou reprodução de técnicas, com pontos internos explícitos e revisão de procedência, licenças, avisos e dependências. Não aprovar automaticamente todos os candidatos da pesquisa, nem criar framework próprio, abstração gráfica universal ou API pública de plugins. Contratos, nomes físicos e granularidade dos módulos são evolutivos; não exigir classes ou interfaces artificiais.
+
+## FE-010 — Tool Registry, Tool Manager e ciclo de interação
+
+**Data:** 2026-12-05  
+**Estado:** aprovado pelo responsável; implementação ainda não autorizada.
+
+Adotar registro explícito de ferramentas e gerenciador por viewport para seleção da ferramenta ativa, ativação/desativação, distribuição de input, captura e cancelamento de gestos. Manter um gesto de edição capturado por vez, identificar seu ponteiro e normalizar mouse, caneta e toque; atalhos respeitam foco e campos de texto. Cancelar e limpar prévia em Escape, perda de captura, troca de ferramenta ou cenário e desmontagem. A política inicial de cancelar a edição em prévia ao iniciar pinça com segundo dedo é candidata a validação. A confirmação usa a amostra final do gesto, independentemente de prévia pendente.
+
+Ferramentas contínuas produzem prévia e intenção ao concluir; ações instantâneas podem compartilhar operações de aplicação entre botão e atalho sem implementar ciclo de gesto. Contextos estreitos fornecem coordenadas, consultas de seleção, prévia e despacho de intenção; ferramentas não dependem diretamente de URLs ou objetos gráficos. Separar prioridade de interação da ordem de desenho e da visibilidade autorizada. Definir precedência explícita e testável para alças, tokens, objetos e demais elementos conforme ferramenta ativa. A adição de ferramenta não deve exigir alterações desnecessárias no núcleo ou na página do tabuleiro. Contratos TypeScript da pesquisa são exemplos candidatos, não APIs congeladas.
+
+## FE-011 — Sistema espacial, composição gráfica e gerenciamento de recursos
+
+**Data:** 2026-12-05  
+**Estado:** aprovado pelo responsável; implementação ainda não autorizada.
+
+Distinguir coordenadas de tela (pixels CSS), mundo (unidades contínuas) e grade (índices derivados). Zoom e densidade de pixels não alteram escala em metros. Preservar câmera superior individual, zoom e pan, calibração de mapa importado, origem e espaçamento de grade, escala independente e snap quando solicitado. Começar com seleção geométrica simples; indexação espacial e detecção automática de grade dependem de necessidade observada. Alças podem manter tamanho visual constante em tela. Regras de movimento e distância oficiais permanecem no Go.
+
+Organizar a projeção em mapa base, grade, salas e zonas, objetos e tokens, efeitos ancorados, névoa coletiva, marcadores, ferramentas e efeitos ambientais, com interface React em espaço de tela. Ordem de desenho, prioridade de interação e visibilidade autorizada são políticas distintas; a ordem específica depende da visão e do efeito. Não enviar dados, eventos ou referências de assets privados a participantes não autorizados. Máscara gráfica não é barreira de segurança: pixels de uma imagem integral entregue ao cliente permanecem acessíveis. A política definitiva de entrega de imagens com conteúdo secreto fica aberta.
+
+Manter recursos gráficos associados a IDs, compartilhar texturas quando apropriado dentro do escopo de acesso e liberar referências, listeners, efeitos e carregamentos obsoletos na troca de cenário. Impedir que carregamentos tardios contaminem outra montagem. Renderizar sob demanda por invalidação quando a cena está estática e continuamente enquanto animações ou efeitos exigirem, agrupando atualizações por quadro. Medir atividade em repouso, frame time, memória, troca de cenário e toque em dispositivos-alvo; não presumir consumo zero.
+
+A primeira fatia pode usar névoa retangular com máscara derivada, régua local e efeito de chuva para validação. Isso não reduz o escopo funcional já aprovado. Polygon Clipping, RBush, efeitos avançados e outras dependências ficam condicionados a necessidade concreta; iluminação por obstáculos e visão individual não são promovidas a requisitos. Representação persistente da névoa, detalhes das camadas, recursos e métricas permanecem por validar.
+
+## FE-012 — Comandos, prévias e histórico de edição
+
+**Data:** 2026-12-05  
+**Estado:** aprovado pelo responsável; implementação ainda não autorizada.
+
+Separar gesto transitório, prévia local, intenção tipada e operação confirmada. Não gravar cada movimento do ponteiro como operação oficial. Cancelamento descarta prévia sem entrada de histórico; conclusão de gesto de edição pode agrupar alterações reversíveis em uma única entrada. Ações locais e compartilhadas seguem fronteiras distintas. Manter rascunho e histórico local por cenário, separados do estado confirmado e do cenário apresentado; preservar salvamento manual, aviso de alterações não salvas e apresentação explícita.
+
+No primeiro incremento, Ctrl+Z/Ctrl+Y cobre edições ainda não salvas do rascunho, com inversas ou valores anteriores necessários e invalidação do redo após nova edição. Essa limitação é inicial, não regra definitiva de produto: alcance após salvar, duração do histórico e undo publicado permanecem abertos. Não confundir salvar com apresentar. Se adotada reversão publicada, será nova operação autorizada, atômica, com verificação de conflito sobre o dado afetado e retry idempotente, sem restaurar snapshots que apaguem mudanças independentes.
+
+Operações ao vivo exigem validação do Go e reconciliação com estado autorizado; rejeição descarta prévia pendente e conserva estado confirmado. Alterar posição não deve sobrescrever HP. Versão esperada do cenário no save é estratégia candidata; granularidade de versões, IDs de operação, conflitos, ordenação, retries, reconexão e momento de persistência das ações ao vivo serão detalhados na discussão de sincronização e consistência. Não introduzir Event Sourcing global ou CQRS completo.
+
+### Referências e encerramento da pesquisa
+
+A [pesquisa da engine](engine-research.md) e a [proposta final de composição](engine-composition-proposal.md) fundamentam FE-008 a FE-012. A exploração geral da engine está encerrada; novas investigações devem responder a problemas concretos de implementação. A sequência sugerida (mapa, grade, câmera, seleção; régua, arraste e undo local; névoa e confirmação autorizada; efeito de referência) orienta validação incremental, não constitui plano formal nem autorização de implementação. Não houve benchmark ou instalação de dependências.
+
 ## Pendências
 
-Motor gráfico final, design tokens, organização exata dos painéis de posição inicialmente fixa, permissões e ciclo de vida das marcações, resolução mínima, acessibilidade, componentes e stores definitivos, estratégia de testes, persistência local e comportamento de reconexão. Nenhuma implementação foi autorizada.
+Versões e validação experimental do renderizador, dependências complementares, representação persistente da névoa, entrega de imagens privadas, alcance do histórico após salvar, sincronização e consistência, design tokens, organização exata dos painéis de posição inicialmente fixa, permissões e ciclo de vida das marcações, resolução mínima, acessibilidade, componentes e stores definitivos, estratégia de testes, persistência local e comportamento de reconexão. Nenhuma implementação foi autorizada.
 
 ## Referência de dados e integração
 

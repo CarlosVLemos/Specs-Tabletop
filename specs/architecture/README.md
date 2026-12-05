@@ -78,3 +78,5 @@ Go é a linguagem escolhida pelo responsável. Monólito modular e organização
 ## Arquitetura de dados
 
 A [baseline de banco 0.1](database/README.md) registra a modelagem revisada: definições e instâncias de atores, objetos com referência opcional à instância (sem tabela dedicada de tokens), recursos genéricos e assets reutilizáveis. Os diagramas acima são conceituais; o dicionário de dados revisado é a referência para nomes de tabelas candidatos.
+
+Em 2026-12-05, FE-008 a FE-012 consolidaram PixiJS como renderizador inicial, engine TypeScript independente, projeção visual, registro e gerenciador de ferramentas, sistema espacial, recursos gráficos, prévias e histórico local por rascunho. O Go mantém a autoridade sobre operações compartilhadas e entrega autorizada; a máscara de névoa não substitui restrição de acesso. Undo publicado, representação persistente da névoa e detalhes de sincronização permanecem abertos. Ver [decisões do frontend](../frontend/README.md#fe-008--pixijs-como-renderizador-inicial-do-tabletop). A exploração da engine está encerrada, sem autorização de implementação.

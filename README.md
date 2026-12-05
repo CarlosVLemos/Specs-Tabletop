@@ -19,6 +19,8 @@ O objetivo desta base é preservar a visão do produto, os acordos atuais e as h
 - [Backend](specs/backend/README.md) — capacidades, dados e sincronização.
 - [Frontend](specs/frontend/README.md) — experiência do mestre e do jogador, editor, renderização e decisões de [migração para React](specs/frontend/README.md#fe-001--migração-para-react) e [React + Vite](specs/frontend/README.md#fe-002--react--vite-como-base-do-frontend), [TypeScript, Docker e SPA modular](specs/frontend/README.md#fe-003--typescript-docker-e-spa-modular) e [Domain-Based + Layered](specs/frontend/README.md#fe-004--domain-based--layered); [navegação explícita](specs/frontend/README.md#fe-005--navegação-explícita-com-react-router), [gerenciamento de estado](specs/frontend/README.md#fe-006--gerenciamento-de-estado-por-responsabilidade) e [camada de comunicação](specs/frontend/README.md#fe-007--api-client-layer-fachada-e-fronteira-pública).
 
+  - [Engine do tabletop](specs/frontend/README.md#fe-008--pixijs-como-renderizador-inicial-do-tabletop) — FE-008 a FE-012 aprovadas em 2026-12-05: PixiJS, composição, ferramentas, sistema espacial e histórico inicial. [Pesquisa](specs/frontend/engine-research.md) e [proposta técnica](specs/frontend/engine-composition-proposal.md) preservadas como referências.
+
 ## Evolução futura
 
 Cada área poderá receber diretórios de funcionalidades, quando o responsável decidir iniciar a especificação formal:

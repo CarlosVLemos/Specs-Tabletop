@@ -1,6 +1,6 @@
 # Aether — Proposta final de composição da engine
 
-**Estado:** proposta para aprovação arquitetural. A análise foi estática, incluindo código e testes existentes. Desempenho e integração aguardam validação experimental.
+**Estado:** referência técnica consolidada; fronteiras aprovadas em [FE-008 a FE-012](README.md#fe-008--pixijs-como-renderizador-inicial-do-tabletop) em 2026-12-05. A análise foi estática, incluindo código e testes existentes. Desempenho e integração aguardam validação experimental. Os contratos e estruturas abaixo são candidatos, não especificações congeladas. O histórico restrito a alterações não salvas e a névoa retangular são limites do primeiro incremento, não regras definitivas do produto. As decisões registradas no README prevalecem.
 
 A recomendação é começar com **PixiJS no tabuleiro e um núcleo TypeScript independente**, mantendo um único adaptador gráfico no primeiro corte. Three.js é alternativa para o tabuleiro se um efeito que dependa de profundidade justificar a troca ou se Pixi falhar em um critério essencial por limitação do renderizador. Uma experiência 3D independente pode carregar Three sob demanda quando entrar no escopo. A [pesquisa da engine](engine-research.md) reúne as evidências. As fronteiras respeitam as [decisões do frontend](README.md) e [os ADRs do backend](../architecture/backend-decisions.md).
 
