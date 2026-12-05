@@ -4,7 +4,7 @@
 
 ## Responsabilidades
 
-Go é a linguagem escolhida pelo responsável; monólito modular e organização Hexagonal + Vertical Slice foram aprovados em 2026-12-04 (ver [decisões arquiteturais](../architecture/backend-decisions.md)). Detalhes de organização, composição de componentes, repositories e interfaces externas ainda estão em estudo (ver [registro da discussão arquitetural](../architecture/backend-design-discussion.md)). Identidade/tenancy, mundos, cenários, assets, personagens, habilidades, combate, sessões, chat/dados e distribuição em tempo real são fronteiras conceituais, não serviços independentes.
+Go é a linguagem escolhida pelo responsável; monólito modular e organização Hexagonal + Vertical Slice foram aprovados em 2026-12-04 (ver [decisões arquiteturais](../architecture/backend-decisions.md)). A comunicação externa (REST, GraphQL e WebSocket) e interna (chamadas diretas, Event-Driven e Pub/Sub interno) foi aprovada em 2026-12-05. Detalhes de organização, composição de componentes, repositories e contratos de comunicação ainda estão em estudo (ver [registro da discussão arquitetural](../architecture/backend-design-discussion.md)). Identidade/tenancy, mundos, cenários, assets, personagens, habilidades, combate, sessões, chat/dados e distribuição em tempo real são fronteiras conceituais, não serviços independentes.
 
 ### Mundos e cenários
 
@@ -46,7 +46,7 @@ Sessões temporárias controladas pelo mestre:
 
 ## Sincronização e consistência — proposta
 
-REST para operações convencionais e WebSocket para comandos e atualizações compartilhadas. Exemplos conceituais: `PresentScene`, `TransferCharacter`, `MoveEntity`, `AdjustResource`, `ActivateAbility`, `ChangeVisibility`; eventos confirmados como `ScenePresented`, `EntityMoved`, `DiceRolled`, `ResourceChanged`.
+REST principalmente para operações convencionais, GraphQL para consultas personalizadas e relacionais, e WebSocket para interação e sincronização em tempo real. Os adaptadores reutilizam casos de uso. Chamadas diretas executam operações que exigem resultado; Pub/Sub interno distribui eventos confirmados. A divisão exata das operações, os contratos e o mecanismo de entrega ainda estão em estudo. Exemplos conceituais: `PresentScene`, `TransferCharacter`, `MoveEntity`, `AdjustResource`, `ActivateAbility`, `ChangeVisibility`; eventos confirmados como `ScenePresented`, `EntityMoved`, `DiceRolled`, `ResourceChanged`.
 
 Uma ativação com custo e rolagem deve ser consistente; reenvios não devem descontar duas vezes. O backend valida tenant, sessão, autoridade e restrições operacionais antes de publicar o resultado aos destinatários autorizados. Não interpreta a narrativa.
 

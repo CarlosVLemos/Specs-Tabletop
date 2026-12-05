@@ -53,11 +53,11 @@ Distinguir localização do personagem, cenário em edição e cenário apresent
 
 Cada participante controla sua visualização local, sem centralização forçada pelo mestre e sem rotação livre em 360 graus. Marcações de tabuleiro são compartilhadas e mantidas até remoção manual, não simples presença transitória; autorização e escopo de persistência entre sessões ainda abertos. A duração da conexão não define a duração dos dados. O fim do acesso não reinicializa o mundo. Posições e recursos correntes persistem entre partidas; não há separação entre cenário original e cenário em partida. A edição do cenário exige salvamento pelo mestre e aviso de alterações não salvas. Operações aplicáveis do mestre são registradas para desfazer/refazer (Ctrl+Z/Ctrl+Y). O momento de persistência das ações ao vivo, a abrangência e duração do histórico e o tratamento de alterações concorrentes permanecem abertos. O histórico do chat é persistente, com acesso híbrido: mestre acessa histórico autorizado do mundo; convidados acessam o contexto atual. Rolagens secretas do mestre não são entregues aos jogadores; mensagens privadas entre jogadores ficam fora do escopo.
 
-## Integração proposta
+## Integração conceitual
 
 ```mermaid
 flowchart LR
-  UI[Frontend React] <-->|REST / WebSocket| API[Backend Go]
+  UI[Frontend React] <-->|REST / GraphQL / WebSocket| API[Backend Go]
   API --> Domain[Domínios modulares]
   Domain --> DB[(PostgreSQL)]
   Domain --> Assets[Armazenamento de recursos]
@@ -65,13 +65,13 @@ flowchart LR
   Events --> API
 ```
 
-O servidor é autoridade sobre o estado compartilhado e permissões; o cliente executa renderização, animações e interações locais. Ações de edição devem poder ser reutilizadas antes e durante a sessão. Comandos expressam intenção; eventos representam alterações confirmadas. Monólito modular é a estrutura aprovada; comunicação orientada a eventos e os transportes do diagrama continuam propostas, não decisões de Event Sourcing ou de protocolos.
+O servidor é autoridade sobre o estado compartilhado e permissões; o cliente executa renderização, animações e interações locais. Ações de edição devem poder ser reutilizadas antes e durante a sessão. Comandos expressam intenção; eventos representam alterações confirmadas. Monólito modular é a estrutura aprovada. REST, GraphQL e WebSocket são as interfaces externas aprovadas. Internamente, combinar chamadas diretas para execução e eventos confirmados distribuídos por Pub/Sub no processo Go. O desenho é conceitual; não implica Event Sourcing nem define contratos ou garantias de entrega.
 
 A escolha de React substitui a direção anterior de Vue para evolução do frontend (ver [FE-001](../frontend/README.md#fe-001--migração-para-react)). Como diretriz arquitetural proposta, manter geometria, transformações espaciais, comandos, histórico e contratos de domínio independentes do framework de interface quando viável. O backend permanece autoridade sobre o estado compartilhado.
 
 ## Discussão arquitetural do backend
 
-Go é a linguagem escolhida pelo responsável. Monólito modular e organização Hexagonal + Vertical Slice foram aprovados em 2026-12-04; ver [decisões arquiteturais](backend-decisions.md). Comunicação, concorrência e detalhes de organização permanecem em estudo. Ver [registro da discussão](backend-design-discussion.md) para organização vertical, componentes reutilizáveis, interfaces centralizadas e critérios de compreensão local e colaboração com agentes.
+Go é a linguagem escolhida pelo responsável. Monólito modular e organização Hexagonal + Vertical Slice foram aprovados em 2026-12-04; ver [decisões arquiteturais](backend-decisions.md). A comunicação interna e externa foi aprovada em 2026-12-05 (ADR-003 e ADR-004). Concorrência, domínio e estado e detalhes de organização e comunicação permanecem em estudo. Ver [registro da discussão](backend-design-discussion.md) para organização vertical, componentes reutilizáveis, interfaces centralizadas e critérios de compreensão local e colaboração com agentes.
 
 ## Arquitetura de dados
 

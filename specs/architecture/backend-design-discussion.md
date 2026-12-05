@@ -1,7 +1,7 @@
 # Backend — registro de discussão arquitetural
 
 **Data:** 2026-12-03  
-**Estado:** registro histórico e discussão em evolução; as decisões aprovadas em 2026-12-04 estão em [decisões arquiteturais](backend-decisions.md). Não é desenho definitivo, especificação executável ou autorização de implementação.
+**Estado:** registro histórico e discussão em evolução; as decisões aprovadas em 2026-12-04 e 2026-12-05 estão em [decisões arquiteturais](backend-decisions.md). Não é desenho definitivo, especificação executável ou autorização de implementação.
 
 ## 1. Contexto e objetivo
 
@@ -17,7 +17,8 @@ Separar quatro dimensões de decisão: estrutura/deploy, organização interna e
 | Go nativo / Standard Library First | Proposta em estudo | Priorizar biblioteca padrão, sem framework web abrangente nem ORM inicialmente; bibliotecas especializadas são admissíveis. |
 | Monólito modular | Aprovado em 2026-12-04 | Uma unidade de implantação com fronteiras modulares; ver ADR-001. |
 | Registro central de interfaces externas | Preferência expressa | Um ponto de referência análogo ao api.php do Laravel, com áreas distintas por interface; centralizar a exposição e composição, não a implementação das funcionalidades. |
-| REST e GraphQL | Preferência organizacional, adoção a avaliar | GraphQL como alternativa complementar, não substituição de REST. Separar as áreas, caso ambas sejam utilizadas; definir quando cada uma traz vantagem. |
+| REST, GraphQL e WebSocket | Aprovados em 2026-12-05 | Interfaces complementares; ver ADR-003. Contratos e divisão exata das operações em aberto. |
+| Comunicação interna híbrida | Aprovada em 2026-12-05 | Chamadas diretas para execução; Event-Driven e Pub/Sub no processo para distribuição de fatos confirmados; ver ADR-004. |
 | Repositories | Preferência expressa | Organizar o acesso a dados com repositories. Escopo, contratos, localização e granularidade ainda não definidos. |
 | Organização Hexagonal + Vertical Slice | Aprovada em 2026-12-04 | Organizar por funcionalidades e preservar independência das regras em relação à infraestrutura; começar simples, ver ADR-002. |
 | Componentes reutilizáveis de backend | Preferência em elaboração | Composição de comportamentos parametrizados, inspirada em componentes Vue; mecanismos reutilizáveis recebem regras, funções e parâmetros do consumidor. |
@@ -39,15 +40,15 @@ A biblioteca padrão de Go (net/http, ServeMux, context, encoding/json, sync, lo
 
 ## 4. Exposição e distribuição de comunicação
 
-O responsável deseja conseguir localizar as capacidades expostas ao frontend sem pesquisar cada módulo. Um registro central ou índice por interface pode cumprir papel equivalente ao api.php, delegando a implementação aos casos de uso. Separar REST, GraphQL e, quando aplicável, comunicação WebSocket. Se o registro crescer, pode agregar registros menores, mantendo descoberta previsível.
+O responsável deseja conseguir localizar as capacidades expostas ao frontend sem pesquisar cada módulo. Um registro central ou índice por interface pode cumprir papel equivalente ao api.php, delegando a implementação aos casos de uso. Separar os registros de REST, GraphQL e WebSocket, interfaces aprovadas em 2026-12-05. Se o registro crescer, pode agregar registros menores, mantendo descoberta previsível.
 
 - REST: contratos orientados a recursos; consultas e operações convencionais de formato previsível.
 - GraphQL: consultas de campos e relacionamentos disponibilizados e autorizados pelo backend, com queries, mutations e subscriptions. Não é uma tecnologia de banco de dados. Pode complementar REST quando diferentes telas precisarem de projeções distintas; custo de resolução, autorização, limites de consulta e cache precisam ser avaliados.
 - RPC: chamadas de operações remotas, por exemplo JSON-RPC, gRPC ou Connect RPC. Estudar contratos tipados, clientes Go/TypeScript e restrições de navegador; não é requisito aprovado.
-- WebSocket: canal bidirecional para ações e atualizações de estado; direção conceitual já existente. SSE com comandos HTTP, polling/long polling e WebTransport também foram discutidos como alternativas, sem adoção.
+- WebSocket: canal bidirecional para ações e atualizações de estado; adotado em 2026-12-05. SSE com comandos HTTP, polling/long polling e WebTransport também foram discutidos como alternativas, sem adoção.
 - Adaptadores distintos podem reutilizar os mesmos casos de uso, sem duplicar regras, permissões ou efeitos.
 
-Exemplo didático: HUD, ficha e galeria podem solicitar projeções diferentes via GraphQL; REST com endpoints especializados também pode ser igualmente adequado. Nenhum endpoint, schema GraphQL, protocolo de mensagens ou divisão de operações por transporte está aprovado nesta revisão. O servidor sempre filtra dados e eventos por tenant, sessão, autoridade e visibilidade.
+Exemplo didático: HUD, ficha e galeria podem solicitar projeções diferentes via GraphQL; REST com endpoints especializados também pode ser igualmente adequado. A divisão geral por responsabilidades foi aprovada em 2026-12-05 (ADR-003); nenhum endpoint, schema GraphQL, protocolo de mensagens ou divisão exata de operações por transporte está aprovado. O servidor sempre filtra dados e eventos por tenant, sessão, autoridade e visibilidade.
 
 ## 5. Composição de componentes — ideia do responsável
 
@@ -85,7 +86,7 @@ cmd/server/
 internal/
   transport/
     rest/
-    graphql/          # caso adotado
+    graphql/
     websocket/
   modules/
     actor/
@@ -114,8 +115,8 @@ Experimento proposto, ainda não autorizado para execução: prototipar funciona
 2. Como detalhar a organização Hexagonal + Vertical Slice aprovada, sem complexidade prematura?
 3. Quais mecanismos podem ser compartilhados sem ocultar regras? Onde ficam os componentes e repositories e como impor dependências?
 4. Go nativo sem framework/ORM será a escolha? Quais bibliotecas especializadas são justificadas?
-5. REST, GraphQL, RPC e WebSocket: quais casos merecem cada interface, e como preservar contratos e autorização comuns?
-6. Onde usar chamadas diretas ou eventos? Como garantir concorrência, ordenação, idempotência, reconexão, transações e recuperação?
+5. Como detalhar contratos e divisão de operações entre REST, GraphQL e WebSocket, preservando autorização comum? RPC e SSE não são requisitos iniciais.
+6. Como implementar a comunicação híbrida aprovada e garantir concorrência, ordenação, idempotência, reconexão, transações e recuperação?
 7. Como tratar estado persistente, estado de sessão, Undo/Redo e possíveis runtimes concorrentes? CQRS ou Event Sourcing seriam úteis em pontos específicos?
 8. Como avaliar compreensão local e custo de agentes sem sacrificar segurança, desempenho ou manutenção?
 

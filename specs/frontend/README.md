@@ -97,6 +97,8 @@ Motor gráfico final, design tokens, organização exata dos painéis de posiç�
 
 ## Referência de dados e integração
 
+As interfaces externas aprovadas em 2026-12-05 são REST, GraphQL e WebSocket, conforme [ADR-003](../architecture/backend-decisions.md). A distribuição inicial privilegia operações convencionais em REST, consultas personalizadas e relacionais em GraphQL e interação/sincronização em tempo real em WebSocket. Contratos, clientes e divisão exata das operações permanecem abertos.
+
 A [baseline de banco 0.1](../architecture/database/README.md) separa assets, objetos espaciais, definições reutilizáveis e instâncias de atores. O token é uma representação visual de uma instância; o mestre pode escolher a quantidade a inserir a partir de um modelo. A cor opcional dos recursos serve apenas à apresentação. A estrutura do banco não define diretamente os contratos de API.
 
 ## Entrega de recursos visuais
