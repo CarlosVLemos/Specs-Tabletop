@@ -78,3 +78,8 @@ Aprovado em 2026-12-06: DB-025, SEC-018, FE-020. Cenários hierárquicos, mapa o
 ## Recorte 006 — Fundação da Aether Engine
 
 Aprovado em 2026-12-06: DB-026, SEC-019, SYNC-007 e FE-021. Estúdio privado, PixiJS, camadas/objetos, clipboard, undo/redo e salvamento incremental idempotente via REST. 41 tabelas candidatas preservadas; 13 previstas fisicamente até 006 incluindo recibos. Ver [dados](specs/architecture/database/decisions.md), [sincronização](specs/architecture/sync-decisions.md), [frontend](specs/frontend/README.md). Sem autorização de implementação.
+
+
+## Revisão de auditoria — armazenamento e integridade
+
+Publicação aprovada em 2026-12-06: INF-007, DB-027, SYNC-008, SEC-020 e convenção de locks em [consistência](specs/architecture/database/consistency.md). Resolve documentalmente AUD-001/002/003/004/009/012/015; validações experimentais e execução permanecem pendentes. 41 tabelas candidatas, 13 físicas previstas até 006, sem novo serviço. Dois GET de consulta de tentativa (mundo e galeria) refinam a proposta de um único GET para preservar isolamento contextual.

@@ -75,3 +75,27 @@ PostgreSQL e bucket não compartilham transação: reservar asset/associação p
 ## INF-006 — Biblioteca reutilizável (2026-12-06)
 
 Aprovado para 004. Reutilizar bucket privado e adaptador, validação e ciclo pending/ready/failed/deleting de INF-005, sem duplicar infraestrutura. Upload individual por request multipart; seleção múltipla coordenada pelo cliente com concorrência limitada e resultado por arquivo, sem atomicidade de lote. Não substituir bytes/chave de asset existente; novo upload cria novo ID e chave; renomear, mover e categorizar alteram somente metadados. Não deduplicar automaticamente por hash. Arquivar preserva arquivo e referências, excluir apenas sem referências e com cleanup durável; excluir mundo preserva galeria. Sem quota acumulada/comercial aprovada, limites técnicos individuais, dimensões, concorrência, capacidade global e TTL definidos antes de habilitação. Reusar entrega privada assinada e cache efêmero autorizado; sem thumbnails persistentes, processamento avançado ou serviço novo obrigatório nesta entrega. Avaliar consumo de bytes e egress.
+
+
+## INF-007 — Revisão operacional de armazenamento (2026-12-06)
+
+Aprovada para publicação documental, não implementação. Resolve AUD-001/002/003/004/009/012/015 em conjunto com DB-027, SEC-020 e SYNC-008. Supabase privado Free, sem contratação, quota comercial ou nova tabela. Valores iniciais candidatos, configuráveis e sujeitos à validação real antes de habilitar:
+
+| Parâmetro | Candidato |
+|---|---|
+| Capa PNG/JPEG/WebP | 5 MiB |
+| Galeria e documento imagem PNG/JPEG/WebP | 10 MiB |
+| PDF | 10 MiB |
+| TXT | 1 MiB |
+| Imagem: eixo / total | 8192 px / 32.000.000 pixels |
+| Documentos por mundo | 10 configuráveis, capa excluída |
+| Uploads simultâneos | 2 por usuário, 4 no processo |
+| URL assinada | 15 min |
+| Regra textual | 50.000 pontos de código Unicode |
+| Capacidade global de arquivos | alerta 700.000.000 bytes; bloquear reserva que ultrapasse 800.000.000 bytes |
+
+MiB = 1.048.576 bytes; capacidade global decimal. Orçamento inclui bytes ready, pending e failed/deleting cujo objeto possa existir; não liberar até confirmar ausência física e ausência de escrita tardia. Contabilizar também objetos externos/órfãos por reconciliação, bloquear novas reservas se medição inconclusiva puder exceder capacidade. Capacidade operacional global, não quota comercial individual. Alertar antes de saturar egress separadamente; não presumir franquias atuais sem rever provedor na implementação. Validar cabeçalhos/dimensões/pixels antes de decodificar, multiplicação segura, orçamento de memória agregado, spool limitado, formato real, custo e timeout; 4 uploads não implicam permitir quatro decodificações máximas em paralelo. Limites de corpo multipart incluem overhead limitado, alinhar proxy, Go e UI; não rejeitar arquivo válido por overhead normal. Configuração validada uma vez, valores compartilhados/documentados e revisados por medição, não hardcodes divergentes. Limites e TTL não homologados.
+
+Upload individual usa Idempotency-Key UUID por intenção, registro persistente no próprio asset e fingerprint conforme SYNC-008. Consulta autorizada da tentativa por ID; galeria GET /api/v1/assets/uploads/{uploadId}; capa/documento GET /api/v1/worlds/{worldId}/uploads/{uploadId} (refinamento para recuperação contextual, sem acesso à galeria). Não deduplicar conteúdo entre intenções. Retenção candidata de recibo mínimo 7 dias após limpeza física, sem objeto, sem URL, sem chave reaproveitável; manter registro ativo enquanto arquivo existir. Para evitar prometer idempotência ilimitada, clientes não repetem tentativa fora da janela ou com resultado antigo desconhecido; consultar antes de novo upload, ação explícita para nova intenção. Estados pending/ready/failed/deleting e resultado removed após limpeza; removed é estado de consulta derivado do tombstone, não estado de arquivo disponível. Não reexecutar mesma chave durante retenção, inclusive falha; retry conhecido exige nova chave. Preservar isolamento de purpose e mundo; detalhes em SYNC-008.
+
+Validar antecipadamente PixiJS com URLs assinadas reais em bucket de teste autorizado, CORS, textura, expiração/renovação, reutilização, troca de cena e descarte; limites de textura do dispositivo, fallback recuperável sem perda de rascunho. Sem teste/provisionamento agora.

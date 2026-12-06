@@ -107,3 +107,8 @@ DB-025/SEC-018/FE-020: módulo Scene, CRUD e ciclo de vida, hierarquia, backgrou
 ## 006 — Fundação do tabletop aprovada
 
 DB-026/SYNC-007/SEC-019/FE-021. Evoluir Scene com layers/objects e materializar integration.processed_commands para recibos idempotentes. GET/PATCH /api/v1/worlds/{worldId}/scenes/{sceneId}/editor: snapshot coerente e lote incremental tipado, validação de escopo/referências/versão, atomicidade e replay autorizado. Compartilhar versão 005, preservar galeria e integrar exclusões 003–005. Não criar endpoints por gesto nem documento JSONB integral. Upload via 004, sem clipboard remoto. Sem GraphQL/WebSocket/PubSub ou engine gráfica no Go. Specs executáveis em repositórios próprios, sem execução autorizada.
+
+
+## Revisão operacional — AUD-001/002/003/004/009/012/015
+
+Aplicar INF-007, DB-027, SYNC-008, SEC-020 à execução 001 e 003–006. Purpose obrigatório desde reserva 003, recuperação de tentativa de upload no próprio asset, Idempotency-Key e GET contextual (003) e galeria (004); sem nova tabela. Capacidade global e convenção transversal de locks. Revisar buffer HTTP 64 KiB e políticas por operação antes de habilitar respostas/uploads maiores; preservar segurança e consistência. Limites candidatos, validação real pendente.
