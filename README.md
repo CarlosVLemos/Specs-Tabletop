@@ -73,3 +73,8 @@ Aprovado em 2026-12-06: DB-024, SEC-017, INF-006 e FE-019. Biblioteca privada in
 ## Recorte 005 — Gerenciamento de cenários
 
 Aprovado em 2026-12-06: DB-025, SEC-018, FE-020. Cenários hierárquicos, mapa opcional reutilizável, grade quadrada, versão otimista e reaproveitamento avaliado do protótipo próprio. GraphQL adiado; REST inicial. Ver [dados](specs/architecture/database/decisions.md), [frontend](specs/frontend/README.md) e [pesquisa](specs/frontend/engine-research.md). Sem autorização de implementação.
+
+
+## Recorte 006 — Fundação da Aether Engine
+
+Aprovado em 2026-12-06: DB-026, SEC-019, SYNC-007 e FE-021. Estúdio privado, PixiJS, camadas/objetos, clipboard, undo/redo e salvamento incremental idempotente via REST. 41 tabelas candidatas preservadas; 13 previstas fisicamente até 006 incluindo recibos. Ver [dados](specs/architecture/database/decisions.md), [sincronização](specs/architecture/sync-decisions.md), [frontend](specs/frontend/README.md). Sem autorização de implementação.

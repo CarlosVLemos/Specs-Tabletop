@@ -134,3 +134,8 @@ Revisões e links de código das fontes abaixo constam na [matriz da pesquisa](e
 | Postergar | 3D integrado, sombras por paredes, undo publicado e plugins externos. Cada item depende de um caso de produto que justifique sua complexidade. |
 
 Primeira fatia: mapa, grade calibrável, câmera e seleção. Seguem régua, arraste e undo local. Depois névoa coletiva e confirmação autorizada. Um efeito de chuva serve para medir renderização e descarte. A proposta permite começar após aprovação dessas fronteiras. A pesquisa não produziu benchmarks.
+
+
+## Complemento aprovado para 006 (2026-12-06)
+
+FE-021/SYNC-007 definem primeiro editor funcional: camadas/objetos gráficos, mapa/grade, câmera, seleção, transformações, régua, clipboard, abas e save manual incremental. Change Tracker deriva diferenças base→rascunho sem confundir com History; GET snapshot, PATCH lote tipado, command_id e versão, Go transacional. Pixi único adaptador, não instalar Three.js, GraphQL ou WebSocket. Névoa e clima da sequência experimental original ficam para recortes posteriores; não reduzem escopo do produto. Reusar geometria 005, referências fixadas e protótipo próprio conforme pesquisa, revisar licenças e testes. Sem benchmark executado.

@@ -102,3 +102,8 @@ DB-024/SEC-017/INF-006: evoluir Tenancy para provisionamento sob demanda da prim
 ## 005 — Gerenciamento de cenários aprovado
 
 DB-025/SEC-018/FE-020: módulo Scene, CRUD e ciclo de vida, hierarquia, background gallery opcional, dimensões, grade quadrada incorporada, versão otimista, exclusão de mundo com árvore preservando galeria. Dez operações REST sob /api/v1/worlds/{worldId}/scenes, GET/POST coleção, GET/PATCH/DELETE /{sceneId}, POST archive/restore, PUT/DELETE background e PUT grid. GraphQL adiado por decisão do responsável, sem revisar ADR-003/TECH-004. Sem engine, camadas ou sincronização nesta entrega. Especificações nos repositórios de implementação; não autoriza execução.
+
+
+## 006 — Fundação do tabletop aprovada
+
+DB-026/SYNC-007/SEC-019/FE-021. Evoluir Scene com layers/objects e materializar integration.processed_commands para recibos idempotentes. GET/PATCH /api/v1/worlds/{worldId}/scenes/{sceneId}/editor: snapshot coerente e lote incremental tipado, validação de escopo/referências/versão, atomicidade e replay autorizado. Compartilhar versão 005, preservar galeria e integrar exclusões 003–005. Não criar endpoints por gesto nem documento JSONB integral. Upload via 004, sem clipboard remoto. Sem GraphQL/WebSocket/PubSub ou engine gráfica no Go. Specs executáveis em repositórios próprios, sem execução autorizada.

@@ -97,3 +97,8 @@ Folders possuem parent_id opcional no mesmo tenant, hierarquia acíclica, raiz l
 ## Complemento DB-025
 
 Cenários pertencem a um mundo e podem ter pai opcional do mesmo mundo, sem ciclos. Background opcional referencia gallery do tenant; proteger criação de referência, arquivamento e exclusão conforme DB-024. Asset arquivado existente continua associado; não permitir novas referências a ele. Cenário filho não herda autorização nem ciclo de vida do pai. Exclusão individual bloqueada por filhos; exclusão do mundo remove sua árvore atomicamente preservando galeria. Sem materializar relações com camadas/objetos/atores futuros.
+
+
+## Complemento DB-026
+
+Layer pertence ao cenário do tenant, object pertence ao mesmo mundo/cenário/layer e referencia asset gallery do tenant; FKs compostas e restrição de deleção do asset. Nova associação/cópia exige asset ativo e ready; referência já existente arquivada permanece válida. Excluir layer somente vazia no estado final e manter pelo menos uma. Excluir cena/mundo remove objetos, layers e recibos editor no mesmo commit, preservando galeria. integration.processed_commands ligado a emissor e escopo editor, sem sessão RPG; não criar relações físicas com atores/sessões futuras. Locks e versão compartilhada 005/006 preservam integridade.

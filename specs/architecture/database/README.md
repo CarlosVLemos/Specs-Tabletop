@@ -67,3 +67,8 @@ Materializar asset.folders, já existente na baseline, e evoluir asset.assets. I
 ## Complemento DB-025 — 005 (2026-12-06)
 
 Materializar scene.scenes, já candidata. Total lógico 41 tabelas em dez schemas; dez tabelas de negócio após 002–005. Grade incorporada, hierarquia opcional e versão otimista; ver [DB-025](decisions.md).
+
+
+## Complemento DB-026 — 006
+
+Materializar scene.layers, scene.objects e integration.processed_commands, candidatas existentes. Baseline lógica 41 em dez schemas; 13 tabelas físicas previstas após 006, das quais 12 de domínio e uma de apoio à idempotência. Ver [DB-026](decisions.md).

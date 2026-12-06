@@ -125,3 +125,8 @@ asset.assets recebe purpose imutável (gallery/world_cover/world_document), cate
 ## Complemento DB-025 — Cenários (005)
 
 scene.scenes materializada conforme baseline: id, tenant_id, world_id, parent_scene_id nullable, background_asset_id nullable, name, description, width/height, campos tipados de grade já enumerados, version obrigatória positiva, created_at/updated_at/archived_at. UNIQUE (tenant_id,world_id,id), FKs compostas para mundo, pai do mesmo mundo e asset do tenant. Grade quadrada, distância em metros inicialmente; geometria e aparência independentes. Sem tabela grid_settings; 41 candidatas, dez tabelas de negócio após 005. Ver DB-025.
+
+
+## Complemento DB-026 — Editor (006)
+
+Materializar scene.layers e scene.objects conforme baseline, recorte exclusivamente gráfico: layer_type content, object_type image, asset_id obrigatório, actor_instance_id adiado, properties objeto vazio inicial, version por cenário (não por objeto nesta etapa). Layer tem ao menos uma instância por cena; índices de ordem e FK composta com tenant/scene. Object tem FK composta para scene e layer, FK tenant/asset, campos de transformação e aparência tipados. integration.processed_commands: tenant_id, world_id, scene_id (escopo editor), issuer_user_id, command_id UUID, operation_type, fingerprint, resultado mínimo (versão confirmada e timestamp, sem URL/segredo), processed_at, chave única por emissor/escopo/comando; session_id ainda não materializado pois sessão não existe. Recibos mantidos durante vida do cenário nesta entrega, política geral de retenção futura; FKs e limpeza no ciclo de vida. Baseline permanece 41; 13 tabelas físicas previstas após 006 (12 de domínio + recibos).
