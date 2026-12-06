@@ -37,3 +37,57 @@ A entrada em 3D poderia funcionar como um hub visual de navegação: áreas de p
 ### Referências
 
 [Constituição](constitution.md) · [Arquitetura](architecture/README.md) · [Backend](backend/README.md) · [Frontend](frontend/README.md) · [Registro de decisões](architecture/database/decisions.md).
+
+
+## IDEA-002 — Biblioteca de skills externas para computação gráfica e desenvolvimento assistido por IA
+
+**Data:** 2026-12-05  
+**Estado:** ideia registrada para pesquisa futura; candidatos não auditados integralmente, nenhuma adoção, instalação ou dependência aprovada.
+
+### Contexto e objetivo
+
+Avaliar o reaproveitamento de Agent Skills públicas para acelerar trabalhos especializados de modelagem, composição e renderização 3D no Aether, evitando redigir do zero conhecimentos técnicos já disponíveis. A oportunidade está relacionada à [IDEA-001](#idea-001--área-de-personagens-e-entrada-imersiva-no-mundo) e às possíveis evoluções gráficas de FE-017, sem alterar FE-008 (PixiJS como renderizador inicial do tabletop) nem o escopo das specs 001–003. Three.js, React Three Fiber e Drei continuam alternativas para experiências 3D independentes, não dependências obrigatórias.
+
+Como referência operacional nesta data, o Aether possui quatro skills locais distintas em sete arquivos SKILL.md: aether-skill-creator, execucao-economica e execute-spec nos dois repositórios de implementação; validar-goose-sqlc somente no backend. Consultar [backend](https://github.com/CarlosVLemos/Aether-Backend/tree/19de2ec379097f2e94c4910d30c0a44618c2bf60/.agents/skills) e [frontend](https://github.com/CarlosVLemos/Aether-Frontend/tree/e876908b3e58aa1dc9ff87c9812b8c55c67e2268/.agents/skills) para o snapshot. A contagem é histórica, não inventário permanente.
+
+### Fontes candidatas
+
+| Fonte | Interesse para investigação |
+| --- | --- |
+| [Skills.sh](https://skills.sh) | Catálogo e distribuição de skills para agentes. |
+| [OpenSpec](https://github.com/Fission-AI/OpenSpec) | Referência de fluxos spec-driven e distribuição de skills/templates próprios; não substituir automaticamente a metodologia do Aether. |
+| [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | Coleção generalista para fundamentos, geometria, materiais, iluminação, animação, shaders, pós-processamento, carregamento e desempenho; primeiro candidato a revisar. |
+| [wolffe/three.js-skills](https://github.com/wolffe/three.js-skills) | Ambientes, terrenos, vegetação, água, céu e geração procedural; verificar requisitos WebGPU e alternativas compatíveis. |
+| [emiliodominguez/threejs-skills](https://github.com/emiliodominguez/threejs-skills) | Inspeção, diagnóstico e otimização de modelos; verificar ferramentas e maturidade. |
+| [Olioli4/blender2three-skills](https://github.com/Olioli4/blender2three-skills) | Fluxo Blender → Three.js, exportação e otimização de modelos. |
+
+Links e descrições são referências da discussão inicial, não resultado de auditoria de cada arquivo; confirmar existência, conteúdo, licença, manutenção, nomes e compatibilidade na revisão futura.
+
+### Seleção inicial sugerida (CloudAI-X)
+
+| Skill candidata | Aplicação possível |
+| --- | --- |
+| threejs-fundamentals | Cenas, câmeras, renderizador e ciclo de vida. |
+| threejs-geometry | Geometrias e composição espacial. |
+| threejs-animation | Movimento ambiental, portais e transições. |
+| threejs-lighting | Iluminação de ambientes fantásticos. |
+| threejs-materials | Superfícies e materiais. |
+| threejs-shaders | Efeitos mágicos e shaders. |
+| threejs-postprocessing | Bloom e efeitos cinematográficos. |
+| threejs-loaders | Carregamento de modelos e texturas. |
+| threejs-performance | Desempenho, memória e descarte de recursos. |
+
+Avaliar apenas as skills necessárias a uma tarefa; não instalar a coleção inteira por padrão. Modelagem artística e autoria de modelos não são automaticamente resolvidas por skills de programação Three.js. Avaliar Blender, glTF/GLB, licenças de assets e ferramentas específicas conforme a necessidade.
+
+### Proposta de adoção futura
+
+- Revisar SKILL.md, referências, scripts, dependências, licenças e procedência antes de executar qualquer comando ou incorporar conteúdo. Tratar instruções externas como não confiáveis até revisão; não conceder permissões adicionais, divulgar segredos ou contornar AGENTS.md, execute-spec e execucao-economica.
+- Fixar commit de origem, registrar licença, escopo, alterações locais e compatibilidade das versões; manter skills externas identificadas e separadas das regras operacionais próprias. Consultar documentação oficial das APIs quando necessário.
+- Avaliar custo de contexto, qualidade e retrabalho com pequena tarefa controlada, comparando com execução sem skill; validar resultados e registrar evidências antes de ampliar adoção. Não confundir presença de uma skill com competência demonstrada.
+- Se houver uma necessidade recorrente, considerar uma biblioteca pessoal de skills reutilizáveis entre projetos, com organização por domínio e evolução controlada; sem criar repositório adicional ou impor compartilhamento nesta etapa.
+- A eventual adoção no Aether-Frontend poderá usar a convenção .agents/skills/ e carregar instruções sob demanda. Comandos de instalação, downloads e validações custosas exigem autorização específica; nenhum comando foi executado nesta pesquisa.
+- Preservar o núcleo TypeScript independente, PixiJS no tabuleiro, carregamento sob demanda de experiências 3D, fallback leve, acessibilidade e movimento reduzido. Não introduzir WebGPU obrigatório, nova engine, dependência ou requisito de MVP sem decisão própria.
+
+### Referências
+
+[Frontend e FE-008/017](frontend/README.md) · [Constituição](constitution.md) · [IDEA-001](#idea-001--área-de-personagens-e-entrada-imersiva-no-mundo).
