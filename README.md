@@ -63,3 +63,8 @@ As decisões de identidade, compartilhamento temporário, continuidade do mundo,
 ## Recorte 003 — Gerenciamento de mundos
 
 Aprovado em 2026-12-05: DB-023, SEC-016, INF-005 e FE-018. Evolução incremental da baseline 0.2: 41 tabelas candidatas em dez schemas (40 anteriores + world.documents). Especificações executáveis nos repositórios Aether-Backend e Aether-Frontend; não autoriza implementação. Consultar [dados](specs/architecture/database/README.md), [segurança](specs/architecture/security-decisions.md), [armazenamento](specs/infrastructure/storage.md) e [frontend](specs/frontend/README.md).
+
+
+## Recorte 004 — Biblioteca de assets
+
+Aprovado em 2026-12-06: DB-024, SEC-017, INF-006 e FE-019. Biblioteca privada independente dos mundos, provisionamento sob demanda, organização e reuso; 41 tabelas candidatas preservadas. Consultar [dados](specs/architecture/database/decisions.md), [segurança](specs/architecture/security-decisions.md), [storage](specs/infrastructure/storage.md) e [frontend](specs/frontend/README.md). Sem autorização de implementação.

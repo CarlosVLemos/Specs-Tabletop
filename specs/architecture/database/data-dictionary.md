@@ -115,3 +115,8 @@ Ver [DB-022](decisions.md#db-022--recorte-físico-inicial-de-identity-2026-12-05
 ## Recorte 003 aprovado
 
 DB-023 detalha tenant pessoal, owner, integridade composta de mundos/regras/documentos/capa, ciclo de vida de assets e exclusão recuperável. A capa é uma imagem opcional exclusivamente identificadora, não mapa nem background. world.documents é a única tabela lógica adicionada. Estados pending/ready/failed/deleting, metadados técnicos de recuperação no asset; não criar outras tabelas antecipadamente.
+
+
+## Complemento DB-024 — Biblioteca (004)
+
+asset.assets recebe purpose imutável (gallery/world_cover/world_document), category (map/token/object/icon/other, obrigatória apenas gallery), folder_id opcional com FK composta para asset.folders, updated_at. asset.folders: id UUID PK, tenant_id UUID FK, parent_id UUID opcional com FK composta, name VARCHAR(150), created_at/updated_at TIMESTAMPTZ; raiz NULL e hierarquia sem ciclos. Pastas só organizam gallery; impedir exclusão se houver filhos/assets vinculados. Campos técnicos de recuperação de INF-005 preservados. Backfill seguro dos assets 003, sem presumir purpose de órfãos. Nenhuma tabela lógica nova: materializar folders já candidata, total lógico 41; nove tabelas de negócio após 004. Ver [DB-024](decisions.md).

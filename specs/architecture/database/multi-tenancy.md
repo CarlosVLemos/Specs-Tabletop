@@ -31,3 +31,8 @@ Matriz de autorização, detalhamento de identidade temporária e revogação, r
 ## Revisão lógica 0.2
 
 DB-015/016/020 incorporam identidades temporárias, sessões de autenticação, vínculos permanentes de mundo, convites de inscrição e associações de atores. Separar autorização administrativa, leitura autorizada, participação e controle ativo; identidade de convidado não é conta global. Comunicação tem mundo obrigatório e sessão opcional. Definir integridade composta, revogação e caminhos de acesso por domínio antes das migrations; RLS permanece evolução.
+
+
+## Complemento DB-024 — Tenant pessoal e biblioteca
+
+A partir de 004, primeira mutação válida de mundo, pasta ou reserva de upload provisiona tenant pessoal e owner atomicamente; consulta sem tenant retorna biblioteca vazia, não cria dados. Resolver tenant no Go e autorizar owner ativo, nunca aceitar tenant_id de entrada. Biblioteca privada compartilhada entre mundos próprios, não entre mestres; vínculo de jogador não concede acesso. Filtrar purpose gallery e escopo em toda consulta/mutação de galeria; impedir uso de endpoints de galeria para capas/documentos 003. Preservar isolamento composto e deny-by-default.

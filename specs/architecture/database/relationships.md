@@ -87,3 +87,8 @@ Cardinalidades físicas são candidatas. As relações alternativas de conta/con
 ## Complemento DB-023
 
 Tenant pessoal pertence a uma conta via personal_owner_id único e opcional; membership owner é a autoridade, não o identificador isolado. Mundo contém documentos (1:N); cada documento referencia asset do mesmo tenant. Capa opcional referencia asset do mesmo tenant. Na 003 ambos são exclusivos do mundo, não recursos de galeria. Usar integridade composta e garantir ausência de referências antes de limpeza física. Regras e documentos pertencem ao mundo; exclusão definitiva do mundo remove dependências atuais em transação e agenda limpeza recuperável por estado persistente dos assets; nunca excluir tenant/conta por consequência.
+
+
+## Complemento DB-024
+
+Folders possuem parent_id opcional no mesmo tenant, hierarquia acíclica, raiz lógica NULL. Assets gallery podem pertencer a uma pasta ou raiz; capas/documentos não pertencem à galeria. O asset gallery independe de mundo e permanece ao excluir qualquer mundo. Referências futuras de cenário/objeto/ator usam mesmo tenant, sem duplicar arquivo; somente ativos/ready podem receber novas referências, arquivados preservam existentes. Proteger criação de referência e exclusão concorrentes por coordenação transacional; FK e restrições de domínio, sem cascata destrutiva sobre galeria. Não implementar consultas de uso de tabelas futuras.

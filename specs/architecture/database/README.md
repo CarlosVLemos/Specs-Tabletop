@@ -57,3 +57,8 @@ Não implementar as 40 tabelas antecipadamente. Estruturas iniciais acompanham a
 ## Complemento DB-023 — 003 (2026-12-05)
 
 Aprovação incremental de world.documents: 40 + 1 = 41 tabelas candidatas; dez schemas preservados. A 003 materializa seis tabelas adicionais (tenants, tenant_memberships, worlds, rules, documents, assets), totalizando oito após 002. O recorte não autoriza migrations. Os totais anteriores são históricos.
+
+
+## Complemento DB-024 — 004 (2026-12-06)
+
+Materializar asset.folders, já existente na baseline, e evoluir asset.assets. Inventário lógico continua 41 tabelas em dez schemas; nove tabelas de negócio após 002–004. Provisionamento de tenant pessoal passa a primeira mutação válida que necessite dele, sem alteração retroativa das specs históricas. Ver [DB-024](decisions.md).
