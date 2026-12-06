@@ -62,3 +62,8 @@ Aprovação incremental de world.documents: 40 + 1 = 41 tabelas candidatas; dez 
 ## Complemento DB-024 — 004 (2026-12-06)
 
 Materializar asset.folders, já existente na baseline, e evoluir asset.assets. Inventário lógico continua 41 tabelas em dez schemas; nove tabelas de negócio após 002–004. Provisionamento de tenant pessoal passa a primeira mutação válida que necessite dele, sem alteração retroativa das specs históricas. Ver [DB-024](decisions.md).
+
+
+## Complemento DB-025 — 005 (2026-12-06)
+
+Materializar scene.scenes, já candidata. Total lógico 41 tabelas em dez schemas; dez tabelas de negócio após 002–005. Grade incorporada, hierarquia opcional e versão otimista; ver [DB-025](decisions.md).

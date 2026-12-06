@@ -68,3 +68,8 @@ Aprovado em 2026-12-05: DB-023, SEC-016, INF-005 e FE-018. Evolução incrementa
 ## Recorte 004 — Biblioteca de assets
 
 Aprovado em 2026-12-06: DB-024, SEC-017, INF-006 e FE-019. Biblioteca privada independente dos mundos, provisionamento sob demanda, organização e reuso; 41 tabelas candidatas preservadas. Consultar [dados](specs/architecture/database/decisions.md), [segurança](specs/architecture/security-decisions.md), [storage](specs/infrastructure/storage.md) e [frontend](specs/frontend/README.md). Sem autorização de implementação.
+
+
+## Recorte 005 — Gerenciamento de cenários
+
+Aprovado em 2026-12-06: DB-025, SEC-018, FE-020. Cenários hierárquicos, mapa opcional reutilizável, grade quadrada, versão otimista e reaproveitamento avaliado do protótipo próprio. GraphQL adiado; REST inicial. Ver [dados](specs/architecture/database/decisions.md), [frontend](specs/frontend/README.md) e [pesquisa](specs/frontend/engine-research.md). Sem autorização de implementação.

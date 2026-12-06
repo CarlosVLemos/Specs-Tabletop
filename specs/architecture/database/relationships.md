@@ -92,3 +92,8 @@ Tenant pessoal pertence a uma conta via personal_owner_id único e opcional; mem
 ## Complemento DB-024
 
 Folders possuem parent_id opcional no mesmo tenant, hierarquia acíclica, raiz lógica NULL. Assets gallery podem pertencer a uma pasta ou raiz; capas/documentos não pertencem à galeria. O asset gallery independe de mundo e permanece ao excluir qualquer mundo. Referências futuras de cenário/objeto/ator usam mesmo tenant, sem duplicar arquivo; somente ativos/ready podem receber novas referências, arquivados preservam existentes. Proteger criação de referência e exclusão concorrentes por coordenação transacional; FK e restrições de domínio, sem cascata destrutiva sobre galeria. Não implementar consultas de uso de tabelas futuras.
+
+
+## Complemento DB-025
+
+Cenários pertencem a um mundo e podem ter pai opcional do mesmo mundo, sem ciclos. Background opcional referencia gallery do tenant; proteger criação de referência, arquivamento e exclusão conforme DB-024. Asset arquivado existente continua associado; não permitir novas referências a ele. Cenário filho não herda autorização nem ciclo de vida do pai. Exclusão individual bloqueada por filhos; exclusão do mundo remove sua árvore atomicamente preservando galeria. Sem materializar relações com camadas/objetos/atores futuros.

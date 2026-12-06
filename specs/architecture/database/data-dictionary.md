@@ -120,3 +120,8 @@ DB-023 detalha tenant pessoal, owner, integridade composta de mundos/regras/docu
 ## Complemento DB-024 — Biblioteca (004)
 
 asset.assets recebe purpose imutável (gallery/world_cover/world_document), category (map/token/object/icon/other, obrigatória apenas gallery), folder_id opcional com FK composta para asset.folders, updated_at. asset.folders: id UUID PK, tenant_id UUID FK, parent_id UUID opcional com FK composta, name VARCHAR(150), created_at/updated_at TIMESTAMPTZ; raiz NULL e hierarquia sem ciclos. Pastas só organizam gallery; impedir exclusão se houver filhos/assets vinculados. Campos técnicos de recuperação de INF-005 preservados. Backfill seguro dos assets 003, sem presumir purpose de órfãos. Nenhuma tabela lógica nova: materializar folders já candidata, total lógico 41; nove tabelas de negócio após 004. Ver [DB-024](decisions.md).
+
+
+## Complemento DB-025 — Cenários (005)
+
+scene.scenes materializada conforme baseline: id, tenant_id, world_id, parent_scene_id nullable, background_asset_id nullable, name, description, width/height, campos tipados de grade já enumerados, version obrigatória positiva, created_at/updated_at/archived_at. UNIQUE (tenant_id,world_id,id), FKs compostas para mundo, pai do mesmo mundo e asset do tenant. Grade quadrada, distância em metros inicialmente; geometria e aparência independentes. Sem tabela grid_settings; 41 candidatas, dez tabelas de negócio após 005. Ver DB-025.

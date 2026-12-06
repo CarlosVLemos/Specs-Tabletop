@@ -97,3 +97,8 @@ DB-023/SEC-016/INF-005: tenancy provisionada no primeiro mundo, owner contextual
 ## 004 — Biblioteca de assets aprovada
 
 DB-024/SEC-017/INF-006: evoluir Tenancy para provisionamento sob demanda da primeira mutação válida; evoluir Asset e materializar folders, sem nova tabela lógica. Biblioteca tenant-wide, purpose separado, categoria única, pastas e recursos reutilizáveis, conteúdo imutável, arquivamento/restauração e exclusão sem referências. 12 endpoints REST: GET/POST /api/v1/assets; GET/PATCH/DELETE /api/v1/assets/{id}; POST /{id}/archive e /restore; GET /{id}/access; GET/POST /api/v1/assets/folders; PATCH/DELETE /api/v1/assets/folders/{id}. Upload individual, múltiplo coordenado pelo cliente. Reusar composição, segurança, storage e reconciliação 003; sem broker, engine, GraphQL ou WebSocket. Specs executáveis nos repositórios de implementação. Não autoriza execução.
+
+
+## 005 — Gerenciamento de cenários aprovado
+
+DB-025/SEC-018/FE-020: módulo Scene, CRUD e ciclo de vida, hierarquia, background gallery opcional, dimensões, grade quadrada incorporada, versão otimista, exclusão de mundo com árvore preservando galeria. Dez operações REST sob /api/v1/worlds/{worldId}/scenes, GET/POST coleção, GET/PATCH/DELETE /{sceneId}, POST archive/restore, PUT/DELETE background e PUT grid. GraphQL adiado por decisão do responsável, sem revisar ADR-003/TECH-004. Sem engine, camadas ou sincronização nesta entrega. Especificações nos repositórios de implementação; não autoriza execução.
