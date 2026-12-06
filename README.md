@@ -83,3 +83,8 @@ Aprovado em 2026-12-06: DB-026, SEC-019, SYNC-007 e FE-021. Estúdio privado, Pi
 ## Revisão de auditoria — armazenamento e integridade
 
 Publicação aprovada em 2026-12-06: INF-007, DB-027, SYNC-008, SEC-020 e convenção de locks em [consistência](specs/architecture/database/consistency.md). Resolve documentalmente AUD-001/002/003/004/009/012/015; validações experimentais e execução permanecem pendentes. 41 tabelas candidatas, 13 físicas previstas até 006, sem novo serviço. Dois GET de consulta de tentativa (mundo e galeria) refinam a proposta de um único GET para preservar isolamento contextual.
+
+
+## Revisão de auditoria — contratos e geometria (2026-12-06)
+
+AUD-005/006 aprovados: sincronizar contrato 002 frontend e ajuste de mapa DB-028/FE-022. Sem nova tabela, endpoint ou tarefa; execução/validação pendentes.

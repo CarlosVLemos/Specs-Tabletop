@@ -112,3 +112,10 @@ DB-026/SYNC-007/SEC-019/FE-021. Evoluir Scene com layers/objects e materializar 
 ## Revisão operacional — AUD-001/002/003/004/009/012/015
 
 Aplicar INF-007, DB-027, SYNC-008, SEC-020 à execução 001 e 003–006. Purpose obrigatório desde reserva 003, recuperação de tentativa de upload no próprio asset, Idempotency-Key e GET contextual (003) e galeria (004); sem nova tabela. Capacidade global e convenção transversal de locks. Revisar buffer HTTP 64 KiB e políticas por operação antes de habilitar respostas/uploads maiores; preservar segurança e consistência. Limites candidatos, validação real pendente.
+
+
+## Revisão AUD-005/006
+
+AUD-005: 002 backend é fonte canônica dos seis contratos REST de identidade, DTOs, Problem Details, cookies, CSRF e normalização. Sincronizar frontend com [spec fixada](https://github.com/CarlosVLemos/Aether-Backend/blob/1e1c0d44d9ee4d2e7c489dcea96e1a03fce37f23/specs/002-identidade-e-acesso/spec.md), sem redesenhar autenticação. Contar pontos de código Unicode, não UTF-16; preservar senha e display_name, username ASCII minúsculo, email trim externo/minúsculas conforme Go. Validar fronteira e casos Unicode, sem alterar autoridade.
+
+background_fit obrigatório no DTO e na persistência de scene.scenes: VARCHAR(20) NOT NULL DEFAULT 'contain', CHECK contain/cover/stretch. Na criação, ausência usa contain; PATCH e scene.update ausente preserva, null/valor desconhecido rejeitado; PUT background aceita background_fit opcional e preserva se ausente. Remover background preserva modo; sem mapa, modo permanece configurável sem efeito visual. Substituir imagem não altera dimensões/mode/grade silenciosamente. Mudança de modo é estrutural e versionada, incluída no fingerprint de save. Não armazenar escala/offset derivados; nenhuma tabela ou rota nova.

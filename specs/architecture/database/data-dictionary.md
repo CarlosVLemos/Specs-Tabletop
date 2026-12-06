@@ -135,3 +135,8 @@ Materializar scene.layers e scene.objects conforme baseline, recorte exclusivame
 ## Complemento DB-027 — Reservas e recuperação de upload
 
 asset.assets recebe desde 003 purpose NOT NULL (world_cover/world_document, gallery em 004), upload_id UUID, issuer_user_id UUID, original_world_id UUID opcional de escopo histórico, upload_fingerprint BYTEA de 32 bytes, cleanup_completed_at TIMESTAMPTZ opcional e metadados mínimos de resultado/tempo necessários. UNIQUE(tenant_id,issuer_user_id,upload_id); scope/purpose validados. Tombstone derivado de limpeza confirmada, sem vínculo ativo, URL ou reutilização de chave; conservar mínimo necessário pelo prazo candidato INF-007, então remover somente sob política de retenção. Não liberar capacidade antes de ausência física e garantia de não escrita tardia. Sem FK do escopo histórico que impeça exclusão do mundo. Nenhuma nova tabela.
+
+
+## Complemento DB-028 — Ajuste de background
+
+background_fit obrigatório no DTO e na persistência de scene.scenes: VARCHAR(20) NOT NULL DEFAULT 'contain', CHECK contain/cover/stretch. Na criação, ausência usa contain; PATCH e scene.update ausente preserva, null/valor desconhecido rejeitado; PUT background aceita background_fit opcional e preserva se ausente. Remover background preserva modo; sem mapa, modo permanece configurável sem efeito visual. Substituir imagem não altera dimensões/mode/grade silenciosamente. Mudança de modo é estrutural e versionada, incluída no fingerprint de save. Não armazenar escala/offset derivados; nenhuma tabela ou rota nova.
