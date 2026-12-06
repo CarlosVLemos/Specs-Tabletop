@@ -88,3 +88,8 @@ Publicação aprovada em 2026-12-06: INF-007, DB-027, SYNC-008, SEC-020 e conven
 ## Revisão de auditoria — contratos e geometria (2026-12-06)
 
 AUD-005/006 aprovados: sincronizar contrato 002 frontend e ajuste de mapa DB-028/FE-022. Sem nova tabela, endpoint ou tarefa; execução/validação pendentes.
+
+
+## Revisão de auditoria — engine e interação (2026-12-06)
+
+AUD-007/008/010 aprovados: DB-029, SYNC-009, FE-023, SEC-021. Proteção editorial local, diff simplificado, clipboard com identificação opaca e ramos independentes de implementação. Sem novas tabelas, rotas ou tarefas; sem execução.

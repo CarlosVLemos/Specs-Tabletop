@@ -140,3 +140,8 @@ asset.assets recebe desde 003 purpose NOT NULL (world_cover/world_document, gall
 ## Complemento DB-028 — Ajuste de background
 
 background_fit obrigatório no DTO e na persistência de scene.scenes: VARCHAR(20) NOT NULL DEFAULT 'contain', CHECK contain/cover/stretch. Na criação, ausência usa contain; PATCH e scene.update ausente preserva, null/valor desconhecido rejeitado; PUT background aceita background_fit opcional e preserva se ausente. Remover background preserva modo; sem mapa, modo permanece configurável sem efeito visual. Substituir imagem não altera dimensões/mode/grade silenciosamente. Mudança de modo é estrutural e versionada, incluída no fingerprint de save. Não armazenar escala/offset derivados; nenhuma tabela ou rota nova.
+
+
+## Complemento DB-029 — locked
+
+Booleanos locked de scene.layers e scene.objects preservados; significam proteção editorial do rascunho, não precondição do PATCH autorizado. Validar tipo e persistir valor final; não confundir com locks PostgreSQL. Sem alteração de coluna, tabela ou FK.
