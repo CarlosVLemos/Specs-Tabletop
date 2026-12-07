@@ -370,3 +370,22 @@ Clipboard Dispatcher único para eventos reais de copy/paste no editor, respeita
 Change Tracker deriva diff tipado determinístico base→rascunho; colapsar repetidos e criar+excluir, incluir locked somente se valor final divergir, sem emitir desbloqueio/rebloqueio intermediário. Ordem continua necessária para referências: criar layers antes de objetos, mover/remover objetos antes de layer.delete, IDs novos estritos, sem operação após delete, pelo menos uma layer final, sem cascata. Testar apply(base,batch)=draft normalizado, inclusive objeto inicialmente/finalmente bloqueado com posição alterada e camada bloqueada com conteúdo alterado. History separado; nenhum documento completo, histórico ou bytes no PATCH. Reaplicação após conflito respeita proteção editorial atual e exige decisão explícita, não auto-merge. Save mantém versão, command_id, receipt, congelamento em incerteza e reconciliação.
 
 Tarefas frontend 006: 014 mantém 007,010,012,013 e upload 004 habilitado; 015 depende 002,009–012; 016 depende 003,004,012,015. 014 e 015–016 são ramos independentes; 017/018 convergem. Núcleo/save reconhecem estado provisório de objeto sem asset confirmado e impedem salvar enquanto existir pendência no rascunho, testável com fixtures sem bucket. Não desabilitar esse guard; integração real clipboard/storage obrigatória para aceite final. Validar contrato do Go independentemente do upload quando possível.
+
+## Ideia futura — Castelo medieval interativo
+
+**Data:** 2026-12-07  
+**Estado:** proposta de experiência do frontend, vinculada à [IDEA-001](../ideas.md#idea-001--área-de-personagens-e-entrada-imersiva-no-mundo).
+
+Explorar um castelo 3D compacto com cerca de cinco cômodos funcionais. A navegação seria por clique ou toque em portas ou pontos de interesse, com movimento guiado de câmera entre enquadramentos, sem caminhada livre por WASD. Dentro de cada sala, um objeto interativo abre a função correspondente na interface.
+
+| Cômodo sugerido | Interação |
+| --- | --- |
+| Grande salão | Mesa de mapas para acessar mundos |
+| Biblioteca | Livro ou púlpito para consultar regras e anotações |
+| Galeria | Estantes para acessar mapas, tokens e outros recursos |
+| Salão de guerra | Mesa de campanha para preparar ou retomar sessões |
+| Alojamento | Escrivaninha para abrir fichas de personagens |
+
+Primeiro recorte sugerido para avaliação futura: salão e biblioteca ligados por uma porta. Ao clicar nela, a câmera cruza a passagem e enquadra o púlpito. Ao clicar no livro, abre-se o painel de regras. Avaliar Three.js para essa experiência de navegação, mantendo o tabletop com PixiJS (FE-008).
+
+Referências: [Dream Home](https://aditano.github.io/Dream-Home/) para a navegação guiada do menu Rooms (código GPL-3.0, referência de comportamento); [interior do Teranox](https://sketchfab.com/3d-models/complete-medieval-tiled-castle-interior-7c41daa4d30544279b13286402491da8) como modelo candidato (CC BY), com planta e enquadramentos a validar; [kit modular do Pedram Ashoori](https://sketchfab.com/3d-models/medieval-castle-modular-kits-interior-bde29c804d6247c59d29a2ade11e69bc) (CC BY) e [Modular Dungeon Pack do Quaternius](https://quaternius.com/packs/medievaldungeon.html) (CC0) como alternativas para montar o interior.
