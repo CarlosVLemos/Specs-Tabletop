@@ -58,6 +58,7 @@ As decisões de identidade, compartilhamento temporário, continuidade do mundo,
 ## Armazenamento
 
 - [Decisão inicial e projeções de armazenamento](specs/infrastructure/storage.md) — Supabase Storage, PostgreSQL na VPS, capacidade e tráfego.
+- [INF-008 — Organização física das chaves](specs/infrastructure/storage.md#inf-008--organização-física-das-chaves-de-objetos-2026-12-07) — aprovada em 2026-12-07: prefixos por tenant e finalidade, sem espelhar a hierarquia lógica; adaptação da 003 e alinhamento da 004 pendentes.
 
 
 ## Recorte 003 — Gerenciamento de mundos

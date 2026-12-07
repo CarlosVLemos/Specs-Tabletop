@@ -32,7 +32,7 @@ Inventário lógico aprovado para evolução incremental por domínio em 2026-12
 | assets | id UUID PK; tenant_id UUID FK; folder_id UUID FK opcional (se pastas adotadas); name VARCHAR(200); original_filename TEXT; storage_key TEXT UQ; media_type VARCHAR(100); size_bytes BIGINT; width, height INTEGER opcionais; checksum TEXT opcional; status VARCHAR(20); metadata JSONB opcional; created_by UUID FK; created_at, archived_at TIMESTAMPTZ (arquivamento opcional) | Metadados e referência a um arquivo físico, sem duplicar imagens por cenário. |
 | folders | id UUID PK; tenant_id UUID FK; parent_id UUID FK opcional; name VARCHAR(150); created_at TIMESTAMPTZ | Organização opcional da biblioteca; impedir ciclos de hierarquia. |
 
-Exemplo: storage_key = tenants/tenant-001/assets/chest-001.png. Cem objetos podem usar o mesmo asset; a posição de cada objeto é independente. Mapas e retratos também referenciam assets. O provedor inicial é Supabase Storage Free; storage_key permanece independente do fornecedor. Ver [decisão de infraestrutura](../../infrastructure/storage.md).
+Exemplo conforme [INF-008](../../infrastructure/storage.md#inf-008--organização-física-das-chaves-de-objetos-2026-12-07): `storage_key = {tenant_id}/gallery/{asset_id}` (UUIDs canônicos, sem extensão); capas e documentos usam respectivamente `covers` e `documents` no lugar de `gallery`. Mundo, categoria e pasta lógica permanecem no PostgreSQL. A chave física é imutável e gerada pelo servidor. Cem objetos podem usar o mesmo asset; a posição de cada objeto é independente. Mapas e retratos também referenciam assets. O provedor inicial é Supabase Storage Free; storage_key permanece independente do fornecedor. Ver [decisão de infraestrutura](../../infrastructure/storage.md).
 
 ## scene
 

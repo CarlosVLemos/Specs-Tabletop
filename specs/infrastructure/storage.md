@@ -99,3 +99,27 @@ MiB = 1.048.576 bytes; capacidade global decimal. Orçamento inclui bytes ready,
 Upload individual usa Idempotency-Key UUID por intenção, registro persistente no próprio asset e fingerprint conforme SYNC-008. Consulta autorizada da tentativa por ID; galeria GET /api/v1/assets/uploads/{uploadId}; capa/documento GET /api/v1/worlds/{worldId}/uploads/{uploadId} (refinamento para recuperação contextual, sem acesso à galeria). Não deduplicar conteúdo entre intenções. Retenção candidata de recibo mínimo 7 dias após limpeza física, sem objeto, sem URL, sem chave reaproveitável; manter registro ativo enquanto arquivo existir. Para evitar prometer idempotência ilimitada, clientes não repetem tentativa fora da janela ou com resultado antigo desconhecido; consultar antes de novo upload, ação explícita para nova intenção. Estados pending/ready/failed/deleting e resultado removed após limpeza; removed é estado de consulta derivado do tombstone, não estado de arquivo disponível. Não reexecutar mesma chave durante retenção, inclusive falha; retry conhecido exige nova chave. Preservar isolamento de purpose e mundo; detalhes em SYNC-008.
 
 Validar antecipadamente PixiJS com URLs assinadas reais em bucket de teste autorizado, CORS, textura, expiração/renovação, reutilização, troca de cena e descarte; limites de textura do dispositivo, fallback recuperável sem perda de rascunho. Sem teste/provisionamento agora.
+
+## INF-008 — Organização física das chaves de objetos (2026-12-07)
+
+**Estado:** decisão aprovada pelo responsável. Refina INF-001, INF-005, INF-006 e INF-007 e complementa DB-023/024/027; implementação e homologação pendentes.
+
+Utilizar um bucket privado dedicado, com chaves imutáveis estruturadas por tenant e finalidade:
+
+| Purpose | storage_key |
+|---|---|
+| gallery | `{tenant_id}/gallery/{asset_id}` |
+| world_cover | `{tenant_id}/covers/{asset_id}` |
+| world_document | `{tenant_id}/documents/{asset_id}` |
+
+Os dois identificadores são UUIDs canônicos; sem extensão, nome original, prefixo adicional, ID de mundo, categoria ou pasta lógica. O Go gera a chave a partir do tenant autorizado, purpose e ID do asset reservado; o cliente não fornece caminhos físicos. Validar a forma canônica e correspondência com o registro, rejeitando segmentos arbitrários, traversal e ambiguidades de codificação. A chave completa permanece em `asset.assets.storage_key`, independente do provedor; tipo de conteúdo e nome de apresentação continuam nos metadados. O PostgreSQL é a autoridade sobre propriedade, finalidade, relações com mundos e pastas, categoria e estado. Prefixos não substituem autorização contextual nem permitem inferir permissões. Não criar pastas no cadastro: os prefixos surgem com o primeiro objeto. Renomear, categorizar e mover na galeria não altera chave ou bytes.
+
+Motivação: organização operacional por proprietário e finalidade, inspeção e investigação de objetos órfãos sem reproduzir a hierarquia lógica do banco. Não há ganho de desempenho demonstrado; a mudança exige adaptar o inventário anteriormente plano.
+
+Preservar o ciclo pending/ready/failed/deleting, recibos, imutabilidade e compensação de INF-005/006/007 e SYNC-008. Adaptar geração/validação de chaves, Put, SignRead, Exists, Delete, inventário e reconciliação. Inventariar todos os objetos em todos os prefixos com paginação completa, sem contabilizar diretórios virtuais como arquivos ou omitir chaves inesperadas, órfãs ou legadas. Não liberar capacidade nem aceitar novas reservas quando uma medição incompleta ou inconclusiva puder exceder o limite; manter proteção contra escrita tardia, ordem de locks e chamadas externas fora das transações. Não excluir automaticamente um objeto apenas por seu prefixo ou ausência de registro; preservar a política de reconciliação e revisão operacional vigente. A listagem de recursos do usuário continua pelo PostgreSQL.
+
+Antes de alterar constraints ou dados, verificar registros legados, inclusive reservas, objetos pendentes e recibos; bucket vazio não comprova banco vazio. Não reescrever chaves existentes nem presumir necessidade ou ausência de migration sem análise. Se houver registros incompatíveis, registrar impedimento e propor tratamento explícito preservando integridade e referências. Sem nova tabela, endpoint ou mudança esperada no contrato público do frontend.
+
+**Evidência reportada pelo responsável:** bucket de desenvolvimento `aether-assets-test` vazio e privado; consulta autenticada de metadados do bucket retornou HTTP 200 em 2026-12-07. Escrita, leitura assinada, exclusão, inventário e integração Go/PostgreSQL ainda não homologados. Não registrar credenciais.
+
+Impacto: revisar o recorte 003 (chaves de capa/documento, persistência, adaptador, reconciliação e testes) e alinhar a futura 004 (galeria, sem antecipar sua implementação). As specs executáveis residem nos repositórios de implementação; sincronizar seus documentos afetados durante a execução autorizada. Nenhum código, migration, teste, build ou operação de storage foi executado por esta publicação.
