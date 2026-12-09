@@ -1,7 +1,7 @@
 # Aether — Planejamento de engenharia de contexto
 
 **Data:** 2026-12-09  
-**Estado:** planejamento registrado a pedido do responsável; propostas de adoção e configuração pendentes de avaliação e aprovação específica.  
+**Estado:** planejamento registrado; estratégia de contexto (seção 3) aprovada pelo responsável em 2026-12-09. Execução, alterações de instruções e adoção/configuração de MCPs permanecem pendentes de autorização específica.  
 **Escopo:** contexto operacional e MCPs dos agentes de desenvolvimento. Não altera requisitos, arquitetura de runtime, specs executáveis ou critérios de aceite.
 
 ## 1. Motivação
@@ -24,7 +24,7 @@ O contexto deve indicar fontes, não duplicá-las nem substituí-las. Uma propos
 
 ## 3. Frente A — contexto.md
 
-Propor um arquivo na raiz de cada repositório, em português, com referências relativas para documentos locais e caminhos dos repositórios irmãos. O contexto geral das fontes de projeto de 03/12/2026 precisa de revisão: ele antecede decisões arquiteturais aprovadas em 04–07/12. Usar a fonte oficial vigente e o código real, distinguindo o que foi aprovado, implementado e homologado.
+Adotar como direção de planejamento um arquivo na raiz de cada repositório, em português, com referências relativas para documentos locais e caminhos dos repositórios irmãos. O contexto geral das fontes de projeto de 03/12/2026 precisa de revisão: ele antecede decisões arquiteturais aprovadas em 04–07/12. Usar a fonte oficial vigente e o código real, distinguindo o que foi aprovado, implementado e homologado.
 
 | Repositório | Conteúdo proposto |
 | --- | --- |
@@ -32,13 +32,68 @@ Propor um arquivo na raiz de cada repositório, em português, com referências 
 | Aether-Backend | Go, monólito modular, Hexagonal + Vertical Slice e Rich Domain Model; Chi, pgx/sqlc, Goose; domínios, pontos de entrada, persistência, autenticação, contratos e ferramentas locais realmente presentes. |
 | Aether-Frontend | React, Vite, TypeScript, Domain-Based + Layered; roteamento, estado por responsabilidade, comunicação, Design System, PixiJS como renderizador inicial, experiências 3D separadas, caminhos de módulos e contratos reais. |
 
-Estrutura sugerida: propósito e responsabilidade; arquitetura/stack aprovada (links); mapa de diretórios verificado; fronteiras com outros repositórios; fontes e contratos; ambiente e convenções essenciais; referências a skills e MCPs. Registrar a data da revisão. Preferir cerca de 80–150 linhas por arquivo como orientação, não meta rígida. Não copiar todos os DTOs, schemas, regras de negócio ou tasks; não registrar credenciais nem status transitório que já consta em checkpoints. Indicar explicitamente dependências aprovadas ainda não instaladas.
+Estrutura sugerida: propósito e responsabilidade; arquitetura/stack aprovada (links); mapa de diretórios verificado; fronteiras com outros repositórios; fontes e contratos; ambiente e convenções essenciais; referências a skills e MCPs. Registrar a data da revisão. Preferir inicialmente 40–100 linhas por contexto.md e 40–80 linhas por AGENTS.md como orçamento experimental, não limite rígido; a orientação anterior de 80–150 linhas para contexto.md fica substituída. Não remover regras obrigatórias para atingir uma contagem. Não copiar todos os DTOs, schemas, regras de negócio ou tasks; não registrar credenciais nem status transitório que já consta em checkpoints. Indicar explicitamente dependências aprovadas ainda não instaladas.
+
+### Estratégia de contexto aprovada — 2026-12-09
+
+O responsável aprovou a direção discutida nesta data: transformar contexto.md em roteador de conhecimento, não enciclopédia nem segundo arquivo de instruções. Aplicar as seguintes práticas no planejamento dos três repositórios:
+
+| Prática | Direção aprovada |
+| --- | --- |
+| Progressive Disclosure | Contexto inicial mínimo; aprofundar por referências, requisitos e decisões pertinentes. |
+| Just-in-Time Context | Recuperar informações sob demanda, conforme o lote, domínio e contrato afetados. |
+| Hierarchical Context | Instruções locais por diretório apenas quando houver regras específicas, estáveis e necessárias; não multiplicar AGENTS.md por padrão. |
+| Contexto versionado | Manter os mapas no Git, revisar com mudanças relevantes e referenciar fontes oficiais e revisões aplicáveis. |
+| Documentação integral | Não carregar toda a arquitetura, todos os contextos ou todas as skills automaticamente. Preservar leituras obrigatórias de governança e aceite. |
+| Recuperação semântica | Experimentar MCPs como Gopls separadamente, com acesso restrito e avaliação de benefício. |
+| Memória paralela, RAG vetorial próprio | Não adotar inicialmente; reavaliar apenas diante de lacuna demonstrada. |
+| Atualização automática irrestrita | Não adotar; revisar alterações de contexto e preservar a governança vigente. |
+
+Fluxo de descoberta: AGENTS.md (regras e limites) → contexto.md (mapa consultado quando necessário) → decisões/specs/skills pertinentes → código e ferramentas autorizadas. Tasks e checkpoints registram progresso e evidência, não o contexto estável. Não usar esse fluxo para ignorar a constituição, source.md, execute-spec, execucao-economica ou documentos obrigatórios. Evitar exigir leitura repetida de contexto já disponível e vigente.
+
+| Exemplo de lote | Fontes a localizar |
+| --- | --- |
+| Autenticação | Identidade, segurança, persistência, contratos aplicáveis. |
+| Upload de imagens | Storage, biblioteca de assets, autorização. |
+| Movimentação de atores | Aether Engine, estado, sincronização. |
+| Interface | Identidade visual, Design System, componentes. |
+| Migration | Modelagem, Goose, sqlc; execução pelo responsável. |
+
+### Descoberta de arquivos e convenções dos agentes
+
+Não existe padrão universal chamado contexto.md. Codex usa AGENTS.md; Claude Code usa CLAUDE.md (e pode suportar outras convenções conforme versão); GitHub Copilot utiliza .github/copilot-instructions.md e AGENTS.md conforme superfície; Cursor utiliza .cursor/rules/ e AGENTS.md. O Aether mantém sua convenção própria para o mapa, sem replicar automaticamente instruções em todos os formatos.
+
+No Codex, a descoberta percorre os diretórios aplicáveis da raiz do projeto até o diretório de trabalho, combinando instruções e priorizando as mais específicas em seu escopo. Em cada diretório é selecionado no máximo um arquivo, na ordem AGENTS.override.md, AGENTS.md e nomes alternativos de project_doc_fallback_filenames. O limite padrão documentado para o conjunto de instruções do projeto é 32 KiB (project_doc_max_bytes); trata-se de limite técnico, não de meta de tamanho.
+
+Não configurar project_doc_fallback_filenames = ["contexto.md"] como mecanismo para carregar o contexto junto ao AGENTS.md: o fallback não agrega um segundo arquivo no mesmo diretório. Preferir referência explícita e condicional no AGENTS.md, por exemplo: "Consulte contexto.md quando precisar localizar módulos, contratos, decisões ou fronteiras do projeto que ainda não estejam claros no lote atual; leia somente as fontes aplicáveis." A redação final e alteração dos AGENTS.md serão tratadas na execução autorizada. Não presumir descoberta automática em subdiretórios fora da cadeia de trabalho; identificar instruções locais aplicáveis quando necessário.
+
+### Conteúdo e manutenção
+
+- Incluir propósito, responsabilidades e fronteiras, decisões/stack aprovadas em síntese, mapa curto de pontos de entrada e módulos relevantes (somente caminhos confirmados), fontes oficiais e contratos, repositórios irmãos, referências a skills e ferramentas. Indicar quais informações são aprovadas, implementadas ou ainda pendentes quando a distinção for material.
+- Excluir listagens completas de arquivos, versões já disponíveis em manifests/lockfiles, DTOs e schemas reproduzidos, histórico integral de decisões, progresso volátil e instruções já mantidas em AGENTS.md ou skills. Priorizar informações não triviais de inferir do código.
+- Exemplo backend: propósito de servidor autoritativo; monólito modular, Hexagonal + Vertical Slice e Rich Domain Model com referência aos ADRs; Go/Chi, PostgreSQL/pgx/sqlc, Goose e Supabase Storage; isolamento por tenant; limites domínio/adaptadores; caminhos para specs/source.md, arquitetura, skills e repositórios irmãos. Exemplo ilustrativo, não novo contrato.
+- Atualizar apenas as seções afetadas por mudanças verificadas de arquitetura, contratos, caminhos ou ferramentas. Conferir referências relativas e revisão de origem; preservar precedência e reportar divergências. Não transformar estimativas de linhas em justificativa para omitir segurança, requisitos ou aceite.
+
+### Fundamentação e limites da evidência
+
+Referências consultadas em 2026-12-09; resultados de outros projetos não demonstram economia no Aether.
+
+- [Gloaguen et al., Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents? (2026)](https://arxiv.org/abs/2602.11988): os experimentos mostram aumento de exploração e custo com arquivos de contexto, sem benefício consistente de resolução. A discussão de custo reporta aumentos médios de aproximadamente 20% e 23% nos dois conjuntos avaliados. Não extrapolar esses percentuais para nosso fluxo ou assumir que toda instrução é prejudicial.
+- [Do Context Files Help Coding Agents? A Two-Agent Ablation Study on Real Repositories (REALM 2026)](https://aclanthology.org/2026.realm-1.5/): 288 execuções avaliadas, 17 tarefas e três repositórios, com Claude Code e Codex. Não houve benefício mensurável de correção decorrente da estratégia de injeção nesse estudo; efeitos sobre processo podem diferir.
+- [Toward an Evidence-Based Template for Agent Instruction Files (2026)](https://arxiv.org/abs/2611.02383): levantamento de 3.387 arquivos em mil repositórios; 16,1% de 386 pares de seções correspondentes examinados manualmente forneceram orientações divergentes. Motivação para não duplicar regras em múltiplos formatos.
+- [OpenAI — Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md): descoberta hierárquica, fallback e orçamento técnico de instruções.
+- [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents): contexto inicial enxuto e recuperação dinâmica conforme necessidade.
+- [Claude Code — memória e instruções](https://code.claude.com/docs/en/memory): orientação de manter CLAUDE.md preferencialmente abaixo de 200 linhas, não limite universal.
+- [GitHub Copilot — Custom instructions](https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions): orientações curtas, específicas e autocontidas.
+- [Cursor — Rules](https://cursor.com/docs/context/rules): regras por escopo e mecanismos de contexto; conferir convenções na versão efetivamente utilizada.
+
+Medir no Aether antes de endurecer metas ou ampliar infraestrutura. Comparar lotes equivalentes com e sem o mapa de contexto, registrando leituras, chamadas, custo quando disponível, precisão, retrabalho e cumprimento do aceite. Separar o efeito do contexto do efeito dos MCPs. Nenhuma instalação, execução ou alteração de arquivos operacionais decorre desta aprovação de planejamento.
 
 ### Entregas pendentes
 
 - [ ] Inventariar estrutura, AGENTS.md, source.md, decisões, skills e configuração real dos três repositórios, inclusive configuração local do Codex com o responsável.
 - [ ] Elaborar e revisar contexto.md geral e os dois contextos de implementação.
-- [ ] Definir consulta pelo AGENTS.md e skills sob demanda, sem carregar os três contextos em toda tarefa; alterações de instruções exigem autorização própria.
+- [ ] Implementar a consulta explícita e condicional pelo AGENTS.md e skills sob demanda conforme estratégia aprovada, após autorização própria para alterar instruções.
 - [ ] Revisar e atualizar a referência de contexto utilizada no projeto ChatGPT, sem confundi-la com a fonte oficial versionada.
 - [ ] Definir manutenção pontual quando decisões, fronteiras, caminhos ou ferramentas mudarem; evitar auditorias e releituras gerais.
 
@@ -98,4 +153,4 @@ Investigar servidor interno em Go apenas se os pilotos evidenciarem uma lacuna r
 - [Aether-Backend: fonte das specs](https://github.com/CarlosVLemos/Aether-Backend/blob/main/specs/source.md) e [Aether-Frontend: fonte das specs](https://github.com/CarlosVLemos/Aether-Frontend/blob/main/specs/source.md).
 - Diretriz de execução do responsável de 07/12/2026, consolidada no manual de execução de specs v1.1 nas fontes do projeto ChatGPT; sua eventual sincronização nos AGENTS.md/skills exige autorização própria.
 
-Este registro documenta o planejamento solicitado, não aprova candidatos individuais, não autoriza instalação ou execução e não cria uma feature de produto. As entregas permanecem pendentes até autorização e evidência.
+Este registro documenta o planejamento solicitado e a estratégia de contexto aprovada em 09/12/2026; não aprova candidatos MCP individuais, não autoriza instalação ou execução e não cria uma feature de produto. As entregas permanecem pendentes até autorização e evidência.
