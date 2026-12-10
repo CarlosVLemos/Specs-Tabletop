@@ -145,3 +145,8 @@ background_fit obrigatório no DTO e na persistência de scene.scenes: VARCHAR(2
 ## Complemento DB-029 — locked
 
 Booleanos locked de scene.layers e scene.objects preservados; significam proteção editorial do rascunho, não precondição do PATCH autorizado. Validar tipo e persistir valor final; não confundir com locks PostgreSQL. Sem alteração de coluna, tabela ou FK.
+
+
+## Complemento DB-030 — Tipos físicos e ordenação do editor 006
+
+Ver [DB-030](decisions.md#db-030--refinamentos-de-implementação-do-editor-006-2026-12-10). scene.layers.opacity e scene.objects.opacity NUMERIC(4,3); scene.objects.position_x/y NUMERIC(10,3), width/height NUMERIC(8,3), rotation NUMERIC(6,3); sort_order INTEGER não negativo em ambas. Precisão validada antes de persistir, limites explícitos conforme spec. Ordem por sort_order ASC, id ASC, escopo cena para layers e layer para objects, intervalo inicial 1024, empates permitidos. Reorganização no lote versionado do editor, sem atualização silenciosa no servidor. FK de layer por tenant/cena, usando chave candidata de scene conforme plano; demais referências compostas preservadas. Backfill simples e criação atômica de camada inicial comum, sem nova coluna. Nenhuma tabela ou rota adicional; nenhum tipo homologado por execução neste registro.
