@@ -143,6 +143,19 @@ Referências são pontos de partida, não auditorias de segurança ou confirmaç
 
 Comparar tarefas pequenas e semelhantes com e sem MCP, usando a mesma revisão e critérios de aceite, preferencialmente separando mudanças de contexto das mudanças de ferramenta. Registrar versão/configuração, chamadas e volume de respostas, leituras repetidas, tempo, retrabalho, precisão de contratos, qualidade das entregas, falhas ambientais e consumo quando houver telemetria disponível. Não estimar economia a partir de alertas globais isolados. Se houver piora, redundância, risco ou custo de manutenção excessivo, desativar ou adiar. O responsável executa as verificações e fornece os resultados; o agente não declara homologação sem evidências.
 
+### Avaliação futura de skills — Anthropic Skill Creator (2026-12-10)
+
+**Estado:** candidato registrado a pedido do responsável; avaliação, instalação e execução pendentes de validação e autorização específica.
+
+Avaliar a [skill-creator da Anthropic](https://github.com/anthropics/skills/tree/main/skills/skill-creator), também disponível no [Skills.sh](https://skills.sh/anthropics/skills/skill-creator), como referência externa para avaliação experimental das skills locais. A consolidação cotidiana permanece sob responsabilidade de `aether-skill-creator`; não substituir a governança do Aether. O objetivo é medir qualidade, ativação, retrabalho, tempo e consumo de tokens quando a telemetria estiver disponível, em vez de presumir melhoria pela mera atualização de instruções.
+
+- [ ] Revisar a revisão de origem, licença, SKILL.md, scripts, dependências, permissões, acesso à rede e relatórios de segurança. Conferir a compatibilidade com a versão efetiva do Codex CLI, incluindo mecanismos que dependam do Claude Code ou de subagentes. Não executar scripts externos durante a inspeção sem autorização.
+- [ ] Propor um piloto pequeno e isolado: comparar tarefas equivalentes com e sem a skill avaliada (ou entre versões), usando a mesma revisão, modelo, configuração e critérios de aceite. Registrar resultados, custo observado, tempo e falhas; não extrapolar resultados de uma única execução. Definir orçamento e ponto de parada antes de autorizar benchmarks, que podem multiplicar o consumo.
+- [ ] Após validação e aprovação explícita, instalar a revisão fixada da skill externa nos repositórios Aether-Frontend e Aether-Backend, conforme compatibilidade comprovada. Manter origem, licença, revisão e eventuais adaptações registradas. Caso não seja compatível ou o benefício não justifique o custo, manter apenas a referência ou adiar.
+- [ ] Usar seletivamente para avaliações específicas, sem ativação automática a cada tarefa. Preservar AGENTS.md, fontes oficiais, `execute-spec` e `execucao-economica`; não enviar segredos, dados privados ou código sensível a terceiros nem executar instalações, testes abrangentes ou benchmarks sem autorização.
+
+Nenhuma instalação, adaptação ou medição foi realizada por este registro. Trata-se de evolução do fluxo de engenharia de agentes, não de dependência do runtime, MCP adicional ou nova spec de produto.
+
 ## 6. Evolução opcional — Aether MCP Server
 
 Investigar servidor interno em Go apenas se os pilotos evidenciarem uma lacuna recorrente de descoberta documental. Ferramentas candidatas: get_project_context, get_spec, get_task, get_decision, get_api_contract, get_dependencies, get_checkpoint e get_project_status. Respostas pequenas, referências a caminho/revisão e estado real; leitura inicialmente, sem segundo banco de memória e sem integração com o runtime do tabletop. Comparar custo com busca local, índices Markdown e skills. Não criar serviço, repositório ou dependência nesta etapa.
