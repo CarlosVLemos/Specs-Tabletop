@@ -371,6 +371,10 @@ Change Tracker deriva diff tipado determinístico base→rascunho; colapsar repe
 
 Tarefas frontend 006: 014 mantém 007,010,012,013 e upload 004 habilitado; 015 depende 002,009–012; 016 depende 003,004,012,015. 014 e 015–016 são ramos independentes; 017/018 convergem. Núcleo/save reconhecem estado provisório de objeto sem asset confirmado e impedem salvar enquanto existir pendência no rascunho, testável com fixtures sem bucket. Não desabilitar esse guard; integração real clipboard/storage obrigatória para aceite final. Validar contrato do Go independentemente do upload quando possível.
 
+## FE-024 — Refinamento da fundação do tabletop (2026-12-10)
+
+As onze discussões de refinamento da 006 Frontend foram aprovadas pelo responsável. A [consolidação oficial](refinamento-006-frontend.md) detalha inventário, reaproveitamento, estúdio híbrido com galeria inferior, menus, ferramentas, integração 004, renderização, arquitetura, estado, desempenho e execução. Complementa FE-021–023 e FE-004–016 somente nos pontos refinados, preservando DB-030, contratos, segurança e isolamento. Marcações temporárias são locais e não persistidas; 18 tarefas e nove blocos, construção seguida de auditorias/correções e novos testes. Backend permanece encerrado em desenvolvimento com restrições externas; nenhuma rota ou tabela nova. Publicação documental autorizada, sem autorização de implementação, instalações ou homologação.
+
 ## Ideia futura — Castelo medieval interativo
 
 **Data:** 2026-12-07  
