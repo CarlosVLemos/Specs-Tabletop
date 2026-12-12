@@ -102,3 +102,7 @@ Cenários pertencem a um mundo e podem ter pai opcional do mesmo mundo, sem cicl
 ## Complemento DB-026
 
 Layer pertence ao cenário do tenant, object pertence ao mesmo mundo/cenário/layer e referencia asset gallery do tenant; FKs compostas e restrição de deleção do asset. Nova associação/cópia exige asset ativo e ready; referência já existente arquivada permanece válida. Excluir layer somente vazia no estado final e manter pelo menos uma. Excluir cena/mundo remove objetos, layers e recibos editor no mesmo commit, preservando galeria. integration.processed_commands ligado a emissor e escopo editor, sem sessão RPG; não criar relações físicas com atores/sessões futuras. Locks e versão compartilhada 005/006 preservam integridade.
+
+## Complemento 007 — Relações de atores
+
+Consultar [consolidação técnica](../../consolidacao-tecnica-007-atores.md#dados-1626) para escopos exclusivos, catálogos, tags e condições. FKs compostas tenant/world; preservar entidades independentes, restringir exclusão de definição com instâncias e instância com tokens. Excluir cena preserva atores; exclusão coordenada de mundo preserva galeria. O diagrama histórico não representa as nove novas tabelas; desenho relacional definitivo pendente.
