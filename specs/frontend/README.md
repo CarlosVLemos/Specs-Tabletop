@@ -393,3 +393,7 @@ Explorar um castelo 3D compacto com cerca de cinco cômodos funcionais. A navega
 Primeiro recorte sugerido para avaliação futura: salão e biblioteca ligados por uma porta. Ao clicar nela, a câmera cruza a passagem e enquadra o púlpito. Ao clicar no livro, abre-se o painel de regras. Avaliar Three.js para essa experiência de navegação, mantendo o tabletop com PixiJS (FE-008).
 
 Referências: [Dream Home](https://aditano.github.io/Dream-Home/) para a navegação guiada do menu Rooms (código GPL-3.0, referência de comportamento); [interior do Teranox](https://sketchfab.com/3d-models/complete-medieval-tiled-castle-interior-7c41daa4d30544279b13286402491da8) como modelo candidato (CC BY), com planta e enquadramentos a validar; [kit modular do Pedram Ashoori](https://sketchfab.com/3d-models/medieval-castle-modular-kits-interior-bde29c804d6247c59d29a2ade11e69bc) (CC BY) e [Modular Dungeon Pack do Quaternius](https://quaternius.com/packs/medievaldungeon.html) (CC0) como alternativas para montar o interior.
+
+## Recorte 007 — Gerenciamento de atores
+
+[Consolidação técnica aprovada](../consolidacao-tecnica-007-atores.md): domínio Actor independente, estado confirmado compartilhado por instância, biblioteca/ficha/inspetor, integração incremental PixiJS com tokens compostos e LOD opcional. Rascunhos provisórios por aba, sem duplicar estado RPG nos tokens. REST exclusivo; contratos e benchmarks pendentes. Sem autorização de implementação.
