@@ -99,3 +99,8 @@ AUD-005/006 aprovados: sincronizar contrato 002 frontend e ajuste de mapa DB-028
 ## Revisão de auditoria — engine e interação (2026-12-06)
 
 AUD-007/008/010 aprovados: DB-029, SYNC-009, FE-023, SEC-021. Proteção editorial local, diff simplificado, clipboard com identificação opaca e ramos independentes de implementação. Sem novas tabelas, rotas ou tarefas; sem execução.
+
+## Checkpoint 006 e discussão funcional 007 (2026-12-12)
+
+- [Checkpoint de homologação da 006](specs/checkpoint-006-homologacao.md): implementação com homologação parcial, evidências e pendências; sem encerramento integral.
+- [Consolidação funcional da 007 — Gerenciamento de atores](specs/consolidacao-funcional-007-atores.md): quinze discussões aprovadas, fronteiras, proposta preliminar e questões abertas. Não é spec executável nem autorização de implementação. A baseline de dados requer revisão posterior.
