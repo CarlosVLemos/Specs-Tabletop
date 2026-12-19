@@ -57,3 +57,9 @@ Ordem inicial aprovada para validar: capacidade global de storage (advisory lock
 ## Complemento 007 — Concorrência de atores
 
 [Discussões 27–29 e 37](../../consolidacao-tecnica-007-atores.md#concorrência-e-backend-2729) aprovam versões por definição/instância, deltas transacionais, lotes atômicos, recibos generalizados e extensão candidata de AUD-004. READ COMMITTED e ordenação de UUIDs preservados; validar ordem física, conflitos entre catálogos e exclusões antes do aceite. Não criar fila global.
+
+## Complemento 008 — Ativação, integridade e histórico
+
+[Consolidação técnica 008](../../consolidacao-tecnica-008-habilidades-e-dados.md) e [SYNC](../sync-decisions.md): proteger habilidade, ator e referências compatíveis sob ordem de locks ampliada da 007, a validar sem fila global; custo rígido exige pagamento integral, política flexível pode extrapolar com aviso. Validação e RNG no backend, avaliação racional limitada. Evento, recursos e recibo confirmados conjuntamente; falha aborta tudo. Replay autorizado antes de conflito de versão e sem repetição. Materialização provisória integra save da 007; histórico de RPG e estado oficial não são revertidos por undo editorial.
+
+Índice candidato de communication.rpg_events: (tenant_id, world_id, created_at, id) para cursor; índices adicionais somente por consulta medida. Uma linha por operação, JSONB versionado; visibilidade original preservada e revelação auditável sem modificar resultado. Sem GIN indiscriminado, agrupamento por período, partições, sharding ou arquivo automático nesta etapa. Retenção de recibos distinta dos acontecimentos, sem limpeza automática antes de política explícita. Medir crescimento, contenção, paginação e recuperação. Sem benchmark executado.

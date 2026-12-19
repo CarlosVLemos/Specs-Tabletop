@@ -108,3 +108,9 @@ AUD-007/008/010 aprovados: DB-029, SYNC-009, FE-023, SEC-021. Proteção editori
 ## Consolidação técnica 007 — 12/12/2026
 
 [Decisões técnicas aprovadas (discussões 16–37)](specs/consolidacao-tecnica-007-atores.md) complementam as quinze discussões funcionais. Baseline candidata evolui para 50 tabelas, 28 físicas previstas ao final da 007. Os totais anteriores continuam históricos. Sem autorização de spec executável ou implementação; homologação 006 permanece parcial.
+
+## Consolidação 008 — Habilidades e dados (19/12/2026)
+
+- [Consolidação funcional](specs/consolidacao-funcional-008-habilidades-e-dados.md) — decisões de produto: habilidades independentes com três escopos, categorias/grupos organizacionais, custos múltiplos, expressões nomeadas, rolagens avulsas e histórico de RPG.
+- [Consolidação técnica](specs/consolidacao-tecnica-008-habilidades-e-dados.md) — 30 discussões e AUD-008-01–08 aprovados: Dice independente, parser próprio, autoridade Go, expressões e resultados inteiros, consistência transacional, histórico paginado e REST. Emenda conceitual à 007 registrada; amplitude/representação física, limites e benchmarks ainda pendentes.
+- [Baseline de dados](specs/architecture/database/README.md#complemento-008--habilidades-e-dados-19122026), [sincronização](specs/architecture/sync-decisions.md), [backend](specs/backend/README.md) e [frontend](specs/frontend/README.md) complementados no recorte 008. Planejamento aprovado para registro, sem spec executável, DDL ou implementação autorizada.

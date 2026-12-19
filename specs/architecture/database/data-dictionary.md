@@ -65,6 +65,8 @@ Fluxo: cadastrar Goblin uma vez, escolher quantidade 10, criar dez instâncias e
 
 ## combat
 
+**Histórico:** o complemento 008 deste documento substitui as candidatas de habilidades deste schema pela entidade unificada de ability; não materializar o quadro histórico.
+
 | Tabela | Colunas candidatas e tipos | Finalidade |
 |---|---|---|
 | abilities | id UUID PK; tenant_id, world_id UUID FKs; name VARCHAR(150); description TEXT; dice_expression VARCHAR(200) opcional; icon_asset_id UUID FK opcional; created_at, updated_at TIMESTAMPTZ | Habilidade reutilizável: descrição, dado e custo opcional. |
@@ -88,6 +90,8 @@ O resultado da rolagem não é semanticamente dano/cura; o mestre interpreta. N�
 A localização é representada pelos objetos de cenário vinculados às instâncias, não por presented_scene_id. A sessão pode apresentar outra cena sem transportar atores. Múltiplas representações são permitidas; localização operacional e movimento ainda requerem definição. Identidade temporária e autenticação são representadas em identity; participação e delegação continuam distintas. Posições e recursos correntes persistem no mundo, sem cópia do cenário por sessão.
 
 ## communication
+
+**Histórico:** o complemento 008 substitui a candidata dice_rolls por rpg_events, sem exigir mensagem ou sessão. As demais candidaturas de comunicação permanecem futuras.
 
 | Tabela | Colunas candidatas e tipos | Finalidade |
 |---|---|---|
@@ -154,3 +158,21 @@ Ver [DB-030](decisions.md#db-030--refinamentos-de-implementação-do-editor-006-
 ## Complemento 007 — Direção lógica aprovada (12/12/2026)
 
 A [consolidação técnica](../../consolidacao-tecnica-007-atores.md#dados-1626) prevalece nos pontos alterados sobre o inventário histórico: adicionar actor.attribute_definitions, actor.default_attributes, actor.attributes, actor.categories, actor.folders, actor.tags, actor.definition_tags, actor.instance_tags e actor.marker_definitions. Substituir atributos JSONB por valores tipados relacionais, actor_type por categoria, marcadores diretos por associações a catálogo; recursos e atributos com escopo e propriedade, valores/limites independentes. NUMERIC(15,4) candidato. Definições/instâncias com versão própria; actor_token exige referência à instância e pode herdar imagem; asset opcional para token, não para image. Generalizar recibos de comandos sem cena. Sem HP obrigatório ou indicador automático de morte. O dicionário físico completo, constraints e índices permanecem pendentes; não executar DDL.
+
+## Complemento 008 — Direção lógica de Ability e histórico (19/12/2026)
+
+Prevalece sobre as seções históricas combat e communication.dice_rolls nos pontos abaixo. Inventário indicativo, não DDL. Ver [consolidação técnica 008](../../consolidacao-tecnica-008-habilidades-e-dados.md#3-modelagem-lógica-candidata).
+
+| Tabela candidata | Campos e invariantes indicativos |
+|---|---|
+| ability.abilities | Identidade, tenant/world, escopo world/definition/instance e proprietário exclusivo, origem opcional, nome, descrição, ícone, categoria/grupo, ordem, favorito, habilitação e arquivamento; versão apropriada |
+| ability.categories | Catálogo do mundo, classificação sem efeito mecânico |
+| ability.groups | Proprietário coerente com escopo de habilidade, organização de um nível |
+| ability.costs | Habilidade, referência estável de recurso, custo inteiro positivo |
+| ability.expressions | Habilidade, nome, ordem e expressão canônica |
+| ability.expression_attributes | Expressão, vínculo estável para atributo numérico, coerência com proprietário; editar expressão e vínculos juntos |
+| communication.rpg_events | Identidade, tenant/world, cenário opcional, emissor, tipo, created_at, visibilidade original/atual, revelação (autor/data), payload JSONB versionado de expressão, atributos, lançamentos, resultados e custos |
+
+Entidade de habilidade substitui combat.abilities, combat.ability_costs, combat.actor_abilities e combat.instance_abilities: não criar tabelas de atribuição adicional. Cópias com identidade independente; exclusão da origem preserva cópias. Histórico substitui communication.dice_rolls; sem message_id obrigatório, sem cascata por exclusão da habilidade/ator histórico, sem tabela de Dice. Recibos existentes são distintos dos eventos. Proteger características e assets referenciados; exclusão de grupo move para sem grupo, categoria exige reclassificação quando utilizada.
+
+Emenda à 007: valores iniciais, atuais, limites e custos/modificadores são inteiros; atributos textuais preservados. BIGINT e inteiros textuais no transporte são candidatos, não DDL. Geometria mantém precisão anterior. Não converter frações silenciosamente. Projeção candidata 52 tabelas, não materializar chat, sessão ou combate nesta entrega.

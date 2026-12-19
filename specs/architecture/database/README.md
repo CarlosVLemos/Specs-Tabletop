@@ -76,3 +76,15 @@ Materializar scene.layers, scene.objects e integration.processed_commands, candi
 ## Complemento 007 — Gerenciamento de atores (12/12/2026)
 
 [Consolidação técnica aprovada](../../consolidacao-tecnica-007-atores.md#dados-1626): 50 tabelas candidatas em dez schemas, 16 em actor (7 históricas + 9 novas), 15 de actor previstas na 007, excluindo assignments; 28 físicas previstas após 007 (13 anteriores + 15). As contagens anteriores são históricas. Atributos relacionais, catálogos por escopo, categorias, pastas, tags e condições; scene.objects representa tokens, sem nova tabela de tokens. Desenho físico e migrations não autorizados.
+
+## Complemento 008 — Habilidades e dados (19/12/2026)
+
+A [consolidação técnica 008](../../consolidacao-tecnica-008-habilidades-e-dados.md#3-modelagem-lógica-candidata) substitui as quatro tabelas históricas candidatas de combat por seis candidatas de ability: abilities, categories, groups, costs, expressions e expression_attributes. communication.rpg_events substitui communication.dice_rolls, sem aumento líquido nesta fronteira; integration.processed_commands é reutilizada. Dice não tem schema próprio.
+
+| Inventário | 007 (projeção anterior) | 008 (projeção candidata) |
+|---|---:|---:|
+| Tabelas candidatas | 50 | 52 |
+| Schemas candidatos | 10 | 10 (ability substitui combat vazio) |
+| Tabelas físicas previstas | 28 | 35 (28 + 6 + 1) |
+
+Contagens condicionadas à conferência do estado real; o quadro inicial deste documento é histórico. Modelo unificado com três escopos, cópias independentes, vínculos estáveis, histórico por mundo sem sessão obrigatória. A emenda 007 torna valores e limites de atributos numéricos/recursos inteiros; tipos físicos e transporte pendentes. Nenhum DDL ou migration autorizado. Ver [dicionário](data-dictionary.md), [relações](relationships.md), [consistência](consistency.md) e [registro de decisões](decisions.md).

@@ -88,3 +88,7 @@ A baseline prevê atributos em JSONB copiados e normalização como evolução (
 ## Pendências de planejamento
 
 Permanecem pendentes revisão da baseline, modelagem lógica e física, arquitetura e fronteiras do backend, contratos de comunicação, arquitetura do frontend, integração com a engine, segurança, concorrência e consistência, critérios de aceite e estratégia de testes, além da elaboração de specs executáveis, plans e tasks. Nenhuma dessas decisões é tomada aqui.
+
+## Emenda conceitual aprovada pela 008 — valores inteiros (19/12/2026)
+
+A [consolidação funcional 008](./consolidacao-funcional-008-habilidades-e-dados.md#7-evolução-numérica-da-007) evolui exclusivamente a representação numérica de atributos e recursos: valores iniciais/correntes, mínimos e máximos são inteiros; atributos textuais permanecem disponíveis. Não se aplica a grandezas espaciais. A [consolidação técnica 008](./consolidacao-tecnica-008-habilidades-e-dados.md#2-emenda-numérica-da-007--aud-008-01-e-05) exige conferência dos contratos reais, resolução explícita de valores fracionários existentes e proíbe arredondamento silencioso. A implementação da emenda e a escolha de faixa/transporte ainda serão especificadas. Todo o restante da 007 permanece preservado.

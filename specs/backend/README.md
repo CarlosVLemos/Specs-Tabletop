@@ -123,3 +123,7 @@ background_fit obrigatório no DTO e na persistência de scene.scenes: VARCHAR(2
 ## Recorte 007 — Gerenciamento de atores
 
 [Consolidação técnica aprovada](../consolidacao-tecnica-007-atores.md): módulo Actor independente, contratos explícitos, transações Actor/Scene, REST com CRUD e comandos, projeções seletivas, decimais em strings, limites candidatos e homologação incremental. Não há inventário definitivo de endpoints nem autorização de implementação.
+
+## Recorte 008 — Habilidades e dados (19/12/2026)
+
+[Consolidação funcional](../consolidacao-funcional-008-habilidades-e-dados.md) e [técnica](../consolidacao-tecnica-008-habilidades-e-dados.md) aprovadas, prevalecendo sobre o cadastro simples histórico no recorte 008. Habilidades com três escopos, cópias independentes, categorias/grupos livres, zero ou múltiplos custos e expressões nomeadas. Atributos numéricos e recursos inteiros (emenda 007); parser próprio Dice Go, aritmética racional e truncamento final, d agregado e # independente, @ com referências estáveis de um ator. Atributos textuais preservados. Ativação completa consome custos uma vez, rolagem individual e avulsa não consomem. Ação associada somente a ator persistido; mestre autorizado agora, jogadores/sessões futuros. Histórico oficial por mundo, visibilidade original e revelação auditável, atomicidade com recibo; REST e casos de uso reutilizáveis, sem combate, chat, sorte adaptativa ou tempo real. Limites, tipos físicos e contratos finais dependem de especificação e benchmarks; sem implementação autorizada.

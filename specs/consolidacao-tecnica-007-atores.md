@@ -53,3 +53,7 @@ Sem morte automática nem recurso HP obrigatório; X vermelho histórico reserva
 1. Fundação; 2. atributos/recursos; 3. biblioteca; 4. ficha; 5. engine; 6. condições; 7. operações coletivas; 8. estabilização. Não necessariamente oito specs independentes.
 
 Pendentes: desenho físico/DDL, constraints e índices definitivos, escopo/retenção dos recibos, ordem de locks validada, contratos completos, composição física de código/cache, distribuição espacial do lote, critérios por task, benchmark e homologação. Preservar escopo excluído da consolidação funcional. Não gerar spec.md, plan.md, tasks, código ou migrations sem autorização específica. Esta consolidação prevalece nos pontos explicitamente alterados sobre referências históricas de dados, frontend, backend e sincronização.
+
+## Emenda conceitual aprovada pela 008 — representação numérica (19/12/2026)
+
+AUD-008-01 e 05 substituem a candidatura histórica NUMERIC(15,4) para atributos numéricos e recursos por domínio inteiro (valores, limites e iniciais); custos e modificadores da 008 também inteiros. Atributos textuais e precisão da geometria não mudam. Conferir migrations, Go, SQL, REST, Zod e formulários reais; bloquear conversão com frações ou valores fora da faixa sem resolução explícita. BIGINT/int64 e strings decimais inteiras no transporte são candidatos, não tipos físicos homologados. A [consolidação técnica 008](./consolidacao-tecnica-008-habilidades-e-dados.md#2-emenda-numérica-da-007--aud-008-01-e-05) prevalece neste ponto; não alterar código ou executar migração por este registro.

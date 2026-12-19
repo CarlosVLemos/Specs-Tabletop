@@ -77,3 +77,7 @@ Não impor DDD completo, CQRS formal ou Event Sourcing global inicialmente. Máq
 Detalhes de concorrência e runtime, modelagem de domínio e estado, fronteiras e detalhes de persistência conforme SYNC, Undo/Redo, contratos das interfaces e eventos, garantias de entrega, granularidade de slices, propriedade e implementação de repositories, versões/configuração das bibliotecas aprovadas em TECH e detalhes de implantação permanecem em aberto. Não há autorização para implementação, migrations, provisionamento ou novos requisitos de produto.
 
 Histórico e alternativas: [discussão arquitetural](backend-design-discussion.md).
+
+## Complemento 008 — Fronteiras Ability/Dice (19/12/2026)
+
+Os ADR-001–006 continuam vigentes. No recorte [008](../consolidacao-tecnica-008-habilidades-e-dados.md), Ability mantém configuração, custos, expressões e referências; Actor mantém características e estado; Dice é um núcleo de cálculo independente, sem persistência ou conhecimento de identidade/transportes. Casos de uso compõem módulos por contratos públicos e transação explícita, integrando histórico oficial sem acesso aos repositories internos alheios. Autoridade de rolagens no Go; fonte uniforme nesta entrega, preparada para futura substituição controlada sem mecanismo de sorte agora. REST exclusivo no recorte, sem broker, Pub/Sub, GraphQL, WebSocket, runtime adicional ou Outbox por antecipação.
