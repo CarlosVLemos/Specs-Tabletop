@@ -15,10 +15,10 @@ Nesta entrega, apenas o mestre opera funcionalidades oficiais; o controle delega
 - **Habilidade de definição:** cópia associada a um ator-modelo ou criada exclusivamente nele. Serve como configuração para futuras instâncias.
 - **Habilidade de instância:** cópia independente, ou habilidade exclusiva criada diretamente na instância. É a entidade utilizável nas ações oficiais.
 - Atribuir a partir da biblioteca cria cópia com identidade própria e origem rastreável. Instanciar a definição copia suas habilidades e remapeia as referências para as características da instância. Não há herança dinâmica nem propagação automática.
-- Nome obrigatório; descrição livre; ícone opcional nativo ou da biblioteca de assets; categoria, grupo, ordem e favorito para organização. Reutilizar a galeria, sem upload ou armazenamento próprio do módulo.
+- Nome obrigatório; descrição livre; ícone opcional nativo ou da biblioteca de assets; categoria opcional, grupo opcional, ordem e favorito para organização. Reutilizar a galeria, sem upload ou armazenamento próprio do módulo.
 - Categorias iniciais Ativa, Passiva e Narrativa, personalizáveis por mundo. São títulos de cadastro, não classes de regra. A habilitação de ativação é configuração independente da categoria; nenhuma categoria tem consequências implícitas.
 - Grupos personalizados de um nível organizam as habilidades por proprietário, sem comportamento mecânico; não criar árvore, regras de precedência ou efeitos por grupo. Permitir busca, filtros, ordenação e conteúdo sem grupo.
-- Edição, duplicação, arquivamento e restauração preservam independência. Modelo arquivado não admite novas atribuições; cópias anteriores não mudam. Excluir um modelo não exclui cópias; a origem pode ficar ausente. Arquivar habilidade atribuída impede seu uso oficial, sem alterar histórico. Excluir habilidade não exclui acontecimentos anteriores. Excluir grupo move conteúdo para sem grupo; excluir categoria usada exige reclassificação explícita.
+- Edição, duplicação, arquivamento e restauração preservam independência. Modelo arquivado não admite novas atribuições; cópias anteriores não mudam. Excluir um modelo não exclui cópias; a origem pode ficar ausente. Arquivar habilidade atribuída impede seu uso oficial, sem alterar histórico. Excluir habilidade não exclui acontecimentos anteriores. Excluir grupo move conteúdo para sem grupo; excluir categoria usada exige reclassificação explícita para outra categoria ou sem categoria.
 
 ## 3. Custos, ativação e características
 
@@ -118,3 +118,7 @@ Demonstrar independência das cópias; personalização sem consequência mecân
 - [Backend](backend/README.md), [Frontend](frontend/README.md), [SYNC](architecture/sync-decisions.md).
 - Discussões 01–30 da 008 e aprovação dos refinamentos AUD-008-01–08 nesta conversa, em 19/12/2026. Os agrupamentos acima consolidam temas; não pretendem reproduzir uma transcrição literal.
 - Somente os pontos expressamente evoluídos substituem contratos anteriores. As fontes remotas consultadas são referências de planejamento, não evidências da implementação atual.
+
+## Complemento aprovado — auditoria cruzada
+
+Aplicar [X04–X08 e X10](auditoria-cruzada-008-habilidades-e-dados.md): categoria opcional sem padrão implícito; cópia de grupos por proprietário; remoção de valor referenciado bloqueada; distinção de ausência, lista vazia e lista personalizada no save provisório; recuperação da mesma intenção sem duplicar efeitos. A lista de acontecimentos apresenta resumo leve, com detalhe sob demanda (X09). Nenhuma implementação autorizada.

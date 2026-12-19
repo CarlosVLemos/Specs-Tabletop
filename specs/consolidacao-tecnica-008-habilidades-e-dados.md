@@ -167,3 +167,7 @@ A publicação autorizada em 19/12/2026 registra as consolidações e os complem
 - [Consolidação funcional 007](consolidacao-funcional-007-atores.md) (blob aad7970d9f9e9cccecd4e5119924fa479b8a4744) e [técnica 007](consolidacao-tecnica-007-atores.md) (blob e2ae50eab08bb670443281465be726fda7ca8d4c).
 - [Baseline](architecture/database/README.md), [SYNC](architecture/sync-decisions.md), [Backend](backend/README.md), [Frontend](frontend/README.md), main consultada em 19/12/2026.
 - Discussões 01–30 e aprovação dos oito refinamentos nesta conversa. Guia de criação de specs e manual de execução v1.1 fornecidos como fontes do projeto. As decisões da conversa não estão presentes nos blobs citados; não atribuir aprovação retroativa a eles.
+
+## Complemento aprovado — auditoria cruzada backend/frontend
+
+Os dez refinamentos [X01–X10](auditoria-cruzada-008-habilidades-e-dados.md) prevalecem nos pontos expressamente refinados. Contratos OpenAPI são antecipados à task 001 Go; confirmação real permanece na 011. A categoria de habilidade tem FK opcional. Arbitragem por chave antecede RNG; proteção de referências inclui valor na ficha, não só catálogo. A emenda física BIGINT/string inteira é a direção aprovada, condicionada a preflight e rollout coordenados; limites e benchmarks continuam candidatos. A projeção leve de lista não substitui o payload versionado imutável. Integração provisória é gate separado da operação de persistidos. Não se autoriza implementação neste registro.
