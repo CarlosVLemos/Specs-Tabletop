@@ -251,3 +251,7 @@ Clipboard Dispatcher único para eventos reais de copy/paste no editor, respeita
 ## Complemento 007 — Autorização de atores
 
 [Discussão 34](../consolidacao-tecnica-007-atores.md#segurança-34): exclusivamente mestre autorizado, referências por tenant/mundo, assets do tenant, validação contextual e deny-by-default. Visibilidade não equivale a autorização; ACL granular e delegação fora do escopo. Não autoriza implementação.
+
+## Complemento 009 — Apresentação local e autoridade do mestre (25/12/2026)
+
+D02/D03/D12 na [consolidação técnica](../consolidacao-tecnica-009-modo-sessao.md): exclusivamente proprietário autenticado, escopo tenant/world/session e referências revalidadas; não há convidados, sessão pública ou delegação. Apresentação em janela local somente leitura, filtrada por projeção autorizada antes da renderização/distribuição: sem notas, fichas privadas, segredos, rascunhos, objetos ocultos ou assets indevidos. Canal local não é identidade/credencial; escopar, recuperar após F5, invalidar em logout/encerramento e jamais transferir link público/segredo. A conta mestre continua administrativa, não prometer proteção contra acesso ao seu dispositivo/conta. SEC-010: máscara de névoa não protege pixels do mapa integral já entregue; não tratar ocultação gráfica como autorização ou confidencialidade criptográfica. Preservar CSRF, grants, allowlist e política de apresentação; sem autorização de implementação.

@@ -88,3 +88,7 @@ A [consolidação técnica 008](../../consolidacao-tecnica-008-habilidades-e-dad
 | Tabelas físicas previstas | 28 | 35 (28 + 6 + 1) |
 
 Contagens condicionadas à conferência do estado real; o quadro inicial deste documento é histórico. Modelo unificado com três escopos, cópias independentes, vínculos estáveis, histórico por mundo sem sessão obrigatória. A emenda 007 torna valores e limites de atributos numéricos/recursos inteiros; tipos físicos e transporte pendentes. Nenhum DDL ou migration autorizado. Ver [dicionário](data-dictionary.md), [relações](relationships.md), [consistência](consistency.md) e [registro de decisões](decisions.md).
+
+## Complemento 009 — Sessão do mestre (25/12/2026)
+
+A [consolidação técnica](../../consolidacao-tecnica-009-modo-sessao.md) delimita unidades lógicas: sessão, associação de instâncias participantes, HUD, ordem/rodada/ator atual, notas de campanha e de sessão, névoa por cenário e contexto de sessão opcional em communication.rpg_events. Não materializar convidados, convites, vínculos de jogadores, chat ou delegações. O schema session permanece candidato histórico; associação de atores não equivale a participação autenticada. Contagem de tabelas físicas e lógicas da 009 depende da auditoria de migrations reais, inclusive 00012, e desenho físico posterior; não alterar os totais históricos da 008 nem assumir nova tabela por conceito. Ver [registro de decisões](decisions.md). Nenhum DDL ou execução autorizados.

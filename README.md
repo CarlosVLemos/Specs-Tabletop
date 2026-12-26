@@ -116,3 +116,9 @@ AUD-007/008/010 aprovados: DB-029, SYNC-009, FE-023, SEC-021. Proteção editori
 - [Baseline de dados](specs/architecture/database/README.md#complemento-008--habilidades-e-dados-19122026), [sincronização](specs/architecture/sync-decisions.md), [backend](specs/backend/README.md) e [frontend](specs/frontend/README.md) complementados no recorte 008. Planejamento aprovado para registro, sem spec executável, DDL ou implementação autorizada.
 
 - [Auditoria cruzada 008](specs/auditoria-cruzada-008-habilidades-e-dados.md) — dez refinamentos X01–X10 aprovados, contratos antecipados, tarefas preservadas; execução não autorizada.
+
+## Consolidação 009 — Modo de sessão e experiência de mestragem (25/12/2026)
+
+- [Consolidação funcional](specs/consolidacao-funcional-009-modo-sessao.md): três etapas e D01–D14 aprovadas, modo Estúdio/Sessão/Apresentação local, interação contextual, HUD, névoa, notas, turnos e visão geral; multiplayer ativo adiado.
+- [Consolidação técnica](specs/consolidacao-tecnica-009-modo-sessao.md): arquitetura, persistência, integridade, duas auditorias frontend, modelo lógico candidato, contratos a detalhar e homologação conjunta 008/009. As decisões anteriores de multiplayer permanecem para evolução.
+- Publicação documental autorizada na main; não autoriza specs executáveis, migrations, testes ou implementação. Meta de primeira partida 29/12, condicionada à homologação.
