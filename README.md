@@ -4,9 +4,9 @@ Repositório de documentação e decisões do Aether, uma plataforma de mestrage
 
 **Nome oficial do produto:** Aether (anteriormente referido como Tabletop). O nome do repositório permanece Specs-Tabletop.
 
-**Estado:** contrato conceitual revisado (v0.2) — planejamento aberto, sem autorização de implementação.
+**Estado:** contrato conceitual revisado (v0.2); primeira baseline estável do MVP publicada em 29/12/2026, com homologação local aprovada e aceite integral da 009 ainda aberto. Ver [checkpoint do MVP](specs/checkpoint-009-mvp-v1.md).
 
-O objetivo desta base é preservar a visão do produto, os acordos atuais e as hipóteses técnicas para discussão futura. Não representa uma especificação executável, um cronograma ou uma confirmação de que as funcionalidades já existem.
+O objetivo desta base é preservar a visão do produto, os acordos, as hipóteses técnicas e os checkpoints de execução. Os registros conceituais não são especificações executáveis nem autorização de novas implementações; as evidências de entrega são identificadas separadamente nos checkpoints.
 
 ## Organização
 
@@ -122,3 +122,7 @@ AUD-007/008/010 aprovados: DB-029, SYNC-009, FE-023, SEC-021. Proteção editori
 - [Consolidação funcional](specs/consolidacao-funcional-009-modo-sessao.md): três etapas e D01–D14 aprovadas, modo Estúdio/Sessão/Apresentação local, interação contextual, HUD, névoa, notas, turnos e visão geral; multiplayer ativo adiado.
 - [Consolidação técnica](specs/consolidacao-tecnica-009-modo-sessao.md): arquitetura, persistência, integridade, duas auditorias frontend, modelo lógico candidato, contratos a detalhar e homologação conjunta 008/009. As decisões anteriores de multiplayer permanecem para evolução.
 - Publicação documental autorizada na main; não autoriza specs executáveis, migrations, testes ou implementação. Meta de primeira partida 29/12, condicionada à homologação.
+
+## Checkpoint 009 — MVP v1.0 (29/12/2026)
+
+- [Baseline estável e homologação local](specs/checkpoint-009-mvp-v1.md): referências imutáveis dos dois repositórios, evidências de validação e limites do aceite. A implementação e a validação técnica estão concluídas; a Spec 009 permanece aberta quanto aos critérios obrigatórios ainda não comprovados. Deploy e partida experimental pendentes.
