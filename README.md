@@ -126,3 +126,7 @@ AUD-007/008/010 aprovados: DB-029, SYNC-009, FE-023, SEC-021. Proteção editori
 ## Checkpoint 009 — MVP v1.0 (29/12/2026)
 
 - [Baseline estável e homologação local](specs/checkpoint-009-mvp-v1.md): referências imutáveis dos dois repositórios, evidências de validação e limites do aceite. A implementação e a validação técnica estão concluídas; a Spec 009 permanece aberta quanto aos critérios obrigatórios ainda não comprovados. Deploy e partida experimental pendentes.
+
+## Spec 010 — Apresentação remota por convite (29/12/2026)
+
+[Consolidação funcional](specs/consolidacao-funcional-010-apresentacao-remota.md) e [consolidação técnica](specs/consolidacao-tecnica-010-apresentacao-remota.md). Planejamento aprovado em 29/12/2026 com X10-01 a X10-10. Implementação e homologação pendentes. Esta publicação autoriza apenas documentação.
